@@ -19,9 +19,10 @@ CONCLUSION = (2, 4)
 CORPS = (60, 90)
 RATIO_MIN, RATIO_MAX = 0.5, 1.5
 
-# Répartition cible d'OntoPlantMedBF (choix de l'auteur, 2026-11-16).
+# Répartition cible d'OntoPlantMedBF (choix de l'auteur, 2026-11-16 ;
+# introduction ramenée à 4-6 p. le 2026-12-05).
 CIBLES = {
-    "intro": (6, 7),
+    "intro": (4, 6),
     "I": (15, 17),
     "II": (16, 19),
     "III": (17, 20),

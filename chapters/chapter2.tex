@@ -4,7 +4,7 @@
 \phantomsection
 \section*{Introduction du chapitre}
 
-Après avoir posé le cadre conceptuel et exposé l'état de l'art, nous présentons le matériel mobilisé et la démarche méthodologique suivie. Ce chapitre fait le lien entre la réflexion théorique et la mise en œuvre technique. Le matériel comprend notamment le corpus documentaire, les ontologies candidates et l'environnement technique. Nous décrivons ensuite les six phases de la démarche, de la constitution du corpus à l'évaluation du système. Deux volets y sont menés en parallèle, l'un sur le modèle conceptuel et l'autre sur le modèle de données. Une synthèse clôt le chapitre.
+Après avoir posé le cadre conceptuel et exposé l'état de l'art, nous présentons le matériel mobilisé et la démarche méthodologique suivie. Le matériel comprend notamment le corpus documentaire, les ontologies candidates et l'environnement technique. Nous décrivons ensuite les six phases de la démarche, de la constitution du corpus à l'évaluation du système. Deux volets y sont menés en parallèle, l'un sur le modèle conceptuel et l'autre sur le modèle de données. Une synthèse clôt le chapitre.
 
 % ============================================================
 % II.1. MATÉRIEL
@@ -81,8 +81,6 @@ Nous avons retenu comme candidates les sept ontologies du tableau \ref{tab:synth
 \end{tabular}
 \end{table}
 
-Chacune présente des acquis et des lacunes. L'ontologie botanique FLOPO décrit bien la plante mais ne traite pas des usages médicinaux. L'ontologie pharmaceutique DrOn se resserre sur les médicaments modernes. Les initiatives africaines WATRIMed, ontoMEDTRAD et ATHMed s'intéressent en revanche à la médecine traditionnelle du terrain, avec ses dimensions culturelles et ses recettes multi-plantes. ATHMed en reste toutefois au stade d'un cadre proposé. L'ontologie profonde d'Ayimdji et al. reste elle aussi un cadre formel, et ontoFRACTURECARE se limite au traitement des fractures. La phase 2a en livre la comparaison détaillée.
-
 % ------------------------------------------------------------
 % II.1.3. Outils et environnement technique
 % ------------------------------------------------------------
@@ -146,7 +144,7 @@ Langage de requête & Cypher \\
 \hline
 Version & 2026.10.1, édition Enterprise, gérée par Neo4j Desktop 2 \\
 \hline
-Import réalisé & Fichier Turtle lu par un programme Python (\texttt{rdflib}) \\
+Import réalisé & Ontologie au format Turtle, lue par un programme Python (\texttt{rdflib}) \\
 \hline
 Interface & Neo4j Browser, Bloom \\
 \hline
@@ -204,7 +202,7 @@ Nous avons mobilisé plusieurs bibliothèques Python au cours des phases 4 et 5.
 \hline
 \texttt{plotly} & 7.1.0 & Visualisation du graphe \\
 \hline
-\texttt{rdflib} & 7.6.0 & Lecture du fichier Turtle \\
+\texttt{rdflib} & 7.6.0 & Lecture de l'ontologie \\
 \hline
 \texttt{pytest} & 9.1.1 & Tests logiciels \\
 \hline
@@ -284,19 +282,7 @@ Le tableau \ref{tab:recap_materiel} rassemble l'ensemble du matériel mobilisé.
 \hline
 Corpus & 44 documents & 35 documents scientifiques ; 9 publications sur les ontologies \\
 \hline
-\multirow{7}{*}{Ontologies} & WATRIMed & OWL, Afrique de l'Ouest \\
-\cline{2-3}
-& ontoMEDTRAD & OWL + iconique, Afrique de l'Ouest \\
-\cline{2-3}
-& ATHMed & Cadre proposé, Ghana \\
-\cline{2-3}
-& Ontologie profonde (Ayimdji et al.) & Logique de description, Afrique centrale \\
-\cline{2-3}
-& FLOPO & OWL, botanique \\
-\cline{2-3}
-& DrOn & OWL, médicaments, États-Unis \\
-\cline{2-3}
-& ontoFRACTURECARE & OWL, fractures, Côte d'Ivoire \\
+Ontologies & Sept candidates & Présentées au tableau \ref{tab:ontologies_candidates} \\
 \hline
 Modèles de langage & gpt-6-luna ; Claude Opus 5.5 ; Llama 3 8B & OpenWork et Claude Code (extraction) ; Ollama sur Colab et ngrok (RAG) \\
 \hline
@@ -362,7 +348,7 @@ Nous avons organisé la démarche en six phases, représentées par la figure \r
 \label{fig:methodologie_detaillee}
 \end{figure}
 
-Les deux volets se rejoignent en phase 4, où les fiches extraites peuplent le modèle adapté et où l'ontologie peuplée est importée dans la base graphe. En phase 5, nous avons développé le dispositif numérique, composé du système RAG et de l'application web. La phase 6 a évalué l'ensemble. L'évaluation a conduit à des ajustements, que nous déclarons avec les résultats au chapitre \ref{chap:resultats_discussion}.
+Les deux volets se rejoignent en phase 4, où les fiches extraites peuplent le modèle adapté et où l'ontologie peuplée est importée dans la base graphe. En phase 5, nous avons développé le dispositif numérique, composé du système RAG et de l'application web. La phase 6 a évalué l'ensemble. L'évaluation a conduit à des ajustements, que nous déclarons avec les résultats au chapitre \ref{chap:resultats_discussion}. L'annexe A4 compare le planning prévu de ces phases à leur déroulement réel.
 
 % ------------------------------------------------------------
 % II.2.1. Phase 1 : Constitution du corpus
@@ -439,7 +425,14 @@ Nous avons retenu huit critères adaptés à nos besoins. Ils portent sur la cou
 \end{tabular}
 \end{table}
 
-Nous avons attribué à chaque critère une pondération proportionnelle à son importance. Les critères de poids 3 étaient déterminants pour représenter le contexte burkinabè, tandis que ceux de poids 2 autorisaient davantage de compromis. Nous avons calculé le score global en multipliant chaque note par la pondération correspondante, en additionnant les produits et en divisant cette somme par la somme des pondérations. Le résultat est rapporté sur 5.
+Nous avons attribué à chaque critère une pondération proportionnelle à son importance. Les critères de poids 3 étaient déterminants pour représenter le contexte burkinabè, tandis que ceux de poids 2 autorisaient davantage de compromis. Le score global d'une ontologie $o$ est la moyenne pondérée de ses notes, donnée par l'équation \ref{eq:score_ontologie}. Il reste donc sur 5, comme les notes.
+
+\begin{equation}
+\label{eq:score_ontologie}
+S_o = \frac{\sum_{i=1}^{8} p_i \, n_{o,i}}{\sum_{i=1}^{8} p_i}
+\end{equation}
+
+\noindent où $n_{o,i}$ est la note de l'ontologie $o$ pour le critère $i$, et $p_i$ la pondération de ce critère. La somme des pondérations vaut 22.
 
 \subsubsection{Notation des ontologies}
 
@@ -470,7 +463,7 @@ onto\-FRACTURE\-CARE & 1 & 3 & 2 & 3 & 4 & 2 & 1 & 2 & 2,1 \\
 \end{tabular}
 \end{table}
 
-Nous avons analysé les notes afin de comparer la couverture du domaine et la prise en compte des savoirs locaux par les ontologies africaines. Nous avons également examiné la disponibilité et l'interopérabilité des ontologies botaniques, ainsi que les différences entre WATRIMed et ontoMEDTRAD concernant la richesse du modèle et l'accessibilité de la documentation. Nous avons accordé une attention particulière à la disponibilité et à la documentation, les critères C3 et C4. Nous avons évalué les ressources effectivement accessibles. WATRIMed est décrite par deux articles de congrès, dont l'un compte deux pages, et seules ses classes supérieures et ses relations principales y sont décrites. Aucune des deux ontologies n'est téléchargeable, mais la thèse consacrée à ontoMEDTRAD fournit la liste des classes et des propriétés, les métriques ainsi que l'origine des concepts.
+Nous avons analysé les notes afin de comparer la couverture du domaine et la prise en compte des savoirs locaux par les ontologies africaines. Nous avons également examiné la disponibilité et l'interopérabilité des ontologies botaniques, ainsi que les différences entre WATRIMed et ontoMEDTRAD concernant la richesse du modèle et l'accessibilité de la documentation. Nous avons accordé une attention particulière à la disponibilité et à la documentation, les critères C3 et C4. Nous avons évalué les ressources effectivement accessibles. WATRIMed est décrite par deux articles de congrès, dont l'un compte deux pages, et seules ses classes supérieures et ses relations principales y sont décrites. Aucune des deux ontologies n'est téléchargeable, mais la thèse consacrée à ontoMEDTRAD fournit la liste des classes et des propriétés, les métriques ainsi que l'origine des concepts. La note de 5 au critère C3 traduit cette structure complète publiée, et non un fichier disponible. Avec la même note que WATRIMed sur ce critère, soit 2, ontoMEDTRAD obtiendrait 4,1 et garderait la première place.
 
 \subsubsection{Sélection de l'ontologie}
 
@@ -503,11 +496,11 @@ Nous avons ensuite évalué ce modèle au regard du contexte burkinabè. Il couv
 
 \subsubsection{Ajout de classes}
 
-La comparaison des fichiers du modèle conceptuel adapté et du schéma conservé dénombre 40 classes ajoutées. Le modèle adapté déclare également 25 propriétés objet au total, dont 20 absentes du schéma conservé, et 20 propriétés de données, dont 15 ajoutées. Les classes ajoutées couvrent notamment les noms vernaculaires, les usages thérapeutiques, les niveaux de preuve, les sources et les préparations. D'autres concernent des parties végétales complémentaires, les composés chimiques, les activités pharmacologiques et les effets toxicologiques. Ces ajouts définissent le modèle conceptuel ; les individus et données extraits sont intégrés lors de la phase 4. Ces ajouts structurent des connaissances locales et scientifiques à différents niveaux. Ils ne préchargent pas les valeurs, comme les noms, pathologies, régions ou composés ; celles-ci proviennent des sources du corpus et sont enregistrées dans la base avec leur provenance.
+Nous avons ajouté 40 classes à celles conservées d'ontoMEDTRAD. Le modèle adapté compte également 25 propriétés objet, dont 20 ajoutées, et 20 propriétés de données, dont 15 ajoutées. Les classes ajoutées couvrent notamment les noms vernaculaires, les usages thérapeutiques, les niveaux de preuve, les sources et les préparations. D'autres concernent des parties végétales complémentaires, les composés chimiques, les activités pharmacologiques et les effets toxicologiques. Ces ajouts définissent le modèle conceptuel ; les individus et données extraits sont intégrés lors de la phase 4. Ces ajouts structurent des connaissances locales et scientifiques à différents niveaux. Ils ne préchargent pas les valeurs, comme les noms, pathologies, régions ou composés ; celles-ci proviennent des sources du corpus et sont enregistrées dans la base avec leur provenance.
 
 \subsubsection{Ajout de propriétés}
 
-Nous avons ajouté des propriétés de données pour les noms locaux, le niveau de preuve, le type d'étude, les références, le dosage et la toxicité. Des propriétés textuelles les complètent pour les noms vernaculaires et les descriptions d'activités ou d'effets. Des propriétés objet relient également l'usage à sa maladie cible, à la partie végétale utilisée, à la préparation et à la source. D'autres décrivent les associations avec des composés, des activités pharmacologiques, des risques et des localités. Les noms techniques exacts sont ceux déclarés dans la version courante du fichier Turtle. L'enrichissement ainsi obtenu saisit des informations fines (noms vernaculaires, coordonnées, niveaux de preuve, références précises) que l'ontologie d'origine ne documentait pas pour le Burkina Faso.
+Nous avons ajouté des propriétés de données pour les noms locaux, le niveau de preuve, le type d'étude, les références, le dosage et la toxicité. Des propriétés textuelles les complètent pour les noms vernaculaires et les descriptions d'activités ou d'effets. Des propriétés objet relient également l'usage à sa maladie cible, à la partie végétale utilisée, à la préparation et à la source. D'autres décrivent les associations avec des composés, des activités pharmacologiques, des risques et des localités. L'enrichissement ainsi obtenu saisit des informations fines (noms vernaculaires, coordonnées, niveaux de preuve, références précises) que l'ontologie d'origine ne documentait pas pour le Burkina Faso.
 
 \subsubsection{Modification de relations}
 
@@ -544,7 +537,7 @@ Nous avons sélectionné les documents selon les critères suivants :
 
 \subsubsection{Application des critères et organisation du corpus}
 
-Nous avons inclus les documents portant sur les plantes médicinales du Burkina Faso et précisant le nom scientifique des plantes. Ils devaient être publiés ou validés par une institution scientifique et s'appuyer sur des sources vérifiables. Nous avons écarté les documents non scientifiques, ceux sans identification botanique et les documents anciens sans valeur de référence. Cette sélection a retenu 35 documents scientifiques, qui forment le volet données du corpus. Nous avons classé ces documents par type, plante, pathologie et région et les avons enregistrés dans un répertoire structuré.
+Nous avons inclus les documents portant sur les plantes médicinales du Burkina Faso et précisant le nom scientifique des plantes. Ils devaient être publiés ou validés par une institution scientifique et s'appuyer sur des sources vérifiables. Nous avons écarté les documents non scientifiques, ceux sans identification botanique et les documents anciens sans valeur de référence. Cette sélection a retenu 35 documents scientifiques, qui forment le volet données du corpus. Nous avons classé ces documents par type, plante, pathologie et région.
 
 \textbf{Livrable} : 35 documents scientifiques retenus, qui forment le volet données du corpus.
 
@@ -565,11 +558,11 @@ Nos consignes d'extraction ciblaient les noms scientifiques et vernaculaires, la
 
 \subsubsection{Exécution de l'extraction}
 
-Les 35 documents scientifiques avaient tous été lus et qualifiés en phase 2b, et le registre de validation du corpus indiquait pour chacun les précautions à prendre avant l'extraction. L'extraction complète a porté sur dix d'entre eux, principalement des enquêtes ethnobotaniques (tableau \ref{tab:dix_sources}). Ce choix a surtout privilégié les documents qui présentent leurs données dans un tableau ou en annexe. Nous les avons soumis à gpt-6-luna dans l'environnement OpenWork, un par un, et avons enregistré les résultats en JSON. Cette première extraction restait incomplète sur les grands tableaux. Nous avons donc réalisé une seconde extraction des mêmes documents avec Claude Opus 5.5 dans Claude Code, selon le même schéma JSON, en novembre 2026. Le modèle y a relu les tableaux en image. Le document numérisé de Ky et al. a en outre été comparé à une reconnaissance optique de caractères produite par Tesseract. Nous avons retenu cette seconde extraction pour peupler l'ontologie.
+Les 35 documents scientifiques avaient tous été lus et qualifiés en phase 2b, et nous avions noté pour chacun les précautions à prendre avant l'extraction. L'extraction complète a porté sur dix d'entre eux, principalement des enquêtes ethnobotaniques (tableau \ref{tab:dix_sources}). Ce choix a surtout privilégié les documents qui présentent leurs données dans un tableau ou en annexe. Nous les avons soumis à gpt-6-luna dans l'environnement OpenWork, un par un, et avons enregistré les résultats en JSON. Cette première extraction restait incomplète sur les grands tableaux. Nous avons donc réalisé une seconde extraction des mêmes documents avec Claude Opus 5.5 dans Claude Code, selon le même schéma JSON, en novembre 2026. Le modèle y a relu les tableaux en image. Le document numérisé de Ky et al. a en outre été comparé à une reconnaissance optique de caractères produite par Tesseract. Nous avons retenu cette seconde extraction pour peupler l'ontologie.
 
 \subsubsection{Contrôle de la qualité des extractions}
 
-Nous avons repris le niveau de preuve indiqué par la source lorsqu'il était explicite. Il pouvait s'agir d'un savoir traditionnel, d'une étude \textit{in vitro}, d'une étude \textit{in vivo} ou d'un essai clinique. Nous n'avons pas évalué indépendamment la solidité des faits et avons laissé le champ vide lorsque la source ne précisait pas ce niveau. Dans les documents extraits, tous les usages sont des usages traditionnels rapportés, et aucun champ n'est resté vide. Le graphe ne compte donc que deux niveaux, l'usage rapporté par enquête et l'usage traditionnel rapporté, comme le détaille le chapitre \ref{chap:conception_developpement}. Nous avons contrôlé la structure des extractions, puis comparé une partie des faits aux documents d'origine à la phase 6. Un biologiste végétal a en outre relu l'ensemble des faits et en a validé le contenu.
+Nous avons repris le niveau de preuve indiqué par la source lorsqu'il était explicite. Il pouvait s'agir d'un savoir traditionnel, d'une étude \textit{in vitro}, d'une étude \textit{in vivo} ou d'un essai clinique. Nous n'avons pas évalué indépendamment la solidité des faits et avons laissé le champ vide lorsque la source ne précisait pas ce niveau. Dans les documents extraits, tous les usages sont des usages traditionnels rapportés, et aucun champ n'est resté vide. Le graphe ne compte donc que deux niveaux, l'usage rapporté par enquête et l'usage traditionnel rapporté, comme le détaille le chapitre \ref{chap:conception_developpement}. Nous avons contrôlé la structure des extractions, puis comparé une partie des faits aux documents d'origine à la phase 6. Un biologiste végétal a en outre relu l'ensemble des faits. Il en a validé les noms scientifiques, les usages et l'organisation des données.
 
 \textbf{Livrable} : des fiches JSON sourcées, une par document extrait.
 
@@ -586,7 +579,7 @@ Les deux volets se rejoignent dans cette phase. Les fiches JSON de la phase 3b d
 
 \subsubsection{Structuration des données et peuplement de l'ontologie}
 
-Nous avons organisé les données selon le modèle de l'ontologie, par type de connaissance. Ces types couvrent les sources, les plantes, les noms vernaculaires, les usages, les préparations et les maladies, ainsi que les activités, les composés, la toxicologie et les localités. Un programme les a ensuite transformées en individus au format Turtle. Lors de ce peuplement, nous avons complété le schéma pour représenter des informations rencontrées dans les sources. Il s'agit notamment des modes d'administration et de préparation, de la posologie et de certaines parties de plante ; le chapitre \ref{chap:conception_developpement} en donne le détail. L'ontologie peuplée OntoPlantMedBF, au format Turtle, contient les individus extraits en phase 3b, en plus du schéma adapté. C'est cette ontologie enrichie qui est importée dans Neo4j.
+Nous avons organisé les données selon le modèle de l'ontologie, par type de connaissance. Ces types couvrent les sources, les plantes, les noms vernaculaires, les usages, les préparations et les maladies, ainsi que les activités, les composés, la toxicologie et les localités. Un programme les a ensuite transformées en individus de l'ontologie. Lors de ce peuplement, nous avons complété le schéma pour représenter des informations rencontrées dans les sources. Il s'agit notamment des modes d'administration et de préparation, de la posologie et de certaines parties de plante ; le chapitre \ref{chap:conception_developpement} en donne le détail. L'ontologie peuplée OntoPlantMedBF contient les individus extraits en phase 3b, en plus du schéma adapté. C'est cette ontologie enrichie qui est importée dans Neo4j.
 
 \subsubsection{Import et ajustement du modèle dans le graphe}
 
@@ -663,7 +656,7 @@ Extensibilité & Facilité d'ajout de nouvelles connaissances & Test d'ajout \\
 
 \subsubsection{Évaluation du système RAG}
 
-Nous avons constitué un jeu de 50 questions de référence portant sur les plantes, les usages et leurs sources, puis comparé les réponses du système aux réponses attendues. Cinq de ces questions portent sur des sujets absents du corpus, afin de vérifier que le système refuse d'y répondre. Nous avons évalué les réponses selon les quatre critères présentés dans le tableau \ref{tab:eval_rag}.
+Nous avons constitué un jeu de 50 questions de référence portant sur les plantes, les usages et leurs sources, puis comparé les réponses du système aux réponses attendues. Cinq de ces questions portent sur des sujets absents du corpus, afin de vérifier que le système refuse d'y répondre. Le chapitre \ref{chap:resultats_discussion} donne la répartition des questions, et l'annexe A1 leur liste. Nous avons évalué les réponses selon les quatre critères présentés dans le tableau \ref{tab:eval_rag}.
 
 \begin{table}[H]
 \centering
@@ -683,6 +676,23 @@ Traçabilité & Les sources sont affichées & Taux de couverture \\
 \hline
 \end{tabular}
 \end{table}
+
+Pour chaque question, nous comparons deux ensembles de valeurs. $C$ réunit les valeurs du type attendu que la réponse cite, et $A$ les valeurs attendues. Il peut s'agir de plantes, de parties, de familles, de modes de préparation ou de sources. Les équations \ref{eq:precision} à \ref{eq:f1} définissent la précision $P$, le rappel $R$ et le F1-score.
+
+\begin{equation}
+\label{eq:precision}
+P = \frac{|C \cap A|}{|C|}
+\end{equation}
+\begin{equation}
+\label{eq:rappel}
+R = \frac{|C \cap A|}{|A|}
+\end{equation}
+\begin{equation}
+\label{eq:f1}
+F_1 = \frac{2 \, P \, R}{P + R}
+\end{equation}
+
+Ces mesures sont calculées par question, puis moyennées sur les 45 questions dont la réponse attendue n'est pas vide. Une réponse est conforme si son F1-score atteint 0,8, seuil fixé avant la première exécution. Une question hors corpus est conforme si le système refuse de répondre sans citer de plante. Le taux de couverture compte les réponses comportant au moins une source.
 
 \subsubsection{Évaluation de l'application web}
 
@@ -709,7 +719,7 @@ Performance & Temps de réponse & Mesure \\
 
 \subsubsection{Ajustements}
 
-L'évaluation n'est pas seulement une étape finale, car ses résultats peuvent conduire à revenir sur une phase antérieure. Lorsqu'un ajustement a été fait après la lecture des résultats, nous l'avons déclaré et avons présenté les résultats obtenus avant et après cet ajustement. Le chapitre \ref{chap:resultats_discussion} présente ces ajustements avec les résultats.
+Les résultats de l'évaluation peuvent conduire à revenir sur une phase antérieure. Lorsqu'un ajustement a été fait après la lecture des résultats, nous l'avons déclaré et avons présenté les résultats obtenus avant et après cet ajustement. Le chapitre \ref{chap:resultats_discussion} présente ces ajustements avec les résultats.
 
 \textbf{Livrable} : Rapport d'évaluation et de validation.
 
@@ -761,6 +771,6 @@ Ce chapitre a exposé le matériel et la méthodologie de notre recherche. Le ma
 
 Nous avons suivi six phases. Après la constitution du corpus, deux volets ont été menés en parallèle. Le volet conceptuel a comparé puis adapté l'ontologie, et le volet des données a sélectionné les documents puis extrait leurs connaissances. Sont venus ensuite le peuplement de l'ontologie et la construction de la base graphe, le développement du dispositif numérique, puis l'évaluation. Nous avons décrit les actions menées et les livrables associés. Le modèle adapté a fourni le schéma des fiches d'extraction, ce qui a assuré la cohérence entre le modèle et les données extraites. Il a ensuite été complété lors du peuplement, à partir des informations rencontrées dans les sources.
 
-Nous signalons une limite. Les niveaux de preuve associés aux connaissances proviennent des sources et n'ont pas fait l'objet d'une évaluation indépendante. Cette limite est à prendre en compte dans les travaux ultérieurs. Nous avons néanmoins conservé le lien entre chaque information et sa source.
+Nous signalons une limite. Les niveaux de preuve associés aux connaissances proviennent des sources et n'ont pas fait l'objet d'une évaluation indépendante. Nous avons néanmoins conservé le lien entre chaque information et sa source.
 
 Le chapitre suivant présente la conception du système, notamment l'ontologie adaptée, la base de connaissances, le système RAG et l'application web. Le chapitre \ref{chap:resultats_discussion} présentera ensuite sa mise en œuvre et les résultats de l'évaluation menée en phase 6.

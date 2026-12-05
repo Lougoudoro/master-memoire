@@ -178,14 +178,9 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{edition}{2}
+      \field{isbn}{978-0-321-41691-9}
       \field{title}{Modern Information Retrieval: The Concepts and Technology behind Search}
       \field{year}{2011}
-      \verb{urlraw}
-      \verb https://books.google.com/books/about/Modern_Information_Retrieval.html?id=HbyAAAAACAAJ
-      \endverb
-      \verb{url}
-      \verb https://books.google.com/books/about/Modern_Information_Retrieval.html?id=HbyAAAAACAAJ
-      \endverb
     \endentry
     \entry{bamogo_cross-sectional_2023}{article}{}{}
       \name{author}{6}{}{%
@@ -696,6 +691,9 @@
       \field{note}{Prépublication arXiv 2412.18702}
       \field{title}{{CypherBench}: Towards Precise Retrieval over Full-scale Modern Knowledge Graphs in the {LLM} Era}
       \field{year}{2024}
+      \verb{doi}
+      \verb 10.48550/arXiv.2412.18702
+      \endverb
       \verb{urlraw}
       \verb https://arxiv.org/abs/2412.18702
       \endverb
@@ -1320,7 +1318,7 @@
       \verb https://web.stanford.edu/~jurafsky/slp3/
       \endverb
     \endentry
-    \entry{kabir2025legalrag}{misc}{}{}
+    \entry{kabir2025legalrag}{inproceedings}{}{}
       \name{author}{7}{}{%
         {{hash=c790c1c153df4af16b29126d6634b84d}{%
            family={Kabir},
@@ -1358,6 +1356,9 @@
            given={Shafin},
            giveni={S\bibinitperiod}}}%
       }
+      \list{publisher}{1}{%
+        {IEEE}%
+      }
       \strng{namehash}{a5898753659d5be29325ed76b2e477c9}
       \strng{fullhash}{67475a00053f8d7c2fdecd27b2d0d6e3}
       \strng{fullhashraw}{67475a00053f8d7c2fdecd27b2d0d6e3}
@@ -1370,14 +1371,13 @@
       \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{note}{Prépublication arXiv 2504.16121}
+      \field{booktitle}{2025 International Joint Conference on Neural Networks (IJCNN)}
       \field{title}{{LegalRAG}: A Hybrid {RAG} System for Multilingual Legal Information Retrieval}
       \field{year}{2025}
-      \verb{urlraw}
-      \verb https://arxiv.org/abs/2504.16121
-      \endverb
-      \verb{url}
-      \verb https://arxiv.org/abs/2504.16121
+      \field{pages}{1\bibrangedash 8}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1109/IJCNN64981.2025.11228374
       \endverb
     \endentry
     \entry{simplice_sida_2007}{article}{}{}
@@ -1959,7 +1959,7 @@
       \verb https://ai.meta.com/blog/meta-llama-3/
       \endverb
     \endentry
-    \entry{mihindu2023text2kgbench}{misc}{}{}
+    \entry{mihindu2023text2kgbench}{inproceedings}{}{}
       \name{author}{4}{}{%
         {{hash=f90a6b92dd25c18b3e8c87cc918532f9}{%
            family={Mihindukulasooriya},
@@ -1982,6 +1982,12 @@
            given={Kusum},
            giveni={K\bibinitperiod}}}%
       }
+      \list{location}{1}{%
+        {Cham}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
       \strng{namehash}{bd4bfefe0ab8021792361af9d301ba91}
       \strng{fullhash}{517a6770966d18da22f6de94ac971958}
       \strng{fullhashraw}{517a6770966d18da22f6de94ac971958}
@@ -1994,14 +2000,14 @@
       \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{note}{Accepté à ISWC 2023, prépublication arXiv 2308.02357}
+      \field{booktitle}{The Semantic Web -- ISWC 2023}
+      \field{series}{Lecture Notes in Computer Science}
       \field{title}{{Text2KGBench}: A Benchmark for Ontology-Driven Knowledge Graph Generation from Text}
       \field{year}{2023}
-      \verb{urlraw}
-      \verb https://arxiv.org/abs/2308.02357
-      \endverb
-      \verb{url}
-      \verb https://arxiv.org/abs/2308.02357
+      \field{pages}{247\bibrangedash 265}
+      \range{pages}{19}
+      \verb{doi}
+      \verb 10.1007/978-3-031-47243-5_14
       \endverb
     \endentry
     \entry{millogo2001}{thesis}{}{}
@@ -2410,6 +2416,9 @@
       \field{note}{Prépublication arXiv 2412.10064}
       \field{title}{{Text2Cypher}: Bridging Natural Language and Graph Databases}
       \field{year}{2024}
+      \verb{doi}
+      \verb 10.48550/arXiv.2412.10064
+      \endverb
       \verb{urlraw}
       \verb https://arxiv.org/abs/2412.10064
       \endverb
@@ -2487,6 +2496,7 @@
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{edition}{2}
+      \field{isbn}{978-1-4919-3089-2}
       \field{title}{Graph Databases}
       \field{year}{2015}
     \endentry
@@ -2552,45 +2562,6 @@
       \endverb
       \verb{url}
       \verb https://journalijbcrr.com/index.php/IJBCRR/article/view/14
-      \endverb
-    \endentry
-    \entry{prelude_rmca}{online}{}{}
-      \name{author}{1}{}{%
-        {{hash=e0867775464284c67bdab8c5c9d03a79}{%
-           family={{Royal Museum for Central Africa}},
-           familyi={R\bibinitperiod}}}%
-      }
-      \list{location}{1}{%
-        {Tervuren}%
-      }
-      \list{organization}{1}{%
-        {Royal Museum for Central Africa}%
-      }
-      \strng{namehash}{e0867775464284c67bdab8c5c9d03a79}
-      \strng{fullhash}{e0867775464284c67bdab8c5c9d03a79}
-      \strng{fullhashraw}{e0867775464284c67bdab8c5c9d03a79}
-      \strng{bibnamehash}{e0867775464284c67bdab8c5c9d03a79}
-      \strng{authorbibnamehash}{e0867775464284c67bdab8c5c9d03a79}
-      \strng{authornamehash}{e0867775464284c67bdab8c5c9d03a79}
-      \strng{authorfullhash}{e0867775464284c67bdab8c5c9d03a79}
-      \strng{authorfullhashraw}{e0867775464284c67bdab8c5c9d03a79}
-      \field{sortinit}{R}
-      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{title}{Prelude Medicinal Plants Database}
-      \field{urlday}{16}
-      \field{urlmonth}{11}
-      \field{urlyear}{2026}
-      \field{urldateera}{ce}
-      \verb{doi}
-      \verb 10.15468/nbtifv
-      \endverb
-      \verb{urlraw}
-      \verb https://www.gbif.org/dataset/82f258ae-f762-11e1-a439-00145eb45e9a
-      \endverb
-      \verb{url}
-      \verb https://www.gbif.org/dataset/82f258ae-f762-11e1-a439-00145eb45e9a
       \endverb
     \endentry
     \entry{sackett_evidence_1996}{article}{}{}
@@ -2841,6 +2812,9 @@
       \field{year}{2019}
       \field{pages}{59\bibrangedash 64}
       \range{pages}{6}
+      \verb{doi}
+      \verb 10.3233/978-1-61499-961-4-59
+      \endverb
       \verb{urlraw}
       \verb https://healthcareofthefuture.ch/wp-content/uploads/2022/03/proceedings_HoF_2019.pdf
       \endverb
@@ -3120,9 +3094,7 @@
       \endverb
     \endentry
     \entry{traore2025wounds}{article}{}{}
-      \true{moreauthor}
-      \true{morelabelname}
-      \name{author}{4}{}{%
+      \name{author}{7}{}{%
         {{hash=8cef68b32407f250cc8cc7ebcc62a888}{%
            family={Traoré},
            familyi={T\bibinitperiod},
@@ -3143,30 +3115,43 @@
            familyi={C\bibinitperiod},
            given={Souleymane},
            giveni={S\bibinitperiod}}}%
+        {{hash=bc12973fab8a1042faa0eb9d47159b4c}{%
+           family={Wendpanga\bibnamedelima Gasbeogo},
+           familyi={W\bibinitperiod\bibinitdelim G\bibinitperiod},
+           given={Geoffroy},
+           giveni={G\bibinitperiod}}}%
+        {{hash=86a827ed3149f2d57a3e4ab6213cda3d}{%
+           family={Wendégoudi\bibnamedelima Bonkoungou},
+           familyi={W\bibinitperiod\bibinitdelim B\bibinitperiod},
+           given={Hyacinthe},
+           giveni={H\bibinitperiod}}}%
+        {{hash=acfe061c992911ee5030e9afa0ff62ff}{%
+           family={Semdé},
+           familyi={S\bibinitperiod},
+           given={Rasmané},
+           giveni={R\bibinitperiod}}}%
       }
       \strng{namehash}{984bde6990214d54de5fa245e2e95d50}
-      \strng{fullhash}{5e95ccf92e73eae8e7e2bcaa6491f0a2}
-      \strng{fullhashraw}{5e95ccf92e73eae8e7e2bcaa6491f0a2}
+      \strng{fullhash}{d9dc90234b15083d618459069db6ffe9}
+      \strng{fullhashraw}{d9dc90234b15083d618459069db6ffe9}
       \strng{bibnamehash}{984bde6990214d54de5fa245e2e95d50}
       \strng{authorbibnamehash}{984bde6990214d54de5fa245e2e95d50}
       \strng{authornamehash}{984bde6990214d54de5fa245e2e95d50}
-      \strng{authorfullhash}{5e95ccf92e73eae8e7e2bcaa6491f0a2}
-      \strng{authorfullhashraw}{5e95ccf92e73eae8e7e2bcaa6491f0a2}
+      \strng{authorfullhash}{d9dc90234b15083d618459069db6ffe9}
+      \strng{authorfullhashraw}{d9dc90234b15083d618459069db6ffe9}
       \field{sortinit}{T}
       \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
       \field{journaltitle}{International Journal of Plant, Animal and Environmental Sciences}
+      \field{number}{3}
       \field{title}{Ethnobotanical Survey on Plants Used in the Treatment of Wounds by Traditional Health Practitioners in Burkina Faso}
       \field{volume}{15}
       \field{year}{2025}
       \field{pages}{132\bibrangedash 143}
       \range{pages}{12}
-      \verb{urlraw}
-      \verb https://www.fortunejournals.com/abstract/ethnobotanical-survey-on-plants-used-in-the-treatment-of-wounds-by-traditional-health-practitioners-in-burkina-faso-6205.html
-      \endverb
-      \verb{url}
-      \verb https://www.fortunejournals.com/abstract/ethnobotanical-survey-on-plants-used-in-the-treatment-of-wounds-by-traditional-health-practitioners-in-burkina-faso-6205.html
+      \verb{doi}
+      \verb 10.26502/ijpaes.4490184
       \endverb
     \endentry
     \entry{vaswani2017attention}{inproceedings}{}{}
@@ -3389,6 +3374,9 @@
       \field{note}{Prépublication arXiv 2408.01107}
       \field{title}{{BioRAG}: A {RAG-LLM} Framework for Biological Question Reasoning}
       \field{year}{2024}
+      \verb{doi}
+      \verb 10.48550/arXiv.2408.01107
+      \endverb
       \verb{urlraw}
       \verb https://arxiv.org/abs/2408.01107
       \endverb

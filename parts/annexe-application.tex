@@ -1,0 +1,165 @@
+% Annexes A2 et A3 : cas d'utilisation, deploiement et ecrans de l'application
+% Sources : diagramme de cas d'utilisation (chapitre III), code de l'application
+
+\clearpage
+\phantomsection
+\section*{Annexe A2 : Cas d'utilisation et déploiement de l'application}
+\addcontentsline{toc}{section}{Annexe A2 : Cas d'utilisation et déploiement de l'application}
+
+\renewcommand{\thetable}{A.\arabic{table}}
+\renewcommand{\thefigure}{A.\arabic{figure}}
+\renewcommand{\theHtable}{annexe.\arabic{table}}
+\renewcommand{\theHfigure}{annexe.\arabic{figure}}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+
+Cette annexe complète le diagramme de cas d'utilisation de la figure \ref{fig:cas_utilisation}. Le tableau \ref{tab:liste_cas} énumère les cas principaux. Les tableaux \ref{tab:cas_assistant} et \ref{tab:cas_fiche} décrivent les deux cas dont le chapitre \ref{chap:conception_developpement} donne le diagramme de séquence. La figure \ref{fig:deploiement} montre enfin où s'exécute chaque composant.
+
+\begin{table}[H]
+\centering
+\caption{Cas d'utilisation de l'application web}
+\label{tab:liste_cas}
+\small
+\begin{tabular}{|C{0.8cm}|L{5.6cm}|L{9cm}|}
+\hline
+\textbf{N°} & \textbf{Cas d'utilisation} & \textbf{Description} \\
+\hline
+01 & Interroger l'assistant & Poser une question en langage naturel et lire une réponse accompagnée de ses sources \\
+\hline
+02 & Démarrer une nouvelle conversation & Effacer les échanges affichés et repartir d'une conversation vide \\
+\hline
+03 & Consulter l'accueil & Voir l'état de la base de connaissances \\
+\hline
+04 & Rechercher un terme dans la base & Retrouver les entrées de la base qui correspondent à un terme \\
+\hline
+05 & Consulter le catalogue des plantes & Parcourir et filtrer les plantes de la base \\
+\hline
+06 & Consulter les usages par pathologie & Choisir une ou plusieurs pathologies et lire les usages rapportés \\
+\hline
+07 & Ouvrir la fiche d'une plante & Lire les usages, les préparations, les composés, les activités, les localités et les sources d'une plante \\
+\hline
+08 & Visualiser le graphe d'une plante & Choisir une plante et afficher les entités qui lui sont reliées \\
+\hline
+09 & Consulter les sources scientifiques & Lire les références et les plantes documentées par chacune \\
+\hline
+10 & Consulter la page « À propos » & Lire la présentation de l'outil et l'échelle des niveaux de preuve \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Description du cas « Interroger l'assistant »}
+\label{tab:cas_assistant}
+\small
+\begin{tabular}{|L{3cm}|L{12.6cm}|}
+\hline
+\textbf{Acteurs} & Utilisateur ; modèle de langue, acteur secondaire \\
+\hline
+\textbf{Préconditions} & La base Neo4j est démarrée et le modèle de langue est joignable. \\
+\hline
+\textbf{Scénario nominal} &
+1. L'utilisateur saisit une question ou choisit un exemple. \newline
+2. Le système relève les termes de la question et leurs libellés exacts dans la base. \newline
+3. Le modèle écrit une requête Cypher. \newline
+4. Le système contrôle la requête, y joint la provenance et l'exécute (SA1, SE1). \newline
+5. Le système vérifie les sources renvoyées (SA2). \newline
+6. Le modèle rédige la réponse à partir des faits retrouvés (SA3). \newline
+7. Le système ajoute les faits omis. \newline
+8. L'écran affiche la réponse, les références et l'alerte de toxicité éventuelle. \\
+\hline
+\textbf{Scénarios alternatifs} &
+SA1. La requête est rejetée ou sans résultat. Une seule correction est demandée au modèle, puis le scénario reprend au point 4. \newline
+SA2. Aucun fait sourcé n'est retrouvé. L'assistant indique que l'information n'est pas disponible, sans appeler le modèle. \newline
+SA3. Plus de 25 faits sont retrouvés. La réponse est rédigée par pages, et un bouton donne la suite. \\
+\hline
+\textbf{Scénario d'erreur} & SE1. La base est injoignable. L'écran affiche un message d'erreur à la place de la réponse. \\
+\hline
+\textbf{Postcondition} & L'échange est conservé dans la session. \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Description du cas « Ouvrir la fiche d'une plante »}
+\label{tab:cas_fiche}
+\small
+\begin{tabular}{|L{3cm}|L{12.6cm}|}
+\hline
+\textbf{Acteur} & Utilisateur \\
+\hline
+\textbf{Précondition} & La base Neo4j est démarrée. Le modèle de langue n'est pas nécessaire. \\
+\hline
+\textbf{Scénario nominal} &
+1. L'utilisateur choisit une plante depuis la recherche, le catalogue ou les pathologies. \newline
+2. Le système enregistre le nom dans l'état de session et exécute à nouveau la page. \newline
+3. Le dépôt des plantes lit l'identité de la plante dans la base (SA1). \newline
+4. Il lit ensuite ses rubriques, ses usages et ses sources. \newline
+5. La vue affiche l'en-tête, les chiffres clés, le tableau des usages, les rubriques et les références (SA2). \newline
+6. L'utilisateur ferme la fiche, et le nom est effacé de l'état de session. \\
+\hline
+\textbf{Scénarios alternatifs} &
+SA1. La plante est absente de la base. La vue l'indique sans autre requête. \newline
+SA2. La plante a des données de toxicité. Un encadré des risques précède le tableau des usages. \\
+\hline
+\textbf{Postcondition} & La base n'est pas modifiée, car toutes les requêtes sont en lecture. \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{diagramme_deploiement.png}
+\caption{Diagramme de déploiement de l'application}
+\label{fig:deploiement}
+\end{figure}
+
+Tous les composants s'exécutent sur le poste local, à l'exception du modèle de langue. Le navigateur affiche les pages servies par Streamlit, qui interroge Neo4j et le modèle. Seule l'interface du modèle est exposée, par le tunnel ngrok, dont l'adresse change à chaque session Colab.
+
+% ------------------------------------------------------------
+% Annexe A3 : captures faites le 5 decembre 2026 (base peuplee, Llama 3 8B sur Colab)
+% ------------------------------------------------------------
+\clearpage
+\phantomsection
+\section*{Annexe A3 : Écrans de l'application}
+\addcontentsline{toc}{section}{Annexe A3 : Écrans de l'application}
+
+Cette annexe présente les écrans qui complètent l'assistant et la fiche de plante du chapitre \ref{chap:resultats_discussion}. Les captures ont été faites sur la base peuplée, avec Llama 3 8B servi depuis Google Colab. La recherche par terme regroupe ses résultats par catégorie (figure \ref{fig:ecran_recherche}). L'écran des pathologies donne pour le paludisme 110 plantes et 136 usages, chacun avec sa source et son niveau de preuve (figure \ref{fig:ecran_pathologies}). Le graphe reprend le voisinage de \textit{Cochlospermum planchonii}, la plante de la figure \ref{fig:graphe_neo4j}, et l'écran des sources liste les documents extraits (figures \ref{fig:ecran_graphe} et \ref{fig:ecran_sources}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{ecran_recherche.png}
+\caption{Recherche du terme « paludisme » dans la base}
+\label{fig:ecran_recherche}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{ecran_pathologies.png}
+\caption{Usages rapportés contre le paludisme}
+\label{fig:ecran_pathologies}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{ecran_graphe.png}
+\caption{Graphe des entités reliées à \textit{Cochlospermum planchonii}}
+\label{fig:ecran_graphe}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{ecran_sources.png}
+\caption{Sources scientifiques de la base}
+\label{fig:ecran_sources}
+\end{figure}
+
+La figure \ref{fig:ecran_toxicite} montre l'alerte de toxicité sous la réponse à la question « Quels usages de Crotalaria retusa sont rapportés par les sources ? ». Le texte rédigé par Llama 3 affirme que la toxicité de cette plante n'est pas mentionnée. L'alerte, lue directement dans la base, signale pourtant cinq données toxicologiques rapportées par Rouamba et ses collègues. Ce contraste montre l'intérêt d'un contrôle qui ne dépend pas du modèle.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{ecran_toxicite.png}
+\caption{Alerte de toxicité sous une réponse de l'assistant}
+\label{fig:ecran_toxicite}
+\end{figure}

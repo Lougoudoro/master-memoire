@@ -38,6 +38,8 @@
 
 % Un DOI suffit : le lien n'est affiche que pour les references sans DOI
 \AtEveryBibitem{\iffieldundef{doi}{}{\clearfield{url}\clearfield{urlyear}\clearfield{urlmonth}\clearfield{urlday}}}
+% Les codes de langue des notices (eng, en, fr) ne doivent pas s'afficher
+\AtEveryBibitem{\clearlist{language}}
 \usepackage{xurl} % Permet de couper les URL longs dans la bibliographie
 \usepackage{hyperref}
 \hypersetup{
@@ -92,7 +94,7 @@
 \addcontentsline{toc}{chapter}{Abstract}
 \input{parts/abstract.tex}
 
-{\setstretch{0.84}\tableofcontents}
+{\setstretch{0.79}\tableofcontents}
 
 \listoffigures
 \listoftables
@@ -150,4 +152,6 @@
 \chapter*{Annexes}
 \addcontentsline{toc}{chapter}{Annexes}
 \input{parts/annexe-questions.tex}
+\input{parts/annexe-application.tex}
+\input{parts/annexe-planning.tex}
 \end{document}

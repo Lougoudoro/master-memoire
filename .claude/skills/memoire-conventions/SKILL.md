@@ -51,14 +51,14 @@ Le canevas demande un **équilibre de pages entre chapitres**. Un jury remarque 
 
 | Partie | Cible | Rôle dans l'équilibre |
 |---|---|---|
-| Introduction générale | 6 à 7 p. | contexte, problématique, QR, objectifs, hypothèses, plan |
+| Introduction générale | 4 à 6 p. | contexte, problématique, QR, objectifs, hypothèses, plan ; la démarche reste résumée, son détail est au chapitre II |
 | Ch. I Cadre théorique et revue | 15 à 17 p. | ne pas dépasser, sinon le mémoire paraît descriptif |
 | Ch. II Matériel et méthodologie | 16 à 19 p. | données, outils, dispositif expérimental |
 | Ch. III Conception du système | 17 à 20 p. | ontologie, modèle du graphe, chaîne RAG, architecture, diagrammes UML |
 | Ch. IV Implémentation, résultats et discussion | 14 à 17 p. | mise en œuvre, puis contribution ; ne doit pas rester le plus court |
 | Conclusion générale | 2 à 3 p. | bilan par objectif, limites, perspectives |
 
-Le corps visé fait donc 70 à 83 pages. Ces bornes priment sur les repères généraux ci-dessus pour ce mémoire. Le script les affiche dans une colonne « Cible » et signale chaque partie hors fourchette.
+Le corps visé fait donc 68 à 82 pages. Ces bornes priment sur les repères généraux ci-dessus pour ce mémoire. La cible de l'introduction est passée de 6–7 à 4–6 pages le 2026-12-05, à la demande de l'auteur. Le détail des phases, qui répétait le chapitre II, en a été retiré sans rien perdre de ce que le canevas exige. Ne pas proposer de la rallonger pour atteindre une longueur. Le script les affiche dans une colonne « Cible » et signale chaque partie hors fourchette.
 
 **Mesure.** Après compilation, lance :
 

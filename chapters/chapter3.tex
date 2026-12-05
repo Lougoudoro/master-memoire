@@ -11,7 +11,7 @@
 \phantomsection
 \section*{Introduction du chapitre}
 
-Dans les chapitres précédents, nous avons présenté le cadre théorique et la démarche méthodologique. Ce chapitre décrit le système conçu pour donner accès aux connaissances scientifiques sur les plantes médicinales du Burkina Faso. Il présente OntoPlantMedBF, l'ontologie adaptée et peuplée, le modèle de la base de connaissances orientée graphe, la chaîne de traitement du système RAG et l'architecture de l'application web. Leur mise en œuvre est décrite au chapitre \ref{chap:resultats_discussion}.
+Ce chapitre décrit le système conçu pour donner accès aux connaissances scientifiques sur les plantes médicinales du Burkina Faso. Il présente OntoPlantMedBF, l'ontologie adaptée et peuplée, le modèle de la base de connaissances orientée graphe, la chaîne de traitement du système RAG et l'architecture de l'application web. Leur mise en œuvre est décrite au chapitre \ref{chap:resultats_discussion}.
 
 Nous avons modélisé ce système en UML, pour \textit{Unified Modeling Language}, un langage graphique dont l'Object Management Group maintient la spécification \cite{omg_uml_2017}. Cette notation distingue ce qu'un système contient de ce qu'il fait. Deux diagrammes de classes décrivent la structure de l'ontologie. Un diagramme de cas d'utilisation recense les actions offertes à l'utilisateur, et trois diagrammes de séquence en suivent le déroulement. Nous les avons établis d'après l'ontologie peuplée et le code de l'application. Ils représentent donc le système dans son état final, limites comprises.
 
@@ -22,14 +22,14 @@ Nous avons modélisé ce système en UML, pour \textit{Unified Modeling Language
 \section{Ontologie adaptée et enrichie}
 \label{sec:ontologie_adaptee}
 
-En phase 2a, nous avons sélectionné l'ontologie \textit{ontoMEDTRAD} \cite{kouame_systeme_2018} (section \ref{subsec:phase2a} du chapitre \ref{chap:materiel_methodologie}) comme point de départ. Ce modèle constituait une base solide, mais incomplète pour le contexte burkinabè. Il ne représentait ni les noms vernaculaires locaux, ni les niveaux de preuve, ni la traçabilité détaillée des sources. En phase 3a, nous en avons adapté le modèle conceptuel. En phase 4, nous avons enrichi l'ontologie avec les données et individus extraits en phase 3b. Enfin, au cours de la même phase, nous avons importé dans Neo4j l'ontologie réajustée \textit{OntoPlantMedBF}.
+En phase 2a, nous avons sélectionné l'ontologie \textit{ontoMEDTRAD} \cite{kouame_systeme_2018} (section \ref{subsec:phase2a} du chapitre \ref{chap:materiel_methodologie}) comme point de départ. Ce modèle constituait une base solide, mais incomplète pour le contexte burkinabè. Il ne représentait ni les noms vernaculaires locaux, ni les niveaux de preuve, ni la traçabilité détaillée des sources. Nous en avons adapté le modèle conceptuel en phase 3a, puis l'avons peuplé en phase 4 avec les individus extraits en phase 3b. Le résultat est l'ontologie \textit{OntoPlantMedBF}, importée ensuite dans Neo4j.
 
 \subsection{Vue d'ensemble du modèle}
 \label{subsec:vue_ensemble_ontologie}
 
-L'ontologie d'origine comptait 144 concepts, 76 propriétés associatives, 16 propriétés de données, 789 individus et 2 734 axiomes. Elle était formalisée en logique de description \textit{ALCHOIQ}, éditée sous Protégé~5 et vérifiée avec les raisonneurs HermiT et Pellet, qui n'y avaient signalé aucune incohérence. En phase 3a, nous en avons retenu une partie du schéma et l'avons étendue pour produire un modèle conceptuel adapté aux besoins de l'étude. Ce modèle a ensuite été enrichi par des données et des individus extraits des documents scientifiques, au cours des phases 3b et 4. Cette représentation a enfin été importée et ajustée dans Neo4j en phase 4. La figure \ref{fig:ontomedtrad_initiale} présente la structure de l'ontologie initiale, reconstituée à partir de la thèse.
+Le chapitre \ref{chap:materiel_methodologie} a décrit l'ontologie d'origine et la manière dont nous en avons reconstitué la structure. Nous en avons retenu une partie du schéma, que nous avons étendue selon les besoins de l'étude. La figure \ref{fig:ontomedtrad_initiale} présente la structure de l'ontologie initiale, reconstituée à partir de la thèse.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{minipage}[t]{0.47\textwidth}
 \centering
@@ -47,9 +47,7 @@ L'ontologie d'origine comptait 144 concepts, 76 propriétés associatives, 16 pr
 
 Nous avons retenu d'ontoMEDTRAD les concepts relatifs aux plantes médicinales, à leurs parties, aux modes de préparation, aux maladies, à la localisation et aux références scientifiques. Nous les avons complétés par les classes et relations nécessaires au périmètre de notre étude. Elles portent notamment sur les usages thérapeutiques, les noms vernaculaires, les niveaux de preuve, la traçabilité documentaire, la phytochimie et la toxicologie. Nous avons écarté les modules hors périmètre, dont la couche d'iconisation ontoICONE et les concepts relatifs aux praticiens, aux patients, à l'examen clinique et à l'anamnèse. L'iconisation étant un choix de représentation visuelle, son retrait ne remet pas en cause la réutilisation du modèle conceptuel. Le tableau \ref{tab:concepts_retenus_ecartes} détaille ces choix.
 
-Nous avons réutilisé la structure conceptuelle, mais pas les 789 individus d'ontoMEDTRAD, associés au contexte et aux sources des travaux d'origine. En phase 3a, nous avons défini le modèle conceptuel adapté et ses nouveaux éléments de schéma. En phase 4, nous avons enrichi l'ontologie avec les individus extraits en phase 3b et leurs liens aux sources. Nous avons ensuite importé dans Neo4j l'ontologie réajustée OntoPlantMedBF.
-
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Concepts retenus et écartés lors de l'adaptation}
 \label{tab:concepts_retenus_ecartes}
@@ -72,24 +70,24 @@ Noms vernaculaires en langues locales & Langues (LangueLocales, LangueOfficielle
 \end{tabular}
 \end{table}
 
-Nous n'avons pas repris tels quels les concepts de recette, d'ingrédient et de remède d'ontoMEDTRAD. Nous avons retenu les classes \textit{UsageTherapeutique} et \textit{Preparation} pour représenter les besoins correspondants sous une forme adaptée. Nous n'avons pas conservé la classe générale \textit{Langues} comme axe autonome. Nous avons représenté la langue associée à un nom vernaculaire au moyen des propriétés de nom local et de code de langue. Ces concepts et relations structurent OntoPlantMedBF, dont la version peuplée contient les individus documentés dans les sources. La figure \ref{fig:ontologie_conservee} présente le modèle réduit aux concepts retenus, importé dans Protégé~5. Cette étape intermédiaire a servi de base à la construction d'OntoPlantMedBF.
+Nous n'avons pas repris tels quels les concepts de recette, d'ingrédient et de remède d'ontoMEDTRAD. Nous avons retenu les classes \textit{UsageTherapeutique} et \textit{Preparation} pour représenter les besoins correspondants sous une forme adaptée. Nous n'avons pas conservé la classe générale \textit{Langues} comme axe autonome. Nous avons représenté la langue associée à un nom vernaculaire au moyen des propriétés de nom local et de code de langue. La figure \ref{fig:ontologie_conservee} présente le modèle réduit aux concepts retenus, importé dans Protégé~5. Cette étape intermédiaire a servi de base à la construction d'OntoPlantMedBF.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.58\textwidth]{ontology-conserve.png}
 \caption{Concepts d'ontoMEDTRAD conservés comme base d'OntoPlantMedBF}
 \label{fig:ontologie_conservee}
 \end{figure}
 
-Le tableau \ref{tab:stats_ontologie} compare les métriques structurelles de l'ontologie d'origine à celles du modèle conceptuel adapté en phase 3a et de la version peuplée. Le schéma de cette dernière a été complété en phase 4 par des modes d'administration et de préparation, des propriétés de posologie et des parties de plante. Le modèle adapté compte ainsi 69 classes, dont 40 ajoutées, et la version peuplée 92 classes et 6~877 individus.
+Le tableau \ref{tab:stats_ontologie} compare les métriques structurelles de l'ontologie d'origine à celles du modèle conceptuel adapté en phase 3a et de la version peuplée. Le schéma de cette dernière a été complété en phase 4 par des modes d'administration et de préparation, des propriétés de posologie et des parties de plante. Le modèle adapté compte ainsi 69 classes, dont 29 conservées et 40 ajoutées, et la version peuplée 92 classes et 6~877 individus.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Statistiques de l'ontologie d'origine et du modèle conceptuel adapté}
 \label{tab:stats_ontologie}
 \begin{tabular}{|L{4.4cm}|C{2.6cm}|C{3.2cm}|C{3cm}|}
 \hline
-\textbf{Indicateur} & \textbf{Ontologie d'origine} & \textbf{Modèle adapté (phase 3a)} & \textbf{Version peuplée (v4.0)} \\
+\textbf{Indicateur} & \textbf{Ontologie d'origine} & \textbf{Modèle adapté (phase 3a)} & \textbf{Version peuplée} \\
 \hline
 Concepts (classes) & 144 & 69 (40 ajoutées) & 92 \\
 \hline
@@ -104,10 +102,10 @@ Axiomes & 2 734 & Non relevé & 62~955 \\
 \end{tabular}
 \end{table}
 
-Nous n'avons pas repris les 789 individus de l'ontologie d'origine dans le modèle conceptuel adapté. La version peuplée d'OntoPlantMedBF, au format Turtle, correspond à l'étape suivante. Elle enrichit ce modèle avec les individus extraits des documents scientifiques. Ces données ont ensuite été importées et ajustées dans Neo4j. La figure \ref{fig:protoge_ontologie} présente la hiérarchie des 92 classes de cette version peuplée.
+Les 789 individus d'origine, liés aux sources d'ontoMEDTRAD, n'ont pas été repris. La version peuplée ne contient que les individus extraits de notre corpus. La figure \ref{fig:protoge_ontologie} présente la hiérarchie des 92 classes de cette version peuplée.
 
 % Captures rognees a l'affichage (onglets et marge droite), calees sur le bandeau
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \begin{minipage}[t]{0.32\textwidth}
 \centering
@@ -130,22 +128,22 @@ Nous n'avons pas repris les 789 individus de l'ontologie d'origine dans le modè
 
 Les captures de Protégé suivent l'ordre alphabétique de l'arbre et répartissent la hiérarchie sur trois images. Aucune ne montre donc le modèle en entier. La figure \ref{fig:hierarchies_classes} le regroupe en un seul schéma, afin de faire apparaître les thèmes les plus détaillés. Chaque flèche à pointe creuse se lit « est une sous-classe de ». Un individu d'une classe appartient aussi à toutes les classes placées au-dessus d'elle. Un décocté, par exemple, est une forme galénique, donc une préparation. Les couleurs distinguent six thèmes, que le diagramme de classes de la section \ref{subsec:diagramme_classes} reprend.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{hierarchies_classes_ontologie.png}
 \caption{Hiérarchies des classes d'OntoPlantMedBF (version peuplée)}
 \label{fig:hierarchies_classes}
 \end{figure}
 
-Les 92 classes se répartissent en dix hiérarchies, auxquelles s'ajoutent huit classes sans sous-classe. La profondeur ne dépasse pas deux niveaux sous la classe de tête. Trois hiérarchies réunissent 48 classes, soit plus de la moitié du modèle. Il s'agit des parties de plante, avec 23 classes, des modes de préparation, avec 13, et des modes d'administration, avec 12. Ces trois thèmes décrivent la recette telle que les enquêtes ethnobotaniques la rapportent. Elles nomment l'organe prélevé, l'opération subie et la voie par laquelle le remède est donné. Les représenter par des classes, et non par du texte libre, rend ces notions comparables d'une source à l'autre.
+Les 92 classes se répartissent en dix hiérarchies, auxquelles s'ajoutent huit classes sans sous-classe. La profondeur ne dépasse pas deux niveaux sous la classe de tête. Trois hiérarchies réunissent 48 classes, soit plus de la moitié du modèle. Il s'agit des parties de plante, avec 23 classes, des modes de préparation, avec 13, et des modes d'administration, avec 12. Ces trois thèmes décrivent la recette telle que les enquêtes ethnobotaniques la rapportent. Elles nomment l'organe prélevé, l'opération subie et la voie par laquelle le remède est donné. Les représenter par des classes rend ces notions comparables d'une source à l'autre.
 
 Le schéma montre aussi deux distinctions propres au domaine. La première sépare l'opération du produit qui en résulte. La décoction relève de \textit{ModeDePreparation}, tandis que le décocté relève de \textit{Preparation}, parmi les formes galéniques. La seconde sépare les organes aériens, les organes souterrains et les écorces. Elle conserve la précision des sources qui écrivent « écorce de tronc », sans perdre le rattachement à la classe \textit{Ecorce}. Les écorces de racine et de tronc sont aussi déclarées sous-classes directes de \textit{PartieDePlante}. Ce second lien découle déjà du premier, et la figure ne le trace pas.
 
-Les huit classes sans sous-classe comprennent \textit{UsageTherapeutique}, \textit{NomVernaculaire} et \textit{NiveauDePreuve}. Leurs individus se distinguent par leurs propriétés et leurs relations, et non par un type plus précis. La figure décrit enfin le schéma, et non son remplissage. Parmi les 92 classes, 16 n'ont aucun individu dans la version peuplée, dont \textit{Cataplasme}, \textit{OrdrePlante} et \textit{CategorieMaladieCIM10}. Les treize effets toxicologiques sont de même rattachés à leur classe générale, sans distinguer la toxicité hépatique de la toxicité nerveuse.
+Les huit classes sans sous-classe comprennent \textit{UsageTherapeutique}, \textit{NomVernaculaire} et \textit{NiveauDePreuve}. Leurs individus se distinguent par leurs propriétés et leurs relations. La figure décrit le schéma sans son remplissage. Parmi les 92 classes, 16 n'ont aucun individu dans la version peuplée, dont \textit{Cataplasme}, \textit{OrdrePlante} et \textit{CategorieMaladieCIM10}. Les treize effets toxicologiques sont de même rattachés à leur classe générale, sans distinguer la toxicité hépatique de la toxicité nerveuse.
 
 Le schéma précédent a été dessiné à partir de l'ontologie. Nous l'avons confronté à une vue que Protégé calcule lui-même avec son module OntoGraf (figure \ref{fig:ontograf}). Le graphe part de la classe racine \textit{owl\string:Thing}, commune à toutes les classes d'une ontologie OWL. Ses flèches vont de la classe générale vers la sous-classe, dans le sens inverse de celles d'UML. Les classes y portent leur libellé français au lieu de leur identifiant. Le signe « + » de la racine indique que d'autres classes ne sont pas déployées.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.95\textwidth]{ontograf_usage.png}
 \caption{Vue OntoGraf d'une partie de la hiérarchie des classes sous Protégé~5}
@@ -159,7 +157,7 @@ La vue déploie 32 classes, choisies autour des notions de plante, de préparati
 
 Nous avons construit OntoPlantMedBF en ajoutant au schéma initial des classes utiles à la représentation des connaissances ethnobotaniques et pharmacologiques étudiées. Ces ajouts complètent la sélection des concepts conservés. Le tableau \ref{tab:classes_ajoutees} en résume les principaux axes, sans lister toutes les classes.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Classes ajoutées à l'ontologie}
 \label{tab:classes_ajoutees}
@@ -184,14 +182,14 @@ Phytochimie et sécurité & Composés, activités pharmacologiques et effets tox
 \end{tabular}
 \end{table}
 
-Nous avons inséré les classes ajoutées dans les hiérarchies existantes lorsque cela était pertinent. Les parties végétales spécialisent \textit{PartieDePlante}, les formes galéniques et les procédés sont rattachés à \textit{Preparation} ou à \textit{ModeDePreparation}, et les catégories de métabolites spécialisent \textit{ComposeChimique}. Les classes \textit{NomVernaculaire}, \textit{NiveauDePreuve}, \textit{UsageTherapeutique} et \textit{ActivitePharmacologique} structurent les désignations locales, la qualification rapportée par les sources, les usages et les résultats pharmacologiques. Le modèle de phase 3a déclare 69 classes, dont 29 conservées et 40 ajoutées ; la version peuplée en déclare 92 et inclut des individus issus des sources.
+Nous avons inséré les classes ajoutées dans les hiérarchies existantes lorsque cela était pertinent. Les parties végétales spécialisent \textit{PartieDePlante}, les formes galéniques et les procédés sont rattachés à \textit{Preparation} ou à \textit{ModeDePreparation}, et les catégories de métabolites spécialisent \textit{ComposeChimique}. Les classes \textit{NomVernaculaire}, \textit{NiveauDePreuve}, \textit{UsageTherapeutique} et \textit{ActivitePharmacologique} structurent les désignations locales, la qualification rapportée par les sources, les usages et les résultats pharmacologiques.
 
 \subsection{Propriétés ajoutées}
 \label{subsec:proprietes_ajoutees}
 
 Nous avons ajouté des propriétés de données pour décrire les noms vernaculaires, les usages, les niveaux de preuve, les activités pharmacologiques, les effets toxicologiques et les sources. La capture Protégé de la figure \ref{fig:proprietes_ajoutees} montre l'arborescence des propriétés de données. Elle comprend aussi des propriétés conservées de l'ontologie initiale ; le tableau \ref{tab:proprietes_ajoutees} présente des exemples d'ajouts.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Propriétés ajoutées à l'ontologie}
 \label{tab:proprietes_ajoutees}
@@ -216,9 +214,9 @@ Dosage, toxicité & Précautions d'emploi documentées par les sources \\
 \end{tabular}
 \end{table}
 
-Les propriétés de données ajoutées sont des chaînes de caractères de type \texttt{xsd:string}. Nous avons créé \textit{nomMoore}, \textit{nomDioula} et \textit{nomFulfulde} pour décrire les noms locaux. Les propriétés \textit{nomVernaculaireTexte} et \textit{codeLangue} associent un nom vernaculaire à sa langue. Dans la version peuplée, la langue est indiquée par \textit{nomMoore}, \textit{nomDioula} ou \textit{nomFulfulde} lorsque la source la précise. La propriété \textit{codeLangue} n'y est pas renseignée. Les propriétés \textit{niveauPreuve}, \textit{typeEtude}, \textit{source} et \textit{dosage} décrivent l'usage. Les propriétés \textit{doi}, \textit{page} et \textit{section} identifient la référence. Dans la version peuplée, seule \textit{doi} est renseignée, car la page et la section sont données par la propriété \textit{source} de chaque usage. La propriété \textit{toxicite} est prévue pour les précautions rapportées pour une plante. Elle n'y a pas de valeur, et les effets rapportés sont portés par la classe \textit{EffetToxicologique}. Les propriétés \textit{descriptionActivite} et \textit{effetToxicologique} décrivent les résultats rapportés. La localisation est décrite par \textit{estLocaliseeA}, du domaine \textit{Plante} à la classe \textit{Localite}, en complément de \textit{aCoordoneesGPS}, conservée de l'ontologie d'origine. Ces identifiants figurent dans le fichier Turtle.
+Les propriétés de données ajoutées sont des chaînes de caractères de type \texttt{xsd:string}. Nous avons créé \textit{nomMoore}, \textit{nomDioula} et \textit{nomFulfulde} pour décrire les noms locaux. Les propriétés \textit{nomVernaculaireTexte} et \textit{codeLangue} associent un nom vernaculaire à sa langue. Dans la version peuplée, la langue est indiquée par \textit{nomMoore}, \textit{nomDioula} ou \textit{nomFulfulde} lorsque la source la précise. La propriété \textit{codeLangue} n'y est pas renseignée. Les propriétés \textit{niveauPreuve}, \textit{typeEtude}, \textit{source} et \textit{dosage} décrivent l'usage. Les propriétés \textit{doi}, \textit{page} et \textit{section} identifient la référence. Dans la version peuplée, seule \textit{doi} est renseignée, car la page et la section sont données par la propriété \textit{source} de chaque usage. La propriété \textit{toxicite} est prévue pour les précautions rapportées pour une plante. Elle n'y a pas de valeur, et les effets rapportés sont portés par la classe \textit{EffetToxicologique}. Les propriétés \textit{descriptionActivite} et \textit{effetToxicologique} décrivent les résultats rapportés. La localisation est décrite par \textit{estLocaliseeA}, du domaine \textit{Plante} à la classe \textit{Localite}, en complément de \textit{aCoordoneesGPS}, conservée de l'ontologie d'origine.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.6\textwidth]{proprietes_ajoutees.png}
 \caption{Arborescence des propriétés de données dans Protégé}
@@ -230,7 +228,7 @@ Les propriétés de données ajoutées sont des chaînes de caractères de type 
 
 Nous avons ajouté des propriétés objet pour relier les plantes à leurs usages, et les usages aux maladies cibles, aux parties utilisées, aux préparations et aux niveaux de preuve. D'autres relient les plantes aux composés, aux activités et aux effets toxicologiques rapportés. Nous avons aussi structuré la provenance documentaire autour de la relation générale \textit{estDocumenteePar} et de ses sous-propriétés. La capture Protégé de la figure \ref{fig:relations_ajoutees} montre cette hiérarchie et comprend également des propriétés conservées. Le tableau \ref{tab:relations_ajoutees} présente les principales relations ajoutées.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Relations ajoutées à l'ontologie}
 \label{tab:relations_ajoutees}
@@ -259,9 +257,9 @@ Nous avons ajouté des propriétés objet pour relier les plantes à leurs usage
 \end{tabular}
 \end{table}
 
-Nous avons associé le niveau de preuve à l'usage documenté, sans l'interpréter comme une validation indépendante de l'efficacité. La propriété textuelle \textit{niveauPreuve} conserve la valeur rapportée, et la relation \textit{aPourNiveauDePreuve} relie l'usage à la classe \textit{NiveauDePreuve}. La relation générale \textit{estDocumenteePar} rattache les ressources à une source scientifique. Nous l'avons spécialisée par \textit{provientDe} pour les usages, \textit{estDocumenteeDans} pour les plantes et des relations équivalentes pour les noms vernaculaires, les activités, les composés et les effets toxicologiques. Les individus n'emploient que deux niveaux de preuve, qui désignent des usages rapportés. Nous les avons placés au rang 7 de l'échelle à sept niveaux, celui des savoirs traditionnels. Le modèle de phase 3a déclare 25 propriétés objet, dont 5 conservées et 20 ajoutées ; la version peuplée en déclare 29. Les relations \textit{aPourPartieUtilisee}, \textit{aPourPreparation} et \textit{aPourMaladieCible} décrivent le contenu d'un usage ; \textit{contientCompose}, \textit{presenteActivite} et \textit{presenteEffetToxicologique} décrivent les résultats rapportés. Ces liens structurent les informations, mais ne constituent pas une preuve d'efficacité clinique. La capture de la figure \ref{fig:relations_ajoutees} montre l'arborescence de provenance. Les domaines et portées sont déclarés dans le TTL et résumés au tableau \ref{tab:relations_ajoutees}.
+Nous avons associé le niveau de preuve à l'usage documenté, sans l'interpréter comme une validation indépendante de l'efficacité. La propriété textuelle \textit{niveauPreuve} conserve la valeur rapportée, et la relation \textit{aPourNiveauDePreuve} relie l'usage à la classe \textit{NiveauDePreuve}. La relation générale \textit{estDocumenteePar} rattache les ressources à une source scientifique. Nous l'avons spécialisée par \textit{provientDe} pour les usages, \textit{estDocumenteeDans} pour les plantes et des relations équivalentes pour les noms vernaculaires, les activités, les composés et les effets toxicologiques. Les individus n'emploient que deux niveaux de preuve, qui désignent des usages rapportés. Nous les avons placés au rang 7 de l'échelle à sept niveaux, celui des savoirs traditionnels.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.6\textwidth]{relations_ajoutees.png}
 \caption{Arborescence des propriétés objet dans Protégé}
@@ -273,7 +271,7 @@ Nous avons associé le niveau de preuve à l'usage documenté, sans l'interprét
 
 Les sections précédentes ont présenté séparément les classes, les propriétés et les relations. Le diagramme de classes de la figure \ref{fig:diagramme_classes} les réunit et montre comment un fait s'y inscrit, de la plante à sa source. Il sert aussi de référence au passage vers le graphe, décrit à la section \ref{sec:base_connaissances}, car Neo4j en reprend les noms. Il représente les 21 classes reliées par des propriétés objet, sans leurs sous-classes. Les 31 propriétés de données y figurent comme attributs de type \texttt{string}. Les 29 propriétés objet y figurent comme associations, orientées du domaine vers la portée. Les couleurs regroupent les classes par thème, de la botanique à la traçabilité des sources.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{diagramme_classes_ontologie.png}
 \caption{Diagramme de classes d'OntoPlantMedBF (version peuplée)}
@@ -282,11 +280,11 @@ Les sections précédentes ont présenté séparément les classes, les proprié
 
 La classe \textit{UsageTherapeutique} occupe le centre du diagramme. Chaque usage est rattaché à une plante par \textit{estRapportePour}. Il est relié à sa maladie cible, à la partie utilisée, à sa préparation, à son niveau de preuve et à sa source. Une relation directe entre la plante et la maladie aurait été plus simple, mais elle n'aurait pu porter aucune de ces précisions. Elle aurait aussi confondu les usages rapportés plusieurs fois. La base compte en effet 1~676 usages pour 1~561 couples distincts de plante et de maladie. Parmi ces couples, 92 ont plusieurs usages. \textit{Lannea microcarpa} contre la diarrhée en est un exemple. Ky et al. rapportent une décoction de racine, prise par voie orale ou en lavement. Zerbo et al. rapportent, en 2007, une macération de feuilles prise par voie orale. Le modèle garde ces deux usages distincts, chacun avec sa recette et sa source.
 
-Autour de ce noyau, quatre groupes de classes complètent la description. La plante porte son identité botanique, par sa famille et son genre, ainsi que ses noms vernaculaires et ses localités. Les composés, les activités pharmacologiques et les effets toxicologiques se rattachent directement à elle, car ils décrivent l'espèce et non un usage particulier. La préparation porte le procédé, les ingrédients et l'excipient. L'association \textit{associePlante} relie 93 préparations aux autres plantes de la recette, ce qui représente les remèdes composés.
+Autour de ce noyau, quatre groupes de classes complètent la description. La plante porte son identité botanique, par sa famille et son genre, ainsi que ses noms vernaculaires et ses localités. Les composés, les activités pharmacologiques et les effets toxicologiques se rattachent directement à elle, car ils décrivent l'espèce. La préparation porte le procédé, les ingrédients et l'excipient. L'association \textit{associePlante} relie 93 préparations aux autres plantes de la recette, ce qui représente les remèdes composés.
 
 Le bas du diagramme porte l'exigence de traçabilité posée par la problématique. Toutes les classes de faits aboutissent à \textit{SourceScientifique}, par \textit{estDocumenteePar} ou l'une de ses six sous-propriétés. La propriété générale est déclarée pour toute ressource, mais seules les préparations l'emploient directement, d'où son tracé. Chaque usage a exactement une source, alors qu'une plante peut en avoir jusqu'à huit. La source identifie la publication par son DOI. La page varie d'un fait à l'autre, et c'est l'attribut \textit{source} de l'usage qui la donne. L'attribut \textit{passageSource} y ajoute les mots relevés dans le document.
 
-L'ontologie ne déclare aucune cardinalité. Les multiplicités indiquées ont donc été relevées dans la base peuplée, et non imposées par le modèle. Une plante peut ainsi être rattachée à plusieurs familles, jusqu'à trois dans la base. De même, une préparation n'appartient qu'à un seul usage, car chaque recette extraite est enregistrée séparément. Trois associations sont déclarées sans être employées par les individus, à savoir \textit{aPourHabitatLocalite}, \textit{aPourCategoriMaladie} et \textit{sAdministrePar}. Neuf attributs sur 31 restent aussi sans valeur, dont \textit{codeLangue}, \textit{toxicite}, \textit{page} et \textit{section}. Le diagramme montre donc ce que le modèle peut représenter, au-delà de ce que les documents extraits renseignent.
+L'ontologie ne déclare aucune cardinalité. Les multiplicités indiquées ont donc été relevées dans la base peuplée. Une plante peut ainsi être rattachée à plusieurs familles, jusqu'à trois dans la base. De même, une préparation n'appartient qu'à un seul usage, car chaque recette extraite est enregistrée séparément. Trois associations sont déclarées sans être employées par les individus, à savoir \textit{aPourHabitatLocalite}, \textit{aPourCategoriMaladie} et \textit{sAdministrePar}. Neuf attributs sur 31 restent aussi sans valeur, dont \textit{codeLangue}, \textit{toxicite}, \textit{page} et \textit{section}. Le diagramme montre donc ce que le modèle peut représenter, au-delà de ce que les documents extraits renseignent.
 
 % ============================================================
 % III.2. BASE DE CONNAISSANCES ORIENTÉE GRAPHE
@@ -298,9 +296,9 @@ L'ontologie ne déclare aucune cardinalité. Les multiplicités indiquées ont d
 Nous avons utilisé Neo4j Desktop pour stocker et interroger les connaissances extraites selon le schéma de l'ontologie. Cette base représente les liens entre plantes, usages, propriétés et sources, que nous avons parcourus au moyen de requêtes. Nous décrivons ici le passage du modèle ontologique au graphe. Son import et son interrogation sont présentés au chapitre \ref{chap:resultats_discussion}.
 \label{subsec:mapping_graphe}
 
-Nous avons importé dans Neo4j l'ontologie réajustée OntoPlantMedBF. Chaque individu devient un nœud portant sa classe et ses superclasses, et chaque propriété objet devient une relation du même nom, conformément à l'ontologie peuplée. Les propriétés de données deviennent des propriétés du nœud. Nous recopions aussi quelques valeurs, comme le nom scientifique ou l'identifiant de source, sous des noms plus simples pour l'affichage. Les individus et faits extraits sont intégrés avec leurs liens vers les sources. Le tableau \ref{tab:Mapping_noeuds} présente les principaux types de nœuds.
+Chaque individu de l'ontologie devient un nœud portant sa classe et ses superclasses, et chaque propriété objet devient une relation du même nom, conformément à l'ontologie peuplée. Les propriétés de données deviennent des propriétés du nœud. Nous recopions aussi quelques valeurs, comme le nom scientifique ou l'identifiant de source, sous des noms plus simples pour l'affichage. Le tableau \ref{tab:Mapping_noeuds} présente les principaux types de nœuds.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Correspondance entre les classes de l'ontologie et les nœuds du graphe}
 \label{tab:Mapping_noeuds}
@@ -327,9 +325,9 @@ Nous avons importé dans Neo4j l'ontologie réajustée OntoPlantMedBF. Chaque in
 \end{tabular}
 \end{table}
 
-Nous avons aligné les noms des relations du graphe sur les propriétés objet d'OntoPlantMedBF, notamment \textit{estRapportePour}, \textit{aPourMaladieCible}, \textit{aPourPartieUtilisee}, \textit{aPourPreparation}, les sous-propriétés de \textit{estDocumenteePar}, \textit{aPourNiveauDePreuve}, \textit{contientCompose}, \textit{presenteActivite}, \textit{presenteEffetToxicologique} et \textit{estLocaliseeA}. Nous avons repris les propriétés de données du TTL pour décrire les entités. Les noms Neo4j étant les identifiants OWL, la correspondance préserve le domaine et la portée définis dans l'ontologie, que l'import contrôle pour chaque relation. Le tableau \ref{tab:relations_graphe} précise le sens des principales.
+Les relations du graphe portent le nom des propriétés objet d'OntoPlantMedBF. Les noms Neo4j étant les identifiants OWL, la correspondance préserve le domaine et la portée définis dans l'ontologie, que l'import contrôle pour chaque relation. Le tableau \ref{tab:relations_graphe} précise le sens des principales.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Relations du graphe de connaissances}
 \label{tab:relations_graphe}
@@ -366,32 +364,50 @@ Nous avons utilisé des modèles de langue à deux étapes. Nous les avons d'abo
 
 Nous avons mis en place un système de génération augmentée par récupération, ou RAG pour \textit{Retrieval-Augmented Generation}. Il associe la recherche dans le graphe à la génération de réponses par un modèle de langue \cite{lewis2020rag}. Son architecture relie l'utilisateur, Streamlit, Neo4j et Llama 3 (figure \ref{fig:architecture_rag}). Nous avons confié la sélection des données au modèle, selon une approche Text2Cypher. Llama 3 traduit la question en requête Cypher, puis rédige la réponse à partir des lignes obtenues. Des requêtes fixes auraient demandé d'écrire à la main une requête par type de question. Une requête générée peut en revanche se tromper sans que l'utilisateur le voie. Le système la valide donc en lecture seule, exige ses sources et affiche la requête exécutée. Le chapitre \ref{chap:resultats_discussion} mesure le coût de ce choix.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figure_architecture_rag.png}
 \caption{Chaîne de traitement du système RAG}
 \label{fig:architecture_rag}
 \end{figure}
 
-Nous avons organisé le traitement des requêtes en neuf étapes, numérotées comme les flèches de la figure \ref{fig:architecture_rag} :
+Le traitement d'une question compte neuf étapes, numérotées comme les flèches de la figure \ref{fig:architecture_rag}. Le tableau \ref{tab:etapes_rag} donne pour chacune son entrée, son traitement et la condition qui l'arrête ou la règle. Deux règles demandent une précision. Le contrôle des valeurs écarte par exemple « epilepsy » quand la base dit « Épilepsie ». Une requête qui ne renvoie que des nombres ou des booléens est acceptée sans source. Sa réponse porte alors une mention indiquant qu'il s'agit d'un décompte de la base, et non d'un fait scientifique.
 
-\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=1.2cm]
-    \item \textbf{Réception de la question.} L'utilisateur formule une question en langage naturel, par exemple « Quelles plantes sont utilisées contre le paludisme ? ».
-    \item \textbf{Transmission à la couche RAG.} L'application la nettoie et la transmet à la couche RAG.
-    \item \textbf{Repérage des termes.} Llama 3 relève d'abord les termes de la question qui désignent une maladie, une plante ou un lieu. Une question sans aucun terme relevé est soumise au modèle par une seconde consigne. S'il juge qu'elle ne demande aucune information, comme « Bonjour », le système répond par une présentation fixe, sans requête.
-    \item \textbf{Recherche des libellés et préparation de la consigne.} Un index plein texte de Neo4j retrouve ensuite les libellés exacts de ces termes, accents ignorés et une faute de frappe tolérée par mot. Le système réunit le schéma du graphe et des exemples de requêtes écrits à la main. Il y ajoute les libellés réels du graphe proches de la question, qu'il s'agisse de maladies, de plantes, de noms vernaculaires ou de localités. Les exemples sont choisis pour chaque question dans une banque de 21 requêtes. Le système retient les sept dont la question partage le plus de mots avec celle de l'utilisateur. Un mot rare dans la banque y pèse davantage qu'un mot fréquent.
-    \item \textbf{Génération de la requête.} Llama 3 écrit une requête Cypher, que le système valide en lecture seule avant de l'exécuter. Il rejette aussi une requête qui filtre sur une valeur absente de tous les libellés de la base, comme « epilepsy » quand la base dit « Épilepsie ». Les filtres sur le texte sont réécrits pour ignorer les accents.
-    \item \textbf{Exécution et assemblage du contexte.} Le lien vers les sources ne dépend pas du modèle. Le système ajoute lui-même à la requête la source du fait le plus précis, d'après les relations de l'ontologie. Il retire la jointure que le modèle aurait pu écrire. Les lignes obtenues sont réunies avec la requête qui les a produites. Le système vérifie dans le graphe les identifiants de sources renvoyés et refuse une requête sans source. Seule exception, une requête qui ne renvoie que des nombres ou des booléens est acceptée sans source. Sa réponse porte alors une mention indiquant qu'il s'agit d'un décompte de la base, et non d'un fait scientifique. Si la requête est rejetée ou ne renvoie aucune ligne, le système demande une seule correction au modèle.
-    \item \textbf{Génération de la réponse.} Llama 3 reçoit la question, les lignes retrouvées et l'historique récent, et rédige une réponse qui ne doit s'appuyer que sur eux. Si aucun fait n'est retrouvé, le système indique que l'information n'est pas disponible, sans demander de réponse au modèle. Au-delà de 25 faits, le modèle les reçoit par pages de 25, et un bouton de l'interface donne la suite.
-    \item \textbf{Contrôle et retour de la réponse.} Après la rédaction, le système cherche chaque fait de la page dans le texte. Il ajoute à la fin ceux que le modèle a omis, avec leurs sources. Une réponse qui dit l'information absente sans citer aucun des faits retrouvés est écartée. Le système présente alors lui-même ces faits. La couche RAG transmet ensuite la réponse et ses sources à Streamlit.
-    \item \textbf{Affichage des sources.} L'interface présente la réponse, puis les références scientifiques correspondantes (auteur, année, DOI) et la requête Cypher exécutée.
-\end{enumerate}
+\begin{table}[!htbp]
+\centering
+\caption{Les neuf étapes de la chaîne de traitement du système RAG}
+\label{tab:etapes_rag}
+\small
+\begin{tabular}{|L{2.4cm}|L{2.3cm}|L{5.3cm}|L{5cm}|}
+\hline
+\textbf{Étape} & \textbf{Entrée} & \textbf{Traitement} & \textbf{Paramètre ou condition} \\
+\hline
+1. Réception & Question saisie & L'utilisateur écrit en langage naturel. & Aucune \\
+\hline
+2. Transmission & Question & L'application la nettoie et la passe à la couche RAG. & Aucune \\
+\hline
+3. Repérage des termes & Question nettoyée & Llama 3 relève les maladies, les plantes et les lieux. & Sans terme, une seconde consigne juge si une information est demandée. Sinon, présentation fixe, sans requête. \\
+\hline
+4. Préparation de la consigne & Termes relevés & Un index plein texte trouve les libellés exacts. Le système y joint le schéma et des exemples de requêtes. & Accents ignorés, une faute de frappe tolérée par mot. Sept exemples choisis sur 21 ; un mot rare pèse davantage. \\
+\hline
+5. Génération de la requête & Consigne & Llama 3 écrit une requête Cypher. Ses filtres sont réécrits pour ignorer les accents. & Rejet d'une requête qui écrit, ou qui filtre sur une valeur absente des libellés de la base. \\
+\hline
+6. Exécution et contexte & Requête acceptée & Le système ajoute la source du fait le plus précis, exécute la requête et vérifie les sources renvoyées. & Une seule correction si la requête est rejetée ou sans résultat. Refus d'une requête sans source, sauf décompte. \\
+\hline
+7. Rédaction & Question, faits, historique récent & Llama 3 rédige à partir de ces seuls éléments. & Pages de 25 faits. Sans fait, l'absence est signalée sans appeler le modèle. \\
+\hline
+8. Contrôle & Réponse rédigée & Le système cherche chaque fait dans le texte et ajoute les faits omis avec leurs sources. & Une réponse qui nie l'information sans citer de fait est écartée, et le système présente les faits. \\
+\hline
+9. Affichage & Réponse et sources & L'interface montre la réponse, les références avec leur DOI et la requête exécutée. & Suite donnée par un bouton au-delà de 25 faits. \\
+\hline
+\end{tabular}
+\end{table}
 
 La figure \ref{fig:architecture_rag} montre les composants de la chaîne et les données qu'ils échangent. Elle ne dit pas lequel décide à chaque moment, ni ce qui se passe lorsqu'une étape échoue. La figure \ref{fig:sequence_assistant} complète cette description par un diagramme de séquence. Elle suit une question depuis l'écran de l'assistant jusqu'à l'affichage de la réponse. Le temps s'écoule de haut en bas. Une flèche pleine représente un appel, une flèche en pointillés son retour, et un rectangle vertical la durée pendant laquelle l'objet travaille. Les objets \textit{Assistant} et \textit{Text2Cypher} correspondent aux classes de la couche RAG. Le premier compose la réponse, le second s'occupe seulement de retrouver les faits.
 
-La recherche des faits alterne appels au modèle et contrôles du système. Le modèle relève les termes, puis l'index de la base fournit les libellés exacts. Le modèle écrit ensuite la requête, que le système contrôle. Le premier cadre \texttt{opt} montre l'exécution d'une requête acceptée. Le système y joint la provenance dès que la forme de la requête s'y prête. Le second cadre \texttt{opt} correspond à une requête rejetée ou sans résultat. Une seule correction est alors demandée, et la requête corrigée est exécutée à son tour. Cette limite évite des échanges sans fin avec le modèle. Le système vérifie enfin que les sources renvoyées existent dans le graphe.
+Les deux cadres \texttt{opt} distinguent la requête acceptée de la requête rejetée ou sans résultat. Dans le second cas, une seule correction est demandée, ce qui évite des échanges sans fin avec le modèle. Le système vérifie enfin que les sources renvoyées existent dans le graphe.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{sequence_assistant.png}
 \caption{Diagramme de séquence d'une question posée à l'assistant}
@@ -400,7 +416,7 @@ La recherche des faits alterne appels au modèle et contrôles du système. Le m
 
 Le cadre \texttt{alt} porte la règle de prudence du système. Sans fait sourcé, l'assistant répond lui-même que l'information n'est pas disponible. Le modèle n'est pas sollicité, et ne peut donc pas combler le vide par une réponse plausible. Lorsque des faits existent, le modèle rédige, puis l'assistant ajoute les faits omis. Avant l'affichage, l'écran demande au détecteur de toxicité les alertes liées aux plantes citées. Ce détecteur lit les effets toxiques dans la base et laisse la réponse inchangée. L'échange est enfin retenu dans la mémoire de session.
 
-Trois constats ressortent de cette lecture. Aucune flèche ne relie le modèle de langue à Neo4j, car toute requête qu'il écrit passe par \textit{Text2Cypher}, qui la contrôle. Une question ordinaire appelle le modèle trois fois, pour les termes, la requête et la rédaction, et quatre fois s'il faut une correction. Ces appels successifs contribuent aux temps de réponse mesurés au chapitre \ref{chap:resultats_discussion}. Enfin, la vérification des sources ne dépend jamais du modèle. Pour la lisibilité, le diagramme omet la réponse aux simples messages de conversation et la vérification des sources des pages suivantes.
+Aucune flèche ne relie le modèle de langue à Neo4j, car toute requête qu'il écrit passe par \textit{Text2Cypher}, qui la contrôle. Une question ordinaire appelle le modèle trois fois, pour les termes, la requête et la rédaction, et quatre fois s'il faut une correction. Ces appels successifs contribuent aux temps de réponse mesurés au chapitre \ref{chap:resultats_discussion}. Enfin, la vérification des sources ne dépend jamais du modèle. Pour la lisibilité, le diagramme omet la réponse aux simples messages de conversation et la vérification des sources des pages suivantes.
 
 % ============================================================
 % III.4. ARCHITECTURE DE L'APPLICATION WEB
@@ -419,14 +435,14 @@ L'assistant n'est qu'un des moyens d'accès aux connaissances. Le diagramme de c
 
 L'utilisateur accède aux huit écrans par huit cas principaux, auxquels s'ajoute le démarrage d'une nouvelle conversation. Les relations \textit{include} marquent une étape toujours réalisée, comme le choix d'une pathologie avant l'affichage de ses usages. Les relations \textit{extend} marquent une possibilité offerte à l'utilisateur, comme la consultation de la requête exécutée. Leur flèche part du cas facultatif et pointe vers le cas qu'il complète.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{cas_utilisation_application.png}
 \caption{Diagramme de cas d'utilisation de l'application web}
 \label{fig:cas_utilisation}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{sequence_fiche_plante.png}
 \caption{Diagramme de séquence de l'ouverture de la fiche d'une plante}
@@ -439,7 +455,7 @@ Deux cas relient ces ensembles. La fiche d'une plante n'a pas d'écran propre. E
 
 Les figures \ref{fig:sequence_fiche} et \ref{fig:sequence_pathologie} détaillent deux de ces cas. Ils correspondent aux deux sens de lecture de la base, de la plante vers ses usages et de la maladie vers les plantes. La fiche est en outre le point d'arrivée commun à trois écrans. Ces deux parcours n'appellent pas le modèle de langue et n'emploient que des requêtes écrites à l'avance. Les couleurs des figures distinguent les écrans et les vues en bleu, les dépôts en orange et la base en rouge. Dans ces parcours, seuls les dépôts interrogent Neo4j. Un écran peut donc changer de présentation sans que les requêtes soient modifiées.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.82\textwidth]{sequence_pathologie.png}
 \caption{Diagramme de séquence de la recherche par pathologie}

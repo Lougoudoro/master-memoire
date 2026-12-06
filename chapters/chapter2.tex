@@ -31,9 +31,9 @@ Le corpus réunit 44 documents, répartis entre les deux volets de la démarche.
 \label{fig:flux_corpus}
 \end{figure}
 
-Le volet données repose sur 35 documents scientifiques, qui sont des articles, des thèses, des mémoires et des rapports de recherche. Ils proviennent de revues, d'universités et d'instituts de recherche burkinabè. Selon leur discipline, ils renseignent le nom latin et le nom local d'une plante, la partie employée, la maladie visée ou la préparation. Certains précisent en plus une dose ou un résultat de toxicité.
+Le volet données repose sur 35 documents scientifiques, qui sont des articles, des thèses, des mémoires et des rapports de recherche. Ils proviennent de revues, d'universités et d'instituts de recherche burkinabè. Leur contenu varie selon la discipline de leurs auteurs, comme le montre la typologie présentée plus bas.
 
-Le choix de ces travaux tient à leur rigueur et à leur lien direct avec le Burkina Faso. Ils vont des travaux fondateurs aux publications récentes. Leur variété d'espèces, de maladies et de pratiques donne de la matière à l'extraction. Quatre d'entre eux montrent les types de données que l'on y trouve :
+Nous avons retenu ces travaux parce qu'ils portent sur des plantes du Burkina Faso et qu'ils ont été publiés ou soutenus. Ils vont d'inventaires anciens, devenus des références, à des enquêtes parues en 2026. Leur variété d'espèces, de maladies et de pratiques donne de la matière à l'extraction. Quatre d'entre eux montrent les types de données que l'on y trouve :
 \begin{itemize}
 \item Zerbo et al.~\cite{zerbo_plantes_2011} ont étudié les plantes médicinales chez les Sanan du Burkina Faso. Leur travail documente 94 espèces utilisées pour combattre différentes pathologies.
 \item Ouédraogo et al.~\cite{ouedraogo_revue_2024} ont dressé une revue des plantes médicinales à potentiel aromatique du pays, recensant 84 espèces et en caractérisant les propriétés et les usages.
@@ -41,7 +41,7 @@ Le choix de ces travaux tient à leur rigueur et à leur lien direct avec le Bur
 \item Ouédraogo et al.~\cite{ouedraogo2020markets} ont enquêté auprès de 30 commerçants de plantes médicinales dans six grandes villes, identifiant 104 espèces utilisées pour diverses pathologies.
 \end{itemize}
 
-Ces travaux apportent des méthodes réutilisables et des observations faites sur le terrain burkinabè. Au-delà de ces exemples, le corpus mêle des types d'étude qui ne renseignent pas les mêmes choses. Nous en distinguons trois. Les enquêtes ethnobotaniques et ethnopharmacologiques se font auprès des tradipraticiens ou sur les marchés. On y lit, souvent plante par plante, le nom local, la partie employée, la préparation et la maladie traitée. Les études de laboratoire donnent plutôt des activités mesurées, des concentrations, un niveau de preuve et parfois le lieu de récolte. Elles disent en revanche peu de chose des noms locaux et des préparations. Les revues de synthèse, enfin, couvrent de larges inventaires et servent surtout à remonter aux sources primaires.
+Ces travaux apportent des méthodes réutilisables et des observations faites sur le terrain burkinabè. Au-delà de ces exemples, le corpus mêle des types d'étude qui ne renseignent pas les mêmes choses. Nous en distinguons trois. Les enquêtes ethnobotaniques et ethnopharmacologiques se font auprès des tradipraticiens ou sur les marchés. Leurs tableaux donnent, pour chaque plante, son nom local, la partie employée, la préparation et la maladie soignée. Une étude de laboratoire rapporte plutôt une activité mesurée, une concentration et parfois le lieu de récolte de l'échantillon. Elles disent en revanche peu de chose des noms locaux et des préparations. Les revues de synthèse, enfin, couvrent de larges inventaires et servent surtout à remonter aux sources primaires.
 
 Nous avons appliqué quatre règles à l'extraction. Chaque source ne renseignait que les champs qu'elle mesurait. Nous avons laissé vides les champs non couverts, sans les compléter par déduction. Nous n'avons pas retenu comme fait établi un usage traditionnel rapporté dans un article expérimental sans référence ethnobotanique. Enfin, nous n'avons pas additionné les nombres d'espèces d'une source à l'autre, car une revue peut reprendre les espèces documentées dans les enquêtes qu'elle cite.
 
@@ -496,15 +496,15 @@ Les concepts de base y figurent, et les raisonneurs testés n'ont relevé aucune
 
 \subsubsection{Ajout de classes}
 
-Nous avons ajouté 40 classes à celles conservées d'ontoMEDTRAD. Le modèle adapté compte également 25 propriétés objet, dont 20 ajoutées, et 20 propriétés de données, dont 15 ajoutées. Les classes ajoutées couvrent notamment les noms vernaculaires, les usages thérapeutiques, les niveaux de preuve, les sources et les préparations. D'autres concernent des parties végétales complémentaires, les composés chimiques, les activités pharmacologiques et les effets toxicologiques. Ces ajouts définissent le modèle conceptuel. Les individus et données extraits sont intégrés lors de la phase 4. Ces ajouts structurent des connaissances locales et scientifiques à différents niveaux. Ils ne préchargent pas les valeurs, comme les noms, pathologies, régions ou composés. Celles-ci proviennent des sources du corpus et sont enregistrées dans la base avec leur provenance.
+Nous avons ajouté 63 classes aux 29 conservées d'ontoMEDTRAD. OntoPlantMedBF compte ainsi 92 classes. Elle a aussi 29 propriétés objet, dont 24 ajoutées, et 31 propriétés de données, dont 26 ajoutées. Une partie de ces ajouts a été faite pendant le peuplement, en phase 4. Les classes ajoutées couvrent notamment les noms vernaculaires, les usages thérapeutiques, les niveaux de preuve, les sources et les préparations. D'autres concernent des parties végétales complémentaires, les modes d'administration, les composés chimiques, les activités pharmacologiques et les effets toxicologiques. Ces classes forment un cadre vide. Aucun nom de plante, aucune maladie ni aucune région n'y a été saisi à l'avance. Ces valeurs arrivent en phase 4 avec les individus extraits, et chacune garde la référence du document qui la rapporte.
 
 \subsubsection{Ajout de propriétés}
 
-Les propriétés de données ajoutées décrivent le nom local, le niveau de preuve, le type d'étude, la référence, la dose et la toxicité. Des champs texte complètent les noms vernaculaires et décrivent une activité ou un effet. Du côté des propriétés objet, l'usage est relié à sa maladie cible, à la partie employée, à la préparation et à sa source. D'autres portent sur les composés, les activités pharmacologiques, les risques et les localités. Le modèle garde ainsi un nom en mooré, des coordonnées ou la page d'une référence. Pour le Burkina Faso, ontoMEDTRAD ne prévoyait pas ces détails.
+Une propriété de données porte une valeur simple, comme un nom en mooré, un DOI ou une dose. Celles que nous avons ajoutées concernent le nom local, le niveau de preuve, le type d'étude, la référence, la dose et la toxicité. Des champs de texte libre décrivent en outre une activité ou un effet. Une propriété objet relie au contraire deux individus. L'usage est ainsi rattaché à sa maladie cible, à la partie employée, à sa préparation et à sa source. D'autres relient la plante à ses composés, à ses activités, à ses risques et à ses localités. Le modèle d'origine ne prévoyait aucun de ces détails propres au Burkina Faso.
 
 \subsubsection{Modification de relations}
 
-Nous avons d'abord relié entre eux la plante, l'usage, la maladie, la partie utilisée et la préparation. La traçabilité a ensuite été étendue à tout le graphe. La propriété objet \textit{estDocumenteePar} rattache une ressource à la source scientifique qui en parle. Ses sous-propriétés précisent ce que la source documente. Ce peut être une plante, un usage, un nom vernaculaire, une activité, un composé ou un effet toxicologique. La propriété \textit{aPourNiveauDePreuve} associe de son côté un usage au niveau indiqué par la source. Un tel lien rapporte ce qu'affirme un document, sans en faire une recommandation thérapeutique ni une preuve clinique. Le modèle d'origine reposait sur la relation « est un » et sur la relation partie-tout, et ne pouvait pas exprimer ces liens.
+Nous avons d'abord relié entre eux la plante, l'usage, la maladie, la partie utilisée et la préparation. La traçabilité a ensuite été étendue à tout le graphe. La propriété objet \textit{estDocumenteePar} rattache une ressource à la source scientifique qui en parle. Elle a six sous-propriétés, une par type de fait documenté, de la plante à l'effet toxicologique. L'usage reçoit en plus, par \textit{aPourNiveauDePreuve}, le niveau que lui donne sa source. Ce lien enregistre ce que dit un document. Il ne transforme pas l'usage en recommandation thérapeutique. Le modèle d'origine reposait sur la relation « est un » et sur la relation partie-tout, et ne pouvait pas exprimer ces liens.
 
 \subsubsection{Lien avec le volet modèle de données}
 
@@ -532,12 +532,12 @@ Nous avons sélectionné les documents selon les critères suivants :
 \item \textbf{Identification de la plante} : le nom scientifique est précisé.
 \item \textbf{Disponibilité d'une référence scientifique} : le document est publié dans une revue à comité de lecture, une thèse, un mémoire ou un rapport de recherche.
 \item \textbf{Fiabilité} : les sources sont vérifiables et citées.
-\item \textbf{Actualité} : à intérêt égal, un document récent passe avant un ancien, mais les travaux fondateurs restent admis.
+\item \textbf{Actualité} : entre deux documents de même intérêt, nous préférons le plus récent, sans écarter les inventaires anciens qui servent encore de référence.
 \end{itemize}
 
 \subsubsection{Application des critères et organisation du corpus}
 
-Un document entrait dans le corpus s'il portait sur des plantes médicinales du Burkina Faso et donnait leur nom scientifique. Il devait aussi être publié ou validé par une institution scientifique, avec des sources vérifiables. Nous avons écarté les textes non scientifiques, ceux qui n'identifiaient pas les plantes et les documents anciens devenus sans valeur de référence. Au terme de ce tri, 35 documents scientifiques forment le volet données du corpus. Chacun a été classé selon son type, ses plantes, ses pathologies et sa région.
+Pour entrer dans le corpus, un document devait traiter de plantes médicinales du Burkina Faso et les désigner par leur nom scientifique. Nous exigions aussi qu'il soit publié, ou validé par une université ou un institut, et que ses sources puissent être vérifiées. Nous avons écarté les textes non scientifiques, ceux qui n'identifiaient pas les plantes et les documents anciens devenus sans valeur de référence. Au terme de ce tri, 35 documents scientifiques forment le volet données du corpus. Chacun a été classé selon son type, ses plantes, ses pathologies et sa région.
 
 \textbf{Livrable} : 35 documents scientifiques retenus, qui forment le volet données du corpus.
 
@@ -583,7 +583,7 @@ Nous avons organisé les données selon le modèle de l'ontologie, par type de c
 
 \subsubsection{Import et ajustement du modèle dans le graphe}
 
-OntoPlantMedBF, avec sa structure réajustée et ses données, a ensuite été chargée dans Neo4j. Chaque entité y devient un nœud, chaque lien une relation et chaque caractéristique une propriété, comme le prévoit le modèle ontologique. Les principaux nœuds décrivent les plantes, les maladies, les usages, les parties, les préparations, les sources, les composés et les régions. Les relations gardent les identifiants de l'ontologie. Parmi les propriétés conservées figurent les noms, le niveau de preuve, le DOI et les coordonnées géographiques.
+OntoPlantMedBF, avec sa structure réajustée et ses données, a ensuite été chargée dans Neo4j. Un individu de l'ontologie y devient un nœud, et une propriété objet une relation de même nom. Les propriétés de données sont recopiées sur les nœuds, qu'il s'agisse d'un nom, d'un niveau de preuve, d'un DOI ou de coordonnées. Le graphe compte ainsi des nœuds pour les plantes, les maladies, les usages, les parties, les préparations, les sources, les composés et les régions.
 
 \subsubsection{Import des données}
 
@@ -608,7 +608,7 @@ Cette phase a produit le dispositif numérique, composé du système RAG et de l
 
 \subsubsection{Architecture et intégration des composants}
 
-L'architecture relie l'utilisateur à Streamlit, LangChain, Neo4j et Llama 3 jusqu'à la réponse. Elle associe la recherche dans la base à la génération par le modèle de langue et conserve le lien entre les informations et leurs sources. Le chapitre \ref{chap:conception_developpement} décrit la chaîne de traitement, de l'interprétation de la question à l'affichage des références. Pour intégrer ces composants, nous avons connecté l'application à Neo4j et au modèle de langue, puis configuré les consignes de génération des réponses.
+La question de l'utilisateur part de Streamlit, passe par LangChain, interroge Neo4j et revient sous forme de réponse rédigée par Llama 3. Les faits lus dans la base gardent en chemin leur source, que la réponse affiche. Nous avons relié l'application à Neo4j et au modèle, puis écrit les consignes qui encadrent la rédaction. Le chapitre \ref{chap:conception_developpement} détaille cette chaîne, de l'analyse de la question à l'affichage des références.
 
 \subsubsection{Développement de l'application web}
 
@@ -696,7 +696,7 @@ Ces mesures sont calculées par question, puis moyennées sur les 45 questions d
 
 \subsubsection{Évaluation de l'application web}
 
-Nous avons évalué l'application web selon les quatre critères présentés dans le tableau \ref{tab:eval_web}. Trois d'entre eux devaient être mesurés par un questionnaire soumis à des étudiants, des chercheurs et des tradipraticiens. Cette campagne n'a pas été menée. Seule la performance, c'est-à-dire le temps de réponse, a été mesurée, et le chapitre \ref{chap:resultats_discussion} en donne les résultats.
+Nous avons évalué l'application web selon les quatre critères présentés dans le tableau \ref{tab:eval_web}. La performance, c'est-à-dire le temps de réponse, a été mesurée sur les 50 questions du jeu d'évaluation. Les trois autres critères ont fait l'objet d'un test exploratoire. Il a réuni deux étudiants, l'un en biologie, l'autre en pharmacie, et un informaticien extérieur au projet. Chacun a accompli cinq tâches, comme chercher les plantes d'une maladie ou retrouver la source d'un usage. Il a ensuite répondu à trois questions sur la clarté des réponses, l'utilité des sources et l'usage qu'il ferait de l'application. Trois participants suffisent à révéler la plupart des problèmes d'utilisation, sans permettre de généraliser \cite{nielsen_mathematical_1993}. Le chapitre \ref{chap:resultats_discussion} donne les résultats de ces deux mesures.
 
 \begin{table}[H]
 \centering
@@ -706,11 +706,11 @@ Nous avons évalué l'application web selon les quatre critères présentés dan
 \hline
 \textbf{Critère} & \textbf{Description} & \textbf{Méthode} \\
 \hline
-Facilité d'utilisation & L'interface est intuitive & Questionnaire \\
+Facilité d'utilisation & L'interface est intuitive & Tâches observées \\
 \hline
-Compréhension & Les réponses sont claires & Questionnaire \\
+Compréhension & Les réponses sont claires & Questions ouvertes \\
 \hline
-Utilité & L'application répond aux besoins & Questionnaire \\
+Utilité & L'application répond aux besoins & Questions ouvertes \\
 \hline
 Performance & Temps de réponse & Mesure \\
 \hline

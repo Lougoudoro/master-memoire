@@ -2232,6 +2232,46 @@
       \endverb
       \keyw{artificial intelligence (AI),biomedical natural language processing (NLP),domain-specific language models,healthcare AI,large language models (LLMs),medical question answering,Retrieval-Augmented Generation (RAG)}
     \endentry
+    \entry{nielsen_mathematical_1993}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=753054f71283d85f82cda8e35daf6bac}{%
+           family={Nielsen},
+           familyi={N\bibinitperiod},
+           given={Jakob},
+           giveni={J\bibinitperiod}}}%
+        {{hash=f5e0d418f5c3737f54ae9933b0cfc7fe}{%
+           family={Landauer},
+           familyi={L\bibinitperiod},
+           given={Thomas\bibnamedelima K.},
+           giveni={T\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Amsterdam}%
+      }
+      \list{publisher}{1}{%
+        {ACM}%
+      }
+      \strng{namehash}{f2a5683ee7c93ce6cb8b96e419ed5e5a}
+      \strng{fullhash}{f2a5683ee7c93ce6cb8b96e419ed5e5a}
+      \strng{fullhashraw}{f2a5683ee7c93ce6cb8b96e419ed5e5a}
+      \strng{bibnamehash}{f2a5683ee7c93ce6cb8b96e419ed5e5a}
+      \strng{authorbibnamehash}{f2a5683ee7c93ce6cb8b96e419ed5e5a}
+      \strng{authornamehash}{f2a5683ee7c93ce6cb8b96e419ed5e5a}
+      \strng{authorfullhash}{f2a5683ee7c93ce6cb8b96e419ed5e5a}
+      \strng{authorfullhashraw}{f2a5683ee7c93ce6cb8b96e419ed5e5a}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the {INTERACT} '93 and {CHI} '93 Conference on Human Factors in Computing Systems}
+      \field{title}{A Mathematical Model of the Finding of Usability Problems}
+      \field{year}{1993}
+      \field{pages}{206\bibrangedash 213}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1145/169059.169166
+      \endverb
+    \endentry
     \entry{omg_uml_2017}{manual}{}{}
       \name{author}{1}{}{%
         {{hash=4d6b6fbad838f7618c462458711482fa}{%

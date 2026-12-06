@@ -16,11 +16,21 @@
     },
     "latex-workshop.latex.recipes": [
         {
+            "name": "latexmk (avec Perl)",
+            "tools": ["latexmk"]
+        },
+        {
             "name": "pdflatex, biber, pdflatex x2 (sans Perl)",
             "tools": ["pdflatex", "biber", "pdflatex", "pdflatex"]
         }
     ],
+    "latex-workshop.latex.recipe.default": "first",
     "latex-workshop.latex.tools": [
+        {
+            "name": "latexmk",
+            "command": "latexmk",
+            "args": ["-synctex=1", "-interaction=nonstopmode", "-file-line-error", "-pdf", "%DOC%"]
+        },
         {
             "name": "pdflatex",
             "command": "pdflatex",

@@ -1,0 +1,871 @@
+Chapitre III
+Conception du système
+Introduction du chapitre
+Ce chapitre décrit le système conçu pour donner accès aux connaissances scientifiques sur les plantes médicinales du Burkina Faso. Il présente OntoPlantMedBF, l’ontologie adaptée et peuplée, le modèle de la base de connaissances orientée graphe, la chaîne de traitement du système RAG et l’architecture de l’application web. Leur mise en œuvre est décrite au chapitre IV.
+Nous avons modélisé ce système en UML, pour Unified Modeling Language, un langage graphique dont l’Object Management Group maintient la spécification [48]. Cette notation distingue ce qu’un système contient de ce qu’il fait. Deux diagrammes de classes décrivent la structure de l’ontologie. Un diagramme de cas d’utilisation recense les actions offertes à l’utilisateur, et trois diagrammes de séquence en suivent le déroulement. Ils représentent donc le système dans son état final, limites comprises.
+III.1 Ontologie adaptée et enrichie
+En phase 2a, nous avons sélectionné l’ontologie ontoMEDTRAD [36] (section II.2.2 du chapitre II) comme point de départ. Ce modèle constituait une base solide, mais incomplète pour le contexte burkinabè. Il ne représentait ni les noms vernaculaires locaux, ni les niveaux de preuve, ni la traçabilité détaillée des sources. Nous en avons adapté le modèle conceptuel en phase 3a, puis l’avons peuplé en phase 4 avec les individus extraits en phase 3b. Le résultat est l’ontologie OntoPlantMedBF, importée ensuite dans Neo4j.
+III.1.1 Vue d’ensemble du modèle
+Le chapitre II a décrit l’ontologie d’origine et la manière dont nous en avons reconstitué la structure. Nous en avons retenu une partie du schéma, que nous avons étendue selon les besoins de l’étude. La figure III.1 présente la structure de l’ontologie initiale, reconstituée à partir de la thèse.
+39
+
+(a) Partie supérieure de la hiérarchie
+
+(b) Partie inférieure de la hiérarchie
+
+Figure III.1 – L’ontologie initiale ontoMEDTRAD reconstituée sous Protégé 5 (arbre des classes)
+
+Nous avons retenu d’ontoMEDTRAD les concepts relatifs aux plantes médicinales, à leurs parties, aux modes de préparation, aux maladies, à la localisation et aux références scientifiques. Nous les avons complétés par les classes et relations nécessaires au périmètre de notre étude. Elles portent notamment sur les usages thérapeutiques, les noms vernaculaires, les niveaux de preuve, la traçabilité documentaire, la phytochimie et la toxicologie. Nous avons écarté les modules hors périmètre, dont la couche d’iconisation ontoICONE et les concepts relatifs aux praticiens, aux patients, à l’examen clinique et à l’anamnèse. L’iconisation étant un choix de représentation visuelle, son retrait ne remet pas en cause la réutilisation du modèle conceptuel. Le tableau III.1 détaille ces choix.
+
+Table III.1 – Concepts retenus et écartés lors de l’adaptation
+
+Concepts retenus Concepts écartés
+
+Justification
+
+Plante, types et
+
+Iconisation (ontoICONE : Représentation visuelle des plantes,
+
+parties de plante
+
+Forme, Silhouette,
+
+hors du périmètre du système
+
+Couleur. . .)
+
+Maladie (catégories Praticiens (PMT, professions, Gestion de la pratique des
+
+CIM-10)
+
+expériences)
+
+tradipraticiens, non utilisée
+
+Mode de préparation Patient, état du patient,
+
+Suivi clinique des patients, hors du
+
+anamnèse, examen clinique périmètre
+
+Références
+
+Indices (signes, symptômes) Diagnostic clinique, non exploité
+
+scientifiques
+
+Localité, Pays
+
+Glossaire, croyances,
+
+Dimensions culturelles et
+
+loi-cadre
+
+réglementaires, non exploitées
+
+Noms vernaculaires Langues (LangueLocales, Dimension linguistique reprise par les
+
+en langues locales LangueOfficielle)
+
+noms vernaculaires
+
+Nous n’avons pas repris tels quels les concepts de recette, d’ingrédient et de remède d’ontoMEDTRAD. Nous avons retenu les classes UsageTherapeutique et Preparation pour représenter les besoins correspondants sous une forme adaptée. Nous n’avons pas conservé la classe générale Langues comme axe autonome. Nous avons représenté la langue associée à un nom vernaculaire au moyen des propriétés
+
+40
+
+de nom local et de code de langue. La figure III.2 présente le modèle réduit aux concepts retenus dans Protégé 5. Cette étape intermédiaire a servi de base à la construction d’OntoPlantMedBF.
+
+Figure III.2 – Concepts d’ontoMEDTRAD conservés comme base d’OntoPlantMedBF
+Le tableau III.2 compare l’ontologie d’origine à OntoPlantMedBF. OntoPlantMedBF compte 92 classes, dont 29 reprises d’ontoMEDTRAD et 63 ajoutées. Quarante de ces ajouts datent de la phase 3a. Les autres ont été introduits en phase 4, avec les modes d’administration et de préparation, les parties de plante et les propriétés de posologie.
+
+Table III.2 – Statistiques de l’ontologie d’origine et d’OntoPlantMedBF
+
+Indicateur
+
+Ontologie d’origine
+
+OntoPlantMedBF
+
+Concepts (classes)
+
+144
+
+92 (63 ajoutées)
+
+Propriétés objet
+
+76
+
+29 (24 ajoutées)
+
+Propriétés de données
+
+16
+
+31 (26 ajoutées)
+
+Individus
+
+789
+
+6 877
+
+Axiomes
+
+2 734
+
+62 955
+
+Les 789 individus d’origine, liés aux sources d’ontoMEDTRAD, n’ont pas été repris. OntoPlantMedBF ne contient que les individus extraits de notre corpus. La figure III.3 présente la hiérarchie de ses 92 classes.
+
+41
+
+(a) Des activités aux modes d’administration
+
+(b) Des modes de préparation aux (c) Des parties de plante aux usages
+
+parties de plante
+
+thérapeutiques
+
+Figure III.3 – Hiérarchie des classes d’OntoPlantMedBF sous Protégé 5
+
+Les captures de Protégé suivent l’ordre alphabétique de l’arbre et répartissent la hiérarchie sur trois images. Aucune ne montre donc le modèle en entier. La figure III.4 le regroupe en un seul schéma, afin de faire apparaître les thèmes les plus détaillés. Chaque flèche à pointe creuse se lit « est une sous-classe de ». Un individu d’une classe appartient aussi à toutes les classes placées au-dessus d’elle. Un décocté, par exemple, est une forme galénique, donc une préparation. Les couleurs distinguent six thèmes, que le diagramme de classes de la section III.1.5 reprend.
+
+42
+
+Figure III.4 – Hiérarchies des classes d’OntoPlantMedBF
+Les 92 classes se répartissent en dix hiérarchies, auxquelles s’ajoutent huit classes sans sous-classe. La profondeur ne dépasse pas deux niveaux sous la classe de tête. Trois hiérarchies réunissent 48 classes, soit plus de la moitié du modèle. Il s’agit des parties de plante, avec 23 classes, des modes de préparation, avec 13, et des modes d’administration, avec 12. Ces trois thèmes décrivent la recette telle que les enquêtes ethnobotaniques la rapportent. Elles nomment l’organe prélevé, l’opération subie et la voie par laquelle le remède est donné. Les représenter par des classes rend ces notions comparables d’une source à l’autre.
+Le schéma montre aussi deux distinctions propres au domaine. La première sépare l’opération du produit qui en résulte. La décoction relève de ModeDePreparation, tandis que le décocté relève de Preparation, parmi les formes galéniques. La seconde sépare les organes aériens, les organes souterrains et les écorces. Elle conserve la précision des sources qui écrivent « écorce de tronc », sans perdre le rattachement à la classe Ecorce. Les écorces de racine et de tronc sont aussi déclarées sous-classes directes de PartieDePlante. Ce second lien découle déjà du premier, et la figure ne le trace pas.
+Les huit classes sans sous-classe comprennent UsageTherapeutique, NomVernaculaire et NiveauDePreuve. Leurs individus se distinguent par leurs propriétés et leurs relations. La figure décrit le schéma sans son remplissage. Les treize effets toxicologiques sont rattachés à leur classe générale, sans distinguer la toxicité hépatique de la toxicité nerveuse.
+Le schéma précédent a été dessiné à partir de l’ontologie. Nous l’avons confronté à une vue que Protégé calcule lui-même avec son module OntoGraf (figure III.5). Le graphe part de la classe racine owl:Thing, commune à toutes les classes d’une ontologie OWL. Ses flèches vont de la classe générale
+43
+
+vers la sous-classe, dans le sens inverse de celles d’UML. Les classes y portent leur libellé français au lieu de leur identifiant. Le signe « + » de la racine indique que d’autres classes ne sont pas déployées.
+Figure III.5 – Vue OntoGraf d’une partie de la hiérarchie des classes sous Protégé 5 La vue déploie 32 classes, choisies autour des notions de plante, de préparation et de source. On y retrouve les cinq types de plante, les six formes galéniques et les douze modes de préparation. SourceScientifique y apparaît comme une spécialisation de ReferenceScientifique. Tous ces liens concordent avec ceux de la figure III.4. La classe UsageTherapeutique, encadrée en bleu car elle était sélectionnée, y reste isolée. OntoGraf ne trace ici que les liens de sous-classe, alors qu’un usage se définit par ses relations avec les autres classes. Cette limite justifie le diagramme de classes de la section III.1.5.
+III.1.2 Classes ajoutées
+Nous avons construit OntoPlantMedBF en ajoutant au schéma initial des classes utiles à la représentation des connaissances ethnobotaniques et pharmacologiques étudiées. Ces ajouts complètent la sélection des concepts conservés. Le tableau III.3 en résume les principaux axes, sans lister toutes les classes.
+Nous avons inséré les classes ajoutées dans les hiérarchies existantes lorsque cela était pertinent. Les parties végétales spécialisent PartieDePlante, les formes galéniques et les procédés sont rattachés à Preparation ou à ModeDePreparation, et les catégories de métabolites spécialisent ComposeChimique. Les classes NomVernaculaire, NiveauDePreuve, UsageTherapeutique et ActivitePharmacologique structurent les désignations locales, la qualification rapportée par les sources, les usages et les résultats pharmacologiques.
+III.1.3 Propriétés ajoutées
+Nous avons ajouté des propriétés de données pour décrire les noms vernaculaires, les usages, les niveaux de preuve, les activités pharmacologiques, les effets toxicologiques et les sources. La capture Protégé de la figure III.6 montre l’arborescence des propriétés de données. Elle comprend aussi des propriétés conservées de l’ontologie initiale ; le tableau III.4 présente des exemples d’ajouts.
+44
+
+Ensemble de classes ajouté Maladies et indications thérapeutiques Noms vernaculaires
+Localisation
+Niveaux de preuve
+Sources et traçabilité
+Préparations, parties et administration Phytochimie et sécurité
+
+Table III.3 – Classes ajoutées à l’ontologie
+
+Ce qu’il représente
+
+Exemples de concepts
+
+Catégories et indications du domaine
+Désignations locales et langue associée Localités et régions pour structurer les données géographiques Qualification telle que rapportée par la source Références et repères permettant de retrouver l’information Organes végétaux, procédés, formes et modes d’administration Composés, activités pharmacologiques et effets toxicologiques rapportés
+
+Concepts définis dans le schéma ; données instanciées depuis les sources Nom textuel et code de langue, si fournis Classes et individus issus des sources Traditionnel, in vitro, in vivo, clinique DOI, page, section et source
+Classes et individus selon les informations extraites Classes de composés et de risques ; faits sourcés
+
+Table III.4 – Propriétés ajoutées à l’ontologie
+
+Propriété
+
+Rôle
+
+nomMoore, nomDioula, nomFulfulde Noms vernaculaires de la plante dans les langues locales
+
+estLocaliseeA
+
+Localisation géographique de la plante (vers Localite)
+
+nomVernaculaireTexte, codeLangue Représentation structurée du nom local et de sa langue
+
+niveauPreuve, typeEtude
+
+Niveau de preuve rapporté par la source et type d’étude
+
+source, DOI, page, section
+
+Traçabilité documentaire de chaque connaissance
+
+Dosage, toxicité
+
+Précautions d’emploi documentées par les sources
+
+descriptionActivite, effetToxicologique Description des résultats rapportés
+
+45
+
+Les propriétés de données ajoutées sont des chaînes de caractères de type xsd:string. Nous avons créé nomMoore, nomDioula et nomFulfulde pour décrire les noms locaux. Les propriétés nomVernaculaireTexte et codeLangue associent un nom vernaculaire à sa langue. Quand la source précise la langue, le nom est rangé sous nomMoore, nomDioula ou nomFulfulde, et codeLangue reste vide. L’usage est décrit par niveauPreuve, typeEtude, source et dosage. Pour la référence, seul doi est rempli. La page et la section figurent en effet dans la propriété source de chaque usage. La propriété toxicite est prévue pour les précautions rapportées pour une plante. Elle n’y a pas de valeur, et les effets rapportés sont portés par la classe EffetToxicologique. Les propriétés descriptionActivite et effetToxicologique décrivent les résultats rapportés. La localisation est décrite par estLocaliseeA, du domaine Plante à la classe Localite, en complément de aCoordoneesGPS, conservée de l’ontologie d’origine.
+Figure III.6 – Arborescence des propriétés de données dans Protégé
+III.1.4 Relations ajoutées
+Nous avons ajouté des propriétés objet pour relier les plantes à leurs usages, et les usages aux maladies cibles, aux parties utilisées, aux préparations et aux niveaux de preuve. D’autres relient les plantes aux composés, aux activités et aux effets toxicologiques rapportés. Nous avons aussi structuré la provenance documentaire autour de la relation générale estDocumenteePar et de ses sous-propriétés. La capture Protégé de la figure III.7 montre cette hiérarchie et comprend également des propriétés conservées. Le tableau III.5 présente les principales relations ajoutées.
+Le niveau de preuve est porté par l’usage, tel que sa source le donne, et nous ne l’avons pas réévalué. La propriété niveauPreuve garde le terme employé par l’auteur. La relation aPourNiveauDePreuve pointe, elle, vers un individu de la classe NiveauDePreuve. La relation générale estDocumenteePar rattache les ressources à une source scientifique. Nous l’avons spécialisée par provientDe pour les
+46
+
+Table III.5 – Relations ajoutées à l’ontologie
+
+Relation
+
+Signification
+
+estDocumenteePar
+
+Relation générique rattachant une ressource ou
+
+affirmation à sa source scientifique
+
+estDocumenteeDans
+
+Sous-propriété : relie une plante aux documents qui la
+
+décrivent
+
+aPourNomVernaculaire
+
+Rattache une plante à ses désignations locales
+
+estLocaliseeA
+
+Associe une plante à sa localisation géographique
+
+(Localite)
+
+provientDe, aPourNiveauDePreuve Rattachent un usage à sa source et au niveau déclaré
+
+aPourPartieUtilisee,
+
+Relient un usage à la partie végétale et à la préparation
+
+aPourPreparation
+
+rapportées
+
+aPourMaladieCible, estRapportePour Relient l’usage à la maladie cible et la plante à l’usage
+
+documenté
+
+contientCompose, presenteActivite Représentent les composés et activités rapportés par les
+
+sources
+
+presenteEffetToxicologique
+
+Relie une plante à un effet toxicologique rapporté
+
+usages, estDocumenteeDans pour les plantes et des relations équivalentes pour les noms vernaculaires, les activités, les composés et les effets toxicologiques. Les individus n’emploient que deux niveaux de preuve, qui désignent des usages rapportés. Nous les avons placés au rang 7 de l’échelle à sept niveaux, celui des savoirs traditionnels.
+
+Figure III.7 – Arborescence des propriétés objet dans Protégé 47
+
+III.1.5 Diagramme de classes
+Les sections précédentes ont présenté séparément les classes, les propriétés et les relations. Le diagramme de classes de la figure III.8 les réunit et montre comment un fait s’y inscrit, de la plante à sa source. Il sert aussi de référence au passage vers le graphe, décrit à la section III.2, car Neo4j en reprend les noms. Il représente les 21 classes reliées par des propriétés objet, sans leurs sous-classes. Les 31 propriétés de données y figurent comme attributs de type string. Les 29 propriétés objet y figurent comme associations, orientées du domaine vers la portée. Les couleurs regroupent les classes par thème, de la botanique à la traçabilité des sources.
+Figure III.8 – Diagramme de classes d’OntoPlantMedBF La classe UsageTherapeutique occupe le centre du diagramme. Chaque usage est rattaché à une plante par estRapportePour. Il est relié à sa maladie cible, à la partie utilisée, à sa préparation, à son niveau de preuve et à sa source. Une relation directe entre la plante et la maladie aurait été plus simple, mais elle n’aurait pu porter aucune de ces précisions. Elle aurait aussi confondu les usages rapportés plusieurs fois. La base compte en effet 1 676 usages pour 1 561 couples distincts de plante et de maladie.
+48
+
+Parmi ces couples, 92 ont plusieurs usages. Lannea microcarpa contre la diarrhée en est un exemple. Ky et al. [38] rapportent une décoction de racine, prise par voie orale ou en lavement. Zerbo et al. [75] rapportent une macération de feuilles prise par voie orale. Le modèle garde ces deux usages distincts, chacun avec sa recette et sa source.
+Autour de ce noyau, quatre groupes de classes complètent la description. La plante porte son identité botanique, par sa famille et son genre, ainsi que ses noms vernaculaires et ses localités. Les composés, les activités pharmacologiques et les effets toxicologiques se rattachent directement à elle, car ils décrivent l’espèce. La préparation porte le procédé, les ingrédients et l’excipient. L’association associePlante relie 93 préparations aux autres plantes de la recette, ce qui représente les remèdes composés.
+Le bas du diagramme porte l’exigence de traçabilité posée par la problématique. Toutes les classes de faits aboutissent à SourceScientifique, par estDocumenteePar ou l’une de ses six sous-propriétés. La propriété générale est déclarée pour toute ressource, mais seules les préparations l’emploient directement, d’où son tracé. Chaque usage a exactement une source, alors qu’une plante peut en avoir jusqu’à huit. La source identifie la publication par son DOI. La page varie d’un fait à l’autre, et c’est l’attribut source de l’usage qui la donne. L’attribut passageSource y ajoute les mots relevés dans le document.
+L’ontologie ne déclare aucune cardinalité. Les multiplicités indiquées ont donc été relevées dans la base peuplée. Une plante peut ainsi être rattachée à plusieurs familles, jusqu’à trois dans la base. De même, une préparation n’appartient qu’à un seul usage, car chaque recette extraite est enregistrée séparément. Le diagramme décrit ce que le modèle peut représenter, même quand les documents extraits ne le renseignent pas.
+III.2 Base de connaissances orientée graphe
+Nous avons utilisé Neo4j Desktop pour stocker et interroger les connaissances extraites selon le schéma de l’ontologie. Cette base représente les liens entre plantes, usages, propriétés et sources, que nous avons parcourus au moyen de requêtes. Nous décrivons ici le passage du modèle ontologique au graphe. Son import et son interrogation sont présentés au chapitre IV.
+Chaque individu de l’ontologie devient un nœud portant sa classe et ses superclasses, et chaque propriété objet devient une relation du même nom, conformément à l’ontologie peuplée. Les propriétés de données deviennent des propriétés du nœud. Nous recopions aussi quelques valeurs, comme le nom scientifique ou l’identifiant de source, sous des noms plus simples pour l’affichage. Le tableau III.6 présente les principaux types de nœuds.
+Les relations du graphe portent le nom des propriétés objet d’OntoPlantMedBF, présentées au tableau III.5. Les noms Neo4j étant les identifiants OWL, la correspondance préserve le domaine et la portée définis dans l’ontologie. L’import contrôle ce domaine et cette portée pour chaque relation.
+III.3 Système RAG d’accès aux connaissances
+Nous avons utilisé des modèles de langue à deux étapes. Nous les avons d’abord sollicités pour extraire et structurer les connaissances du corpus, puis mis en place un système RAG pour interroger le graphe en langage naturel. Cette section présente la conception de ce système. L’extraction des connaissances et le câblage des composants sont décrits au chapitre IV, section IV.1.
+Nous avons mis en place un système de génération augmentée par récupération, ou RAG pour Retrieval-Augmented Generation. Il associe la recherche dans le graphe à la génération de réponses par un modèle de langue [39]. Son architecture relie l’utilisateur, Streamlit, Neo4j et Llama 3 (figure III.9). Nous avons confié la sélection des données au modèle, selon une approche Text2Cypher. Llama 3 écrit une requête Cypher à partir de la question, puis rédige sa réponse avec les lignes que Neo4j renvoie.
+49
+
+Table III.6 – Correspondance entre les classes de l’ontologie et les nœuds du graphe
+
+Nœud
+
+Classe de l’ontologie
+
+Propriétés principales
+
+Plante
+
+Plante
+
+Nom scientifique, famille,
+
+noms vernaculaires
+
+Maladie
+
+Maladie
+
+Libellé repris de la source
+
+UsageTherapeutique UsageTherapeutique
+
+Niveau de preuve rapporté,
+
+type d’étude, passage
+
+source, dosage
+
+PartieDePlante
+
+PartieDePlante et ses sous-classes
+
+Partie utilisée
+
+Preparation,
+
+Preparation, ModeDePreparation et Procédé, forme et
+
+ModeDePreparation leurs sous-classes
+
+ingrédients rapportés
+
+SourceScientifique SourceScientifique (classe ajoutée)
+
+Titre, auteurs, année, DOI
+
+ComposeChimique ComposeChimique et ses sous-classes Nom du composé
+
+Localite
+
+Localite et ses sous-classes, dont
+
+Nom et coordonnées, si
+
+RegionBF
+
+rapportées
+
+Avec des requêtes fixes, il aurait fallu en écrire une à la main pour chaque forme de question. Le revers est qu’une requête générée peut être fausse sans que l’utilisateur s’en aperçoive. Le système n’accepte donc que des requêtes en lecture, exige qu’elles renvoient les sources et montre la requête exécutée. Le chapitre IV mesure le coût de ce choix.
+
+Figure III.9 – Chaîne de traitement du système RAG
+Le traitement d’une question compte neuf étapes, numérotées comme les flèches de la figure III.9. Le tableau III.7 donne pour chacune son entrée, son traitement et la condition qui l’arrête ou la règle. Une requête qui ne renvoie que des nombres ou des booléens est acceptée sans source. Sa réponse porte alors une mention indiquant qu’il s’agit d’un décompte de la base, et non d’un fait scientifique.
+La figure III.9 montre les composants de la chaîne et les données qu’ils échangent. Elle ne dit pas lequel décide à chaque moment, ni ce qui se passe lorsqu’une étape échoue. La figure III.10 complète cette description par un diagramme de séquence. Elle suit une question depuis l’écran de l’assistant
+50
+
+Table III.7 – Les neuf étapes de la chaîne de traitement du système RAG
+
+Étape
+
+Entrée
+
+Traitement
+
+Paramètre ou condition
+
+1. Réception Question saisie L’utilisateur écrit en langage
+
+Aucune
+
+naturel.
+
+2. Transmission Question
+
+L’application la nettoie et la passe Aucune
+
+à la couche RAG.
+
+3. Repérage des Question
+
+Llama 3 relève les maladies, les Sans terme, une seconde
+
+termes
+
+nettoyée
+
+plantes et les lieux.
+
+consigne juge si une information
+
+est demandée. Sinon,
+
+présentation fixe, sans requête.
+
+4. Préparation Termes relevés Un index plein texte trouve les
+
+Accents ignorés et une faute de
+
+de la consigne
+
+libellés exacts. Le système y joint frappe tolérée par mot. Sur 21
+
+le schéma et des exemples de
+
+exemples, sept sont retenus, en
+
+requêtes.
+
+favorisant les mots rares.
+
+5. Génération Consigne
+
+Llama 3 produit une requête
+
+Une requête d’écriture est
+
+de la requête
+
+Cypher, dont les filtres sont ensuite rejetée, comme celle qui filtre sur
+
+rendus insensibles aux accents. une valeur inconnue de la base.
+
+6. Exécution et Requête
+
+Avant l’exécution, le système
+
+Une seule correction si la
+
+contexte
+
+acceptée
+
+ajoute à la requête la source du fait requête est rejetée ou sans
+
+le plus précis. Il contrôle ensuite résultat. Refus d’une requête
+
+les sources renvoyées.
+
+sans source, sauf décompte.
+
+7. Rédaction Question, faits, Llama 3 rédige à partir de ces seuls Pages de 25 faits. Sans fait,
+
+historique
+
+éléments.
+
+l’absence est signalée sans
+
+récent
+
+appeler le modèle.
+
+8. Contrôle
+
+Réponse
+
+Le système cherche chaque fait Une réponse qui nie
+
+rédigée
+
+dans le texte et ajoute les faits omis l’information sans citer de fait
+
+avec leurs sources.
+
+est écartée, et le système
+
+présente les faits.
+
+9. Affichage
+
+Réponse et
+
+L’interface montre la réponse, les Suite donnée par un bouton
+
+sources
+
+références avec leur DOI et la
+
+au-delà de 25 faits.
+
+requête exécutée.
+
+51
+
+jusqu’à l’affichage de la réponse. Le temps s’écoule de haut en bas. Une flèche pleine représente un appel, une flèche en pointillés son retour, et un rectangle vertical la durée pendant laquelle l’objet travaille. Les objets Assistant et Text2Cypher correspondent aux classes de la couche RAG. Le premier compose la réponse, le second s’occupe seulement de retrouver les faits.
+Les deux cadres opt séparent la requête acceptée de celle qui est rejetée ou ne renvoie rien. Dans ce second cas, le modèle ne reçoit qu’une demande de correction, ce qui borne le nombre d’appels. Les sources renvoyées sont enfin recherchées dans le graphe, pour écarter une référence inventée.
+Figure III.10 – Diagramme de séquence d’une question posée à l’assistant 52
+
+Le cadre alt porte la règle de prudence du système. Sans fait sourcé, l’assistant répond lui-même que l’information n’est pas disponible. Le modèle n’est pas sollicité, et ne peut donc pas combler le vide par une réponse plausible. Lorsque des faits existent, le modèle rédige, puis l’assistant ajoute les faits omis. Avant l’affichage, l’écran demande au détecteur de toxicité les alertes liées aux plantes citées. Ce détecteur lit les effets toxiques dans la base et laisse la réponse inchangée. L’échange est enfin retenu dans la mémoire de session.
+Aucune flèche ne relie le modèle de langue à Neo4j, car toute requête qu’il écrit passe par Text2Cypher, qui la contrôle. Une question ordinaire appelle le modèle trois fois, pour les termes, la requête et la rédaction, et quatre fois s’il faut une correction. Ces appels successifs contribuent aux temps de réponse mesurés au chapitre IV. Enfin, la vérification des sources ne dépend jamais du modèle. Pour la lisibilité, le diagramme omet la réponse aux simples messages de conversation et la vérification des sources des pages suivantes.
+III.4 Architecture de l’application web
+Nous avons développé une application web avec Streamlit pour donner accès au système. Elle recueille les questions, appelle la chaîne RAG et présente les réponses avec leurs sources. Les raisons du choix de Streamlit sont exposées au chapitre II, section II.1.3.
+Nous avons organisé l’application autour d’un point d’entrée, de huit écrans et d’un état de session partagé. Les écrans sont l’accueil, l’assistant, la recherche, les plantes, les pathologies, le graphe, les sources et la page « à propos ». Chaque question posée à l’assistant appelle la couche RAG, qui renvoie une réponse et les sources à afficher.
+L’assistant n’est qu’un des moyens d’accès aux connaissances. Le diagramme de cas d’utilisation de la figure III.11 décrit l’ensemble de ce que l’utilisateur peut faire sur chaque écran. Il fixe le périmètre fonctionnel de l’application, sans entrer dans son fonctionnement interne. Un acteur unique, l’utilisateur, représente les chercheurs, les étudiants et les tradipraticiens visés par la problématique. L’application ne demande ni compte ni profil, et tous disposent des mêmes fonctions. Le modèle de langue intervient comme acteur secondaire, pour la seule interrogation de l’assistant. Neo4j n’apparaît pas comme acteur, car la base fait partie du système représenté.
+L’utilisateur accède aux huit écrans par huit cas principaux, auxquels s’ajoute le démarrage d’une nouvelle conversation. Les relations include marquent une étape toujours réalisée, comme le choix d’une pathologie avant l’affichage de ses usages. Les relations extend marquent une possibilité offerte à l’utilisateur, comme la consultation de la requête exécutée. Leur flèche part du cas facultatif et pointe vers le cas qu’il complète.
+53
+
+Figure III.11 – Diagramme de cas d’utilisation de l’application web 54
+
+Figure III.12 – Diagramme de séquence de l’ouverture de la fiche d’une plante
+Ces cas forment trois ensembles. Le premier est l’interrogation en langage naturel, autour de l’assistant. Les références citées y sont incluses, donc présentées avec toute réponse fondée sur des faits sourcés. Les faits retrouvés et la requête exécutée restent à la demande, pour qui veut vérifier la réponse. Le deuxième ensemble est la consultation directe, par la recherche, le catalogue, les pathologies et le graphe. Elle ne dépend pas du modèle de langue et reste possible lorsqu’il est arrêté. Le troisième concerne la nature des connaissances, avec les sources scientifiques et l’échelle des niveaux de preuve.
+Deux cas relient ces ensembles. La fiche d’une plante n’a pas d’écran propre. Elle s’ouvre depuis la recherche, le catalogue ou les pathologies, ce que traduisent trois relations extend. Elle inclut les usages documentés, leurs sources, les préparations, les composés, les activités et les localités. L’alerte de toxicité étend à la fois l’assistant et la fiche, lorsque la plante concernée a des données toxicologiques.
+55
+
+L’utilisateur est ainsi averti, qu’il pose une question ou qu’il parcoure le catalogue. Le tableau IV.2 du chapitre IV donne l’état de réalisation de ces fonctions.
+Les figures III.12 et III.13 détaillent deux de ces cas. Ils correspondent aux deux sens de lecture de la base, de la plante vers ses usages et de la maladie vers les plantes. La fiche est en outre le point d’arrivée commun à trois écrans. Ces deux parcours n’appellent pas le modèle de langue et n’emploient que des requêtes écrites à l’avance. Les couleurs des figures distinguent les écrans et les vues en bleu, les dépôts en orange et la base en rouge. Dans ces parcours, seuls les dépôts interrogent Neo4j. Un écran peut donc changer de présentation sans que les requêtes soient modifiées.
+Figure III.13 – Diagramme de séquence de la recherche par pathologie L’ouverture d’une fiche passe par l’état de session de Streamlit. Streamlit exécute à nouveau toute la page à chaque action de l’utilisateur, et une variable ordinaire y serait perdue. L’écran des plantes enregistre donc le nom choisi dans l’état de session. La page s’exécute à nouveau, et la vue de la fiche relit ce nom. Comme cette vue est partagée, les trois écrans ouvrent la même fiche sans la programmer trois fois. Le dépôt des plantes envoie alors ses requêtes à Neo4j. La première récupère l’identité de la plante, c’est-à-dire sa famille et ses noms locaux, dont dépend le cadre alt. Pour une plante absente de la base, le traitement s’arrête là, et la vue affiche un message. Pour une plante présente, trois requêtes de plus lisent ses rubriques, ses usages et ses sources. Celle des usages renvoie des lignes à plat, une par combinaison de valeurs. Un usage qui emploie deux parties et deux procédés occupe ainsi quatre lignes. Le dépôt les regroupe par usage avant de les transmettre à la vue. Par prudence, les risques passent avant les usages. Quand la plante a des données de toxicité, un premier cadre opt insère l’encadré des risques juste après l’en-tête et les chiffres clés. Viennent ensuite le tableau des usages, les rubriques en onglets, les références et l’explication des niveaux de preuve. Le
+56
+
+dernier cadre opt montre la fermeture, qui efface le nom de l’état de session. La capture de la figure IV.3, au chapitre IV, présente le résultat à l’écran.
+La figure III.13 décrit le parcours inverse, celui d’un utilisateur qui part d’une maladie. L’écran charge d’abord la liste des maladies de la base, lue une seule fois puis gardée en mémoire. Le premier cadre opt représente cette lecture unique. L’utilisateur choisit ainsi parmi les 180 libellés existants, au lieu de saisir un terme que la base ne connaîtrait pas.
+Le cadre loop se répète pour chaque pathologie choisie. Le dépôt des pathologies renvoie les usages dont une maladie contient le terme, triés par niveau de preuve. Le choix de « Paludisme » ramène donc aussi « Paludisme infantile » et « Paludisme nerveux », enregistrés comme des libellés distincts. Le tri est prévu pour les sept niveaux de l’échelle. Les deux niveaux présents dans la base étant placés au même rang, les usages suivent aujourd’hui l’ordre alphabétique des plantes. L’écran affiche pour chaque pathologie le nombre de plantes et d’usages, puis un tableau. Chaque ligne porte la plante, les parties, la préparation, l’administration et les sources.
+Le dernier cadre opt relie ce parcours au précédent. Un clic sur une ligne du tableau enregistre la plante dans l’état de session. Le cadre ref renvoie alors à la séquence de la figure III.12, sans la redessiner. L’utilisateur passe ainsi d’une maladie à une plante, puis à l’ensemble des usages et des sources de cette plante.
+Conclusion du chapitre
+Ce chapitre a présenté la conception du système issu de la démarche du chapitre II. Nous avons construit OntoPlantMedBF à partir d’ontoMEDTRAD, l’avons adaptée au contexte burkinabè et peuplée avec des connaissances sourcées ; son schéma organise également la base Neo4j. Nous avons décrit la chaîne de traitement du système RAG qui interroge le graphe à partir des questions et l’architecture de l’application web qui présente les réponses. Nous avons rattaché les connaissances à leurs sources et repris les niveaux de preuve rapportés par les documents. Le chapitre IV décrit d’abord la mise en œuvre de ce système. Il évalue ensuite l’ontologie et les réponses du système, mesure les temps de réponse de l’application, puis discute les résultats et leurs limites.
+57
+
+Chapitre IV
+Implémentation, résultats et discussion
+Introduction du chapitre
+Les chapitres précédents ont présenté la démarche suivie et la conception du système. Dans ce chapitre, nous décrivons d’abord sa mise en œuvre, de l’extraction des connaissances à l’application web. Nous exposons ensuite les résultats de l’évaluation de l’ontologie et du système RAG. Suivent les temps de réponse de l’application web et son test auprès de trois utilisateurs. Nous en discutons la portée et les limites au regard des objectifs de la recherche et des systèmes existants.
+IV.1 Implémentation du système
+Cette section décrit la mise en œuvre du système conçu au chapitre III. Elle suit l’ordre de la chaîne, de l’extraction des connaissances à leur import dans Neo4j, puis du câblage du système RAG à l’application web.
+IV.1.1 Extraction assistée des connaissances
+Environnement d’extraction Nous avons réalisé une première extraction avec le modèle gpt-6-luna d’OpenAI, accessible par
+l’environnement OpenWork, en soumettant les documents un par un. Elle a porté sur les documents retenus en phase 3b, en octobre 2026. Le document de Ky et al. [38] était une numérisation sans couche de texte. Il a fallu le passer à la reconnaissance optique de caractères, et son extraction est restée partielle. Nous avons ensuite réalisé une seconde extraction des mêmes documents avec Claude Opus 5.5 d’Anthropic, dans Claude Code, en novembre 2026. Elle reprend le schéma de sortie et les règles de la première. Le modèle y relit les tableaux en image. Il en couvre toutes les lignes, y compris dans le document de Ky et al. C’est cette seconde extraction qui a peuplé l’ontologie. Ses faits ont ensuite été relus par un spécialiste (section IV.2.3).
+Le prompt d’extraction Pour la première extraction, nous avons adressé au modèle une même consigne pour chaque
+document. Longue d’environ 10 700 caractères, elle précise les règles à respecter, les éléments à extraire et le format de sortie. En voici le début :
+Tu es un assistant d’extraction de connaissances scientifiques spécialisé dans l’ethnobotanique, l’ethnopharmacologie et la phytochimie des plantes médicinales du Burkina Faso.
+58
+
+OBJECTIF À partir du document fourni, extrais les informations explicitement présentes et organise-les selon le schéma de connaissances décrit ci-dessous, compatible avec notre ontologie adaptée ontoMEDTRAD.
+RÈGLES IMPÉRATIVES 1. Utilise uniquement les informations présentes dans le document. 2. N’invente, ne déduis et ne complète aucune valeur manquante. 3. Distingue strictement :
+- un usage traditionnel rapporté ; - une activité pharmacologique observée en laboratoire ; - un résultat sur un modèle animal ; - un résultat clinique chez l’humain. [...]
+La consigne interdit aussi de deviner. Un champ que le document ne renseigne pas reçoit null, ou une liste vide. Chaque fait porte la page, la section ou le tableau d’où il vient, comme « p. 1294, Appendix 1 » chez Ky et al. [38]. Deux passages contradictoires sont signalés tels quels, sans arbitrage. Ces règles réduisent le risque de trouver dans une fiche un fait que le document ne contient pas.
+Format de sortie
+La sortie est un document JSON comprenant la description du document, les plantes, les contradictions relevées, les informations absentes et un contrôle de l’extraction. L’extrait suivant est tiré de la fiche d’Acacia albida dans l’extraction de Ky et al. [38] :
+{ "nom_scientifique_source": "Acacia albida Del.", "famille_botanique": "Mimosaceae", "synonymes": [], "noms_vernaculaires": [], "localisations": [{ "localite": "Bissiga, Lalgaye et Tenkodogo", "province": null, "region": "Centre-Est", "coordonnees": null, "reference_passage": { "page": "1289", "section": "Results / Methodology", "citation_courte": "They were conducted in 8 villages from 3 municipalities (Bissiga, Lalgaye and Tenkodogo)" } }], "usages_therapeutiques": [{ "indication_source": "Articular pains", "parties_utilisees": ["écorce"], ... }]
+}
+59
+
+Déroulement et contrôle
+Nous avons traité les documents un par un. Une première version de la consigne, jugée trop longue, a été raccourcie avant l’extraction. Un contrôle automatique en lecture seule a ensuite vérifié les sorties. Les fichiers JSON produits sont tous valides et contiennent 230 fiches de plantes, 277 usages, 46 activités, 51 entrées de composés et 6 observations toxicologiques. Aucun fait n’y est dépourvu de référence au passage source. La seconde extraction crée un usage par indication, ce qui rend ses effectifs non comparables un à un. Elle compte 623 fiches de plantes et 1 734 usages, après retrait des 48 usages sans lien établi avec le Burkina Faso. S’y ajoutent 278 activités, 554 entrées de composés et 13 observations toxicologiques. Pour les neuf documents dotés d’une couche de texte, chaque citation courte a été retrouvée dans le texte de la page annoncée. Le document de Ky et al. [38] a été comparé à une reconnaissance optique de caractères. Sur 1 158 champs, 19 écarts ont été relus en image, et un seul a conduit à une correction. Nous n’avons pas chronométré l’extraction.
+IV.1.2 Import et peuplement
+Nous avons intégré les extractions JSON à l’ontologie sous forme d’individus, en conservant les formulations et les références des sources. Nous avons écarté du peuplement les 25 usages répulsifs et les 33 usages vétérinaires, qui ne sont pas des usages thérapeutiques humains. Faute de lien établi avec le Burkina Faso, nous avons aussi écarté 38 usages de Karou et al. [31] et 10 usages de Rouamba et ses collègues [54]. Nous avons regroupé 22 variantes d’orthographe de noms de plantes, sans fusionner les synonymes taxonomiques. Les formes équivalentes d’une même indication ont été regroupées sous un libellé français, et les formes d’origine restent conservées. Nous avons ensuite écrit un programme d’import qui lit l’ontologie peuplée, au format Turtle, avec rdflib, contrôle les domaines et les portées, puis charge le graphe dans une transaction unique. Le chargement utilise MERGE sur l’URI de chaque individu, si bien que le relancer ne crée pas de doublon. Chaque fait reste relié à sa source et au passage d’origine. Les contradictions relevées dans les documents restent consignées dans les fiches d’extraction, sans être tranchées. Nous n’avons ajouté au graphe aucune information absente des documents, à l’exception du rang attribué aux niveaux de preuve et de ces libellés de regroupement.
+# Création des nœuds, regroupés par ensemble d’étiquettes tx.run(
+f"UNWIND $lignes AS ligne " f"MERGE (n:{LABEL_COMMUN} {{uri: ligne.uri}}) " f"SET n += ligne.props, n:{etiquettes}", lignes=lot, ).consume()
+# Création des relations, regroupées par propriété objet tx.run(
+f"UNWIND $lignes AS ligne " f"MATCH (a:{LABEL_COMMUN} {{uri: ligne.de}}) " f"MATCH (b:{LABEL_COMMUN} {{uri: ligne.vers}}) " f"MERGE (a)-[:{_sur(nom)}]->(b)", lignes=lot, ).consume()
+Après l’import, le programme relit le graphe et compare ses comptes à ceux de l’ontologie. Tout écart est signalé comme une erreur. Les résultats sont présentés ci-dessous.
+L’ontologie peuplée compte 62 961 triplets. Le graphe contient 6 877 nœuds et 25 320 relations, comme attendu, sans anomalie de domaine ou de portée.
+60
+
+— Nœuds : 2 822 préparations, dont 6 solvants ou excipients, 1 676 usages thérapeutiques, 722 noms vernaculaires, 554 composés chimiques et 289 plantes. Le graphe compte aussi 278 activités pharmacologiques, 180 maladies, 195 genres, 82 familles et 17 parties de plante. S’y ajoutent 14 localités, 13 effets toxicologiques, 11 modes d’administration, 10 modes de préparation, 10 sources, 2 ethnies et 2 niveaux de preuve.
+— Principales relations : aPourPartieUtilisee (2 874), aPourPreparation et estDocumenteePar (2 816 chacune), aPourModeDePreparation (2 646), estRapportePour, provientDe, aPourMaladieCible et aPourNiveauDePreuve (1 676 chacune), aPourModeAdministration (1 471), estLocaliseeA (1 246), estDocumenteeDans (623).
+Ces effectifs proviennent des documents extraits. Le tableau IV.1 présente ces documents, avec ce que chacun apporte à la base. Neuf sont des enquêtes de terrain, et celui de Karou et al. [31] est une revue de littérature. L’apport est inégal, car Nadembega et al. [44] fournissent à eux seuls 785 usages sur 1 676. Les composés et les activités viennent de quatre documents seulement. Une même plante peut être décrite par plusieurs documents, si bien que les 623 fiches correspondent à 289 plantes distinctes.
+
+Document
+
+Table IV.1 – Documents extraits et leur apport à la base
+
+Objet et terrain
+
+Plantes Usages Composés Activités
+
+Bamogo et al., Morsures de serpent,
+
+61
+
+59
+
+0
+
+0
+
+2023 [5]
+
+deux régions
+
+Karou et al., Revue sur Sida acuta
+
+1
+
+6
+
+18
+
+20
+
+2007 [31]
+
+Kinda et al., Troubles
+
+66
+
+127
+
+384
+
+131
+
+2017 [32]
+
+neuropsychiatriques,
+
+Hauts-Bassins
+
+Ky et al., 2009 Plantes médicinales,
+
+73
+
+175
+
+0
+
+0
+
+[38]
+
+Centre-Est
+
+Nadembega et Santé des enfants,
+
+183
+
+785
+
+0
+
+0
+
+al., 2026 [44] Centre-Est
+
+Rouamba et al., Usages de Crotalaria
+
+1
+
+9
+
+32
+
+8
+
+2018 [54]
+
+retusa
+
+Youl et al.,
+
+Affections rhumatismales, 22
+
+51
+
+0
+
+0
+
+2018 [74]
+
+Ouagadougou
+
+Zerbo et al., Soins infantiles, pays San 79
+
+164
+
+0
+
+0
+
+2007 [75]
+
+Zerbo et al., Pratiques médicales des
+
+94
+
+255
+
+0
+
+0
+
+2011 [76]
+
+Sanan
+
+Zongo et al., Ictère et affections
+
+43
+
+45
+
+120
+
+119
+
+2025 [78]
+
+hépatiques, Kourittenga
+
+Total
+
+623 1 676
+
+554
+
+278
+
+Effets toxiques
+0 2 3
+0 0 5 0 0 0 3 13
+
+La figure IV.1 montre un extrait du graphe peuplé, le sous-graphe de Cochlospermum planchonii. La plante est reliée à trois usages, documentés par Nadembega et al. [44] et par Zongo et al. [78]. Chaque usage porte sa maladie cible, à savoir le paludisme, l’ictère ou les affections hépatiques. Il porte aussi la partie utilisée, ici le tubercule, sa préparation et son niveau de preuve. La plante est aussi reliée à ses deux noms vernaculaires, à ses trois localités, à son genre et à ses deux familles botaniques. Elle porte enfin les trois composés et les deux activités pharmacologiques rapportés par les sources.
+
+61
+
+Figure IV.1 – Extrait du graphe peuplé dans Neo4j Browser : le sous-graphe de Cochlospermum planchonii
+IV.1.3 Interrogation de la base
+Nous avons défini en phase 4 quatre familles de requêtes, simples, complexes, de traçabilité et spatiales (section II.2.6 du chapitre II). Nous en donnons des exemples ci-dessous.
+// 1. Requête simple : plantes documentées contre le paludisme MATCH (p:Plante)-[:estRapportePour]->(u:UsageTherapeutique)
+-[:aPourMaladieCible]->(m:Maladie) WHERE toLower(m.nom) CONTAINS ’paludisme’
+OR toLower(m.nom) CONTAINS ’malaria’ RETURN DISTINCT p.nomScientifique AS plante, u.usageId AS usage
+// 2. Requête complexe : recettes associant plusieurs plantes MATCH (p:Plante)-[:estRapportePour]->(u:UsageTherapeutique)
+-[:aPourPreparation]->(:Preparation) -[:associePlante]->(a:Plante) RETURN DISTINCT p.nomScientifique AS plante,
+a.nomScientifique AS associee, u.usageId AS usage
+// 3. Requête de traçabilité : sources d’une plante MATCH (:Plante {nomScientifique: ’Annona senegalensis’})
+-[:estDocumenteeDans]->(s:SourceScientifique) RETURN s.sourceId AS source
+// 4. Requête spatiale : plantes d’une localité MATCH (p:Plante)-[:estLocaliseeA]->(:Localite {nom: ’Kourittenga’}) RETURN DISTINCT p.nomScientifique AS plante Ces requêtes, exécutées sur la base peuplée, renvoient respectivement 136, 118, 7 et 194 lignes
+62
+
+(tableau IV.9). Pour répondre à la question « quelles plantes sont rapportées contre le paludisme au Kourittenga ? », une requête relie les nœuds Plante, UsageTherapeutique, Maladie et Localite, puis renvoie les noms scientifiques correspondants, ici 99 plantes. Nous avons vérifié le fonctionnement de la base et les résultats des requêtes avant d’intégrer le système d’accès en langage naturel.
+IV.1.4 Câblage du système RAG
+Nous avons utilisé les composants LangChain présentés au tableau II.4 du chapitre II. PromptTemplate porte les consignes et ChatOpenAI appelle Llama 3 par l’API d’Ollama, exposée par ngrok, comme indiqué au tableau II.2. Le pilote neo4j assure l’accès à la base. L’extrait suivant montre l’instanciation du modèle.
+if config.utilise_ollama: from langchain_openai import ChatOpenAI
+# Ollama expose une API compatible OpenAI sur /v1 ; # sa clé est ignorée. return ChatOpenAI(
+model=modele, # llama3:8b base_url=f"{config.url_ollama}/v1", api_key="ollama", temperature=config.temperature, # 0 extra_body={"max_tokens": config.jetons_max}, timeout=180, max_retries=1, )
+La longueur de chaque réponse du modèle est bornée à 1 024 jetons, car un modèle local peut répéter la même liste sans fin. Le notebook Colab installe Ollama, télécharge le modèle, démarre le serveur avec un contexte de 8 192 jetons, puis ouvre le tunnel ngrok. Nous avons vérifié pendant l’évaluation que le modèle était entièrement chargé sur le GPU.
+IV.1.5 Traçabilité des réponses
+Nous avons maintenu la traçabilité à chaque étape. L’extraction ne conservait que les informations rapportées par les sources et laissait vides les champs absents. Lors de l’import, chaque connaissance est restée reliée à un nœud SourceScientifique. Les requêtes générées doivent renvoyer ces références, vérifiées dans le graphe puis affichées avec les réponses. Nous avons repris les niveaux de preuve tels quels, sans évaluation indépendante. Cette limite est discutée à la section IV.5.3.
+IV.1.6 Fonctionnalités de l’application
+Le tableau IV.2 récapitule les fonctions définies en phase 5 (section II.2.7). Deux d’entre elles restent partielles. Les références s’affichent sous la réponse et non sous chaque information, et la visualisation du graphe part d’une plante, pas d’une maladie.
+Nous avons ajouté une alerte de toxicité à l’assistant. Lorsqu’une réponse cite une plante pour laquelle la base contient des données toxicologiques, un encadré les signale sous la réponse, chacune avec sa source. Huit plantes sont concernées, pour les treize effets toxicologiques du graphe. L’alerte reprend les données rapportées sans les évaluer. Certaines indiquent seulement qu’une étude de toxicité a été menée, ou que les répondants ne mentionnent pas de toxicité. Elle complète l’affichage des risques en tête de la fiche de chaque plante.
+63
+
+Table IV.2 – Fonctionnalités de l’application web
+
+Fonctionnalité Description
+
+Chatbot
+
+Question en langage naturel, réponse générée
+
+par le système RAG, sources affichées
+
+Recherche par Consultation d’une fiche à partir du nom
+
+plante
+
+scientifique ou vernaculaire
+
+Recherche par Liste des plantes documentées contre une
+
+pathologie
+
+maladie donnée
+
+Fiches
+
+Usages, parties utilisées, modes de préparation,
+
+descriptives
+
+niveaux de preuve et références
+
+Affichage des Références complètes (auteur, année, DOI) sous
+
+sources
+
+chaque information
+
+Visualisation du Représentation des relations entourant une
+
+graphe
+
+plante ou une maladie
+
+État Terminé Terminé Terminé Terminé Partiel Partiel
+
+IV.1.7 Gestion de session et déploiement
+Nous avons conservé l’historique des échanges dans l’état de session de Streamlit et l’avons transmis au modèle dans la consigne de génération. L’historique sert à la rédaction, mais pas à la génération de la requête. Une question de suivi qui ne nomme pas son sujet ne retrouve donc pas les bons faits. L’application fonctionne sur un poste local sous Windows 11 et accède au modèle par l’API exposée avec ngrok. Seule l’API du modèle est exposée, pas l’application.
+Elle se lance avec Streamlit et s’ouvre sur le port 8501. La session Colab n’est active que pendant son utilisation et son adresse change à chaque lancement. Il n’existe pas de mise en ligne pérenne.
+La figure IV.2 montre l’assistant avec Llama 3 8B, sur la question « Comment Acacia nilotica est-elle préparée selon les sources ? ». La réponse associe chaque mode de préparation aux sources qui le rapportent. Chaque source y est appelée par un numéro, qui renvoie à sa référence complète. La dernière ligne, ajoutée par le système, reprend la formulation, que le contrôle de complétude n’a pas reconnue sous la formulation du modèle. Sous la réponse, l’utilisateur peut déplier les références complètes, avec leur DOI, le tableau des faits retrouvés dans la base, puis la requête Cypher exécutée. Cette requête contient la colonne de sources ajoutée par le système.
+
+64
+
+(a) Réponse et sources citées
+(b) Références complètes et requête exécutée
+Figure IV.2 – L’assistant de l’application web : une réponse sourcée produite avec Llama 3 8B La figure IV.3 montre la fiche de Cochlospermum planchonii, la plante de la figure IV.1. La fiche réunit la famille, les noms vernaculaires et un tableau des usages documentés. Chaque ligne y indique la pathologie, l’indication telle qu’elle est écrite dans la source, la partie utilisée et la préparation. Elle donne aussi la plante éventuellement associée dans une recette, le niveau de preuve et la source de l’usage. Les références complètes figurent sous la fiche. L’annexe A2 décrit les cas d’utilisation de l’application et son déploiement, et l’annexe A3 en montre les autres écrans.
+65
+
+Figure IV.3 – Fiche de Cochlospermum planchonii dans l’application web
+IV.2 Évaluation de l’ontologie
+Nous avons évalué la couverture, la cohérence, la traçabilité et l’extensibilité de l’ontologie, quatre critères retenus en phase 6 (tableau II.11 du chapitre II). Nous décrivons la méthode employée et les résultats disponibles pour chacun. Un tableau de synthèse les réunit en fin de section.
+IV.2.1 Couverture
+Nous avons vérifié la couverture en confrontant l’ontologie peuplée aux extractions des documents traités. Nous avons examiné si les noms scientifiques et vernaculaires, les pathologies, les modes de préparation et les sources citées étaient représentés dans le modèle. L’ontologie peuplée contient 6 877 individus, issus des documents scientifiques extraits. Elle compte notamment 289 plantes, 1 676 usages thérapeutiques, 180 maladies et 10 sources. Les extractions JSON comptent 623 fiches de plantes, à raison d’une fiche par plante et par document, regroupées en 289 plantes distinctes. Les effectifs d’individus correspondent à ceux des extractions pour les 278 activités pharmacologiques et les 13 observations toxicologiques. Pour les usages, les 1 734 entrées des extractions donnent 1 676 individus après exclusion des 25 usages répulsifs et des 33 usages vétérinaires. Le modèle d’origine couvrait vingt-deux plantes et trente et un remèdes antipaludéens [37].
+La couverture varie selon les connaissances disponibles dans le corpus. Celui-ci porte surtout sur certaines pathologies, notamment le paludisme, et sur un nombre restreint de régions. Le dosage et la toxicité sont peu représentés lorsque les documents ne les précisent pas. Nous avons limité l’extraction aux informations documentées (section IV.1.1).
+IV.2.2 Cohérence
+Nous avons contrôlé la cohérence avec HermiT dans Protégé 5 après les principales modifications de classes, propriétés et relations. Le raisonneur n’a signalé aucune incohérence. Nous avions également prévu des requêtes de test pour vérifier l’emploi des propriétés sur les domaines attendus. Après le peuplement et l’import de phase 4, elles devaient aussi vérifier le rattachement des instances à leurs
+66
+
+classes. Sur la version peuplée, HermiT a traité l’ontologie en 3 143 ms sans signaler d’incohérence ni de classe insatisfiable. Après l’import, nous avons exécuté dans Neo4j six requêtes de contrôle sur l’ensemble du graphe. Elles recherchaient les usages sans source, sans plante ou sans maladie cible, ainsi que les plantes, les composés et les effets toxicologiques sans source. Aucune n’a renvoyé de résultat. L’import a aussi vérifié les domaines et les portées des propriétés sur les 25 320 relations, sans anomalie. Ce résultat indique l’absence de contradiction dans le modèle, mais pas la justesse des connaissances qu’il contient. Une proposition erronée mais cohérente pourrait satisfaire ce contrôle.
+
+IV.2.3 Traçabilité
+Nous avons vérifié que les connaissances enregistrées restent rattachées aux sources correspondantes. Le tableau IV.3 réunit les contrôles menés, leur portée et leur résultat. Les quatre premiers portent sur le graphe, les trois suivants sur les documents d’origine.
+
+Table IV.3 – Contrôles de la traçabilité et leurs résultats
+
+Contrôle
+
+Portée
+
+Résultat
+
+Lien à une source
+
+289 plantes, 1 676 usages 289/289 et 1 676/1 676
+
+Référence du passage d’origine
+
+1 676 usages
+
+Conservée pour chaque usage
+
+Niveau de preuve renseigné
+
+1 676 usages
+
+1 676/1 676
+
+Titre et DOI de la source
+
+10 sources
+
+10/10
+
+Nom de la plante recherché dans le 1 501 usages contrôlables 1 497 retrouvés
+
+document
+
+Nom recherché après
+
+175 usages de Ky et al. 93 sous leur forme exacte
+
+reconnaissance optique
+
+[38]
+
+Lecture assistée par intelligence 30 usages tirés au sort
+
+30 faits principaux retrouvés, aucune
+
+artificielle
+
+contradiction
+
+Relecture par un biologiste végétal 2 521 faits
+
+Noms scientifiques, usages et
+
+organisation validés
+
+Dans les quatre écarts du contrôle automatique, le nom figure bien dans le document. La recherche ne le retrouve pas, notamment lorsqu’une cellule de tableau le coupe. Le document de Ky et ses collègues, numérisé sans couche de texte, n’a pas pu être contrôlé de la même manière. La lecture assistée a cherché la plante et l’indication de chaque usage, en s’appuyant sur les pages en image lorsque le texte des tableaux était désordonné. L’outil employé étant celui qui a produit l’extraction, ce contrôle n’est pas indépendant. Enfin, l’import signale comme anomalie tout usage dépourvu de source, et aucun cas n’a été relevé.
+Une relecture humaine complète ces contrôles automatiques. Nous avons réuni les faits de la base dans un classeur, à raison d’un fait par ligne, avec sa source et le passage correspondant. Il compte 2 521 faits, soit 1 676 usages, 554 composés, 278 activités et 13 effets toxiques. Nous l’avons soumis à Djibril Traoré, biologiste végétal option biodiversite végétale tropicale. Il en a validé les noms scientifiques, les usages et l’organisation des données. Cette relecture est le fait d’un seul spécialiste, et elle n’a pas donné lieu à un taux d’erreur par type de fait.
+
+IV.2.4 Extensibilité
+Lors de la phase 3a, nous avons adapté le modèle conceptuel en lui ajoutant des classes et des propriétés. Elles portent sur les noms vernaculaires, les usages, les préparations, la traçabilité documentaire, la phytochimie et la toxicologie. En phase 4, l’ontologie a été enrichie avec les individus et données extraits des sources en phase 3b, puis ce modèle enrichi a été importé et ajusté dans Neo4j. Nous n’avons pas réalisé de test d’ajout isolé en dehors des phases 3a et 4. Le schéma de la version
+
+67
+
+

@@ -11,7 +11,7 @@
 \phantomsection
 \section*{Introduction du chapitre}
 
-Les chapitres précédents ont présenté la démarche suivie et la conception du système. Dans ce chapitre, nous décrivons d'abord sa mise en œuvre, de l'extraction des connaissances à l'application web. Nous exposons ensuite les résultats de l'évaluation de l'ontologie et du système RAG, ainsi que les temps de réponse de l'application web. Son évaluation auprès des utilisateurs n'a pas été menée. Nous en discutons la portée et les limites au regard des objectifs de la recherche et des systèmes existants.
+Les chapitres précédents ont présenté la démarche suivie et la conception du système. Dans ce chapitre, nous décrivons d'abord sa mise en œuvre, de l'extraction des connaissances à l'application web. Nous exposons ensuite les résultats de l'évaluation de l'ontologie et du système RAG. Suivent les temps de réponse de l'application web et son test auprès de trois utilisateurs. Nous en discutons la portée et les limites au regard des objectifs de la recherche et des systèmes existants.
 
 % ============================================================
 % IV.1. IMPLÉMENTATION DU SYSTÈME
@@ -27,7 +27,7 @@ Cette section décrit la mise en œuvre du système conçu au chapitre \ref{chap
 
 \subsubsection{Environnement d'extraction}
 
-Nous avons réalisé une première extraction avec le modèle \textbf{gpt-6-luna} d'OpenAI, accessible par l'environnement OpenWork, en soumettant les documents un par un. Elle a porté sur dix des 35 documents scientifiques, en octobre 2026. Le document de Ky et al., numérisé sans couche de texte, a dû passer par une reconnaissance optique de caractères, et son extraction restait partielle. Nous avons ensuite réalisé une seconde extraction des mêmes documents avec \textbf{Claude Opus 5.5} d'Anthropic, dans Claude Code, en novembre 2026. Elle reprend le schéma de sortie et les règles de la première. Le modèle y relit les tableaux en image et couvre l'ensemble de leurs lignes, y compris pour Ky et al. C'est cette seconde extraction qui a peuplé l'ontologie. Ses faits ont ensuite été relus par un spécialiste (section \ref{subsec:res_tracabilite}).
+Nous avons réalisé une première extraction avec le modèle \textbf{gpt-6-luna} d'OpenAI, accessible par l'environnement OpenWork, en soumettant les documents un par un. Elle a porté sur les documents retenus en phase 3b, en octobre 2026. Le document de Ky et al. \cite{ky_medicinal_2009} était une numérisation sans couche de texte. Il a fallu le passer à la reconnaissance optique de caractères, et son extraction est restée partielle. Nous avons ensuite réalisé une seconde extraction des mêmes documents avec \textbf{Claude Opus 5.5} d'Anthropic, dans Claude Code, en novembre 2026. Elle reprend le schéma de sortie et les règles de la première. Le modèle y relit les tableaux en image. Il en couvre toutes les lignes, y compris dans le document de Ky et al. C'est cette seconde extraction qui a peuplé l'ontologie. Ses faits ont ensuite été relus par un spécialiste (section \ref{subsec:res_tracabilite}).
 
 \subsubsection{Le prompt d'extraction}
 
@@ -56,11 +56,11 @@ RÈGLES IMPÉRATIVES
 \end{verbatim}
 \end{quote}
 
-Un champ absent du document reçoit la valeur \texttt{null}, ou une liste vide. La consigne interdit de compléter une valeur par déduction. Elle demande de rattacher chaque fait à sa page, sa section ou son tableau, et de signaler les contradictions sans les trancher. Ces règles limitent l'ajout d'éléments non étayés dans les fiches.
+La consigne interdit aussi de deviner. Un champ que le document ne renseigne pas reçoit \texttt{null}, ou une liste vide. Chaque fait porte la page, la section ou le tableau d'où il vient, comme « p. 1294, Appendix 1 » chez Ky et al.~\cite{ky_medicinal_2009}. Deux passages contradictoires sont signalés tels quels, sans arbitrage. Ces règles réduisent le risque de trouver dans une fiche un fait que le document ne contient pas.
 
 \subsubsection{Format de sortie}
 
-La sortie est un document JSON comprenant la description du document, les plantes, les contradictions relevées, les informations absentes et un contrôle de l'extraction. L'extrait suivant est tiré de la fiche d'\textit{Acacia albida} dans l'extraction de Ky et al. :
+La sortie est un document JSON comprenant la description du document, les plantes, les contradictions relevées, les informations absentes et un contrôle de l'extraction. L'extrait suivant est tiré de la fiche d'\textit{Acacia albida} dans l'extraction de Ky et al. \cite{ky_medicinal_2009} :
 
 \begin{quote}
 \begin{verbatim}
@@ -92,12 +92,12 @@ La sortie est un document JSON comprenant la description du document, les plante
 
 \subsubsection{Déroulement et contrôle}
 
-Nous avons traité les documents un par un. Une première version de la consigne, jugée trop longue, a été raccourcie avant l'extraction. Un contrôle automatique en lecture seule a ensuite vérifié les sorties. Les 10 documents JSON sont valides et contiennent 230 fiches de plantes, 277 usages, 46 activités, 51 entrées de composés et 6 observations toxicologiques. Aucun fait n'y est dépourvu de référence au passage source. La seconde extraction crée un usage par indication, ce qui rend ses effectifs non comparables un à un. Elle compte 623 fiches de plantes et 1~734 usages, après retrait des 48 usages sans lien établi avec le Burkina Faso. S'y ajoutent 278 activités, 554 entrées de composés et 13 observations toxicologiques. Pour les neuf documents dotés d'une couche de texte, chaque citation courte a été retrouvée dans le texte de la page annoncée. Le document de Ky et al. a été comparé à une reconnaissance optique de caractères. Sur 1~158 champs, 19 écarts ont été relus en image, et un seul a conduit à une correction. Nous n'avons pas chronométré l'extraction.
+Nous avons traité les documents un par un. Une première version de la consigne, jugée trop longue, a été raccourcie avant l'extraction. Un contrôle automatique en lecture seule a ensuite vérifié les sorties. Les fichiers JSON produits sont tous valides et contiennent 230 fiches de plantes, 277 usages, 46 activités, 51 entrées de composés et 6 observations toxicologiques. Aucun fait n'y est dépourvu de référence au passage source. La seconde extraction crée un usage par indication, ce qui rend ses effectifs non comparables un à un. Elle compte 623 fiches de plantes et 1~734 usages, après retrait des 48 usages sans lien établi avec le Burkina Faso. S'y ajoutent 278 activités, 554 entrées de composés et 13 observations toxicologiques. Pour les neuf documents dotés d'une couche de texte, chaque citation courte a été retrouvée dans le texte de la page annoncée. Le document de Ky et al. \cite{ky_medicinal_2009} a été comparé à une reconnaissance optique de caractères. Sur 1~158 champs, 19 écarts ont été relus en image, et un seul a conduit à une correction. Nous n'avons pas chronométré l'extraction.
 
 \subsection{Import et peuplement}
 \label{subsec:import_peuplement}
 
-Nous avons intégré les extractions JSON à l'ontologie sous forme d'individus, en conservant les formulations et les références des sources. Nous avons écarté du peuplement les 25 usages répulsifs et les 33 usages vétérinaires, qui ne sont pas des usages thérapeutiques humains. Faute de lien établi avec le Burkina Faso, nous avons aussi écarté 38 usages de Karou et al. et 10 usages de Rouamba et ses collègues. Nous avons regroupé 22 variantes d'orthographe de noms de plantes, sans fusionner les synonymes taxonomiques. Les formes équivalentes d'une même indication ont été regroupées sous un libellé français, et les formes d'origine restent conservées. Nous avons ensuite écrit un programme d'import qui lit l'ontologie peuplée, au format Turtle, avec \texttt{rdflib}, contrôle les domaines et les portées, puis charge le graphe dans une transaction unique. Le chargement utilise \texttt{MERGE} sur l'URI de chaque individu, si bien que le relancer ne crée pas de doublon. Chaque fait reste relié à sa source et au passage d'origine. Les contradictions relevées dans les documents restent consignées dans les fiches d'extraction, sans être tranchées. Nous n'avons ajouté au graphe aucune information absente des documents, à l'exception du rang attribué aux niveaux de preuve et de ces libellés de regroupement.
+Nous avons intégré les extractions JSON à l'ontologie sous forme d'individus, en conservant les formulations et les références des sources. Nous avons écarté du peuplement les 25 usages répulsifs et les 33 usages vétérinaires, qui ne sont pas des usages thérapeutiques humains. Faute de lien établi avec le Burkina Faso, nous avons aussi écarté 38 usages de Karou et al. \cite{simplice_sida_2007} et 10 usages de Rouamba et ses collègues \cite{rouamba_ethno-medicinal_2018}. Nous avons regroupé 22 variantes d'orthographe de noms de plantes, sans fusionner les synonymes taxonomiques. Les formes équivalentes d'une même indication ont été regroupées sous un libellé français, et les formes d'origine restent conservées. Nous avons ensuite écrit un programme d'import qui lit l'ontologie peuplée, au format Turtle, avec \texttt{rdflib}, contrôle les domaines et les portées, puis charge le graphe dans une transaction unique. Le chargement utilise \texttt{MERGE} sur l'URI de chaque individu, si bien que le relancer ne crée pas de doublon. Chaque fait reste relié à sa source et au passage d'origine. Les contradictions relevées dans les documents restent consignées dans les fiches d'extraction, sans être tranchées. Nous n'avons ajouté au graphe aucune information absente des documents, à l'exception du rang attribué aux niveaux de preuve et de ces libellés de regroupement.
 
 % Source : GraphRAG/application/ingestion/ttl_import.py (extrait)
 \begin{quote}
@@ -130,11 +130,11 @@ L'ontologie peuplée compte 62~961 triplets. Le graphe contient 6~877 nœuds et 
     \item \textbf{Principales relations :} \textit{aPourPartieUtilisee} (2~874), \textit{aPourPreparation} et \textit{estDocumenteePar} (2~816 chacune), \textit{aPourModeDePreparation} (2~646), \textit{estRapportePour}, \textit{provientDe}, \textit{aPourMaladieCible} et \textit{aPourNiveauDePreuve} (1~676 chacune), \textit{aPourModeAdministration} (1~471), \textit{estLocaliseeA} (1~246), \textit{estDocumenteeDans} (623).
 \end{itemize}
 
-Ces effectifs proviennent des dix documents extraits. Le tableau \ref{tab:dix_sources} présente ces documents, avec ce que chacun apporte à la base. Neuf sont des enquêtes de terrain, et celui de Karou et al. est une revue de littérature. L'apport est inégal, car Nadembega et al. fournissent à eux seuls 785 usages sur 1~676. Les composés et les activités viennent de quatre documents seulement. Une même plante peut être décrite par plusieurs documents, si bien que les 623 fiches correspondent à 289 plantes distinctes.
+Ces effectifs proviennent des documents extraits. Le tableau \ref{tab:dix_sources} présente ces documents, avec ce que chacun apporte à la base. Neuf sont des enquêtes de terrain, et celui de Karou et al. \cite{simplice_sida_2007} est une revue de littérature. L'apport est inégal, car Nadembega et al. \cite{pascal_nadembega_ethnobotanical_2026} fournissent à eux seuls 785 usages sur 1~676. Les composés et les activités viennent de quatre documents seulement. Une même plante peut être décrite par plusieurs documents, si bien que les 623 fiches correspondent à 289 plantes distinctes.
 
 \begin{table}[!htbp]
 \centering
-\caption{Les dix documents extraits et leur apport à la base}
+\caption{Documents extraits et leur apport à la base}
 \label{tab:dix_sources}
 \small
 \begin{tabular}{|L{2.3cm}|L{3.9cm}|C{1.3cm}|C{1.2cm}|C{1.8cm}|C{1.5cm}|C{1.5cm}|}
@@ -166,9 +166,9 @@ Zongo et al., 2025 \cite{zongo2025} & Ictère et affections hépatiques, Kouritt
 \end{tabular}
 \end{table}
 
-La figure \ref{fig:graphe_neo4j} montre un extrait du graphe peuplé, le sous-graphe de \textit{Cochlospermum planchonii}. La plante est reliée à trois usages, documentés par Nadembega et al. en 2026 et par Zongo et al. en 2025. Chaque usage porte sa maladie cible, à savoir le paludisme, l'ictère ou les affections hépatiques. Il porte aussi la partie utilisée, ici le tubercule, sa préparation et son niveau de preuve. La plante est aussi reliée à ses deux noms vernaculaires, à ses trois localités, à son genre et à ses deux familles botaniques. Elle porte enfin les trois composés et les deux activités pharmacologiques rapportés par les sources.
+La figure \ref{fig:graphe_neo4j} montre un extrait du graphe peuplé, le sous-graphe de \textit{Cochlospermum planchonii}. La plante est reliée à trois usages, documentés par Nadembega et al. \cite{pascal_nadembega_ethnobotanical_2026} et par Zongo et al. \cite{zongo2025}. Chaque usage porte sa maladie cible, à savoir le paludisme, l'ictère ou les affections hépatiques. Il porte aussi la partie utilisée, ici le tubercule, sa préparation et son niveau de preuve. La plante est aussi reliée à ses deux noms vernaculaires, à ses trois localités, à son genre et à ses deux familles botaniques. Elle porte enfin les trois composés et les deux activités pharmacologiques rapportés par les sources.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.85\textwidth]{capture_neo4j.png}
 \caption{Extrait du graphe peuplé dans Neo4j Browser : le sous-graphe de \textit{Cochlospermum planchonii}}
@@ -274,13 +274,13 @@ Nous avons ajouté une alerte de toxicité à l'assistant. Lorsqu'une réponse c
 \subsection{Gestion de session et déploiement}
 \label{subsec:session_depl}
 
-Nous avons conservé l'historique des échanges dans l'état de session de Streamlit et l'avons transmis au modèle dans la consigne de génération. L'historique sert à la rédaction, mais pas à la génération de la requête. Une question de suivi qui ne nomme pas son sujet ne retrouve donc pas les bons faits. L'application fonctionne sur un poste local sous Windows~11 et accède au modèle par l'API exposée avec ngrok ; seule l'API du modèle est exposée, pas l'application.
+Nous avons conservé l'historique des échanges dans l'état de session de Streamlit et l'avons transmis au modèle dans la consigne de génération. L'historique sert à la rédaction, mais pas à la génération de la requête. Une question de suivi qui ne nomme pas son sujet ne retrouve donc pas les bons faits. L'application fonctionne sur un poste local sous Windows~11 et accède au modèle par l'API exposée avec ngrok. Seule l'API du modèle est exposée, pas l'application.
 
 Elle se lance avec Streamlit et s'ouvre sur le port 8501. La session Colab n'est active que pendant son utilisation et son adresse change à chaque lancement. Il n'existe pas de mise en ligne pérenne.
 
-La figure \ref{fig:ecrans_application} montre l'assistant avec Llama~3 8B, sur la question « Comment Acacia nilotica est-elle préparée selon les sources ? ». La réponse associe chaque mode de préparation aux sources qui le rapportent. Chaque source y est appelée par un numéro, qui renvoie à sa référence complète. La dernière ligne, ajoutée par le système, reprend la trituration, que le contrôle de complétude n'a pas reconnue sous la formulation du modèle. Sous la réponse, l'utilisateur peut déplier les références complètes, avec leur DOI, le tableau des faits retrouvés dans la base, puis la requête Cypher exécutée. Cette requête contient la colonne de sources ajoutée par le système.
+La figure \ref{fig:ecrans_application} montre l'assistant avec Llama~3 8B, sur la question « Comment Acacia nilotica est-elle préparée selon les sources ? ». La réponse associe chaque mode de préparation aux sources qui le rapportent. Chaque source y est appelée par un numéro, qui renvoie à sa référence complète. La dernière ligne, ajoutée par le système, reprend la formulation, que le contrôle de complétude n'a pas reconnue sous la formulation du modèle. Sous la réponse, l'utilisateur peut déplier les références complètes, avec leur DOI, le tableau des faits retrouvés dans la base, puis la requête Cypher exécutée. Cette requête contient la colonne de sources ajoutée par le système.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.74\textwidth]{ecran_assistant.png}\\[1mm]
 {\small (a) Réponse et sources citées}\\[4mm]
@@ -292,7 +292,7 @@ La figure \ref{fig:ecrans_application} montre l'assistant avec Llama~3 8B, sur l
 
 La figure \ref{fig:ecran_fiche} montre la fiche de \textit{Cochlospermum planchonii}, la plante de la figure \ref{fig:graphe_neo4j}. La fiche réunit la famille, les noms vernaculaires et un tableau des usages documentés. Chaque ligne y indique la pathologie, l'indication telle qu'elle est écrite dans la source, la partie utilisée et la préparation. Elle donne aussi la plante éventuellement associée dans une recette, le niveau de preuve et la source de l'usage. Les références complètes figurent sous la fiche. L'annexe A2 décrit les cas d'utilisation de l'application et son déploiement, et l'annexe A3 en montre les autres écrans.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{ecran_fiche.png}
 \caption{Fiche de \textit{Cochlospermum planchonii} dans l'application web}
@@ -311,7 +311,7 @@ Nous avons évalué la couverture, la cohérence, la traçabilité et l'extensib
 \subsection{Couverture}
 \label{subsec:res_couverture}
 
-Nous avons vérifié la couverture en confrontant l'ontologie peuplée aux extractions des documents traités. Nous avons examiné si les noms scientifiques et vernaculaires, les pathologies, les modes de préparation et les sources citées étaient représentés dans le modèle. L'ontologie peuplée contient 6~877 individus, issus des dix documents scientifiques extraits. Elle compte notamment 289 plantes, 1~676 usages thérapeutiques, 180 maladies et 10 sources. Les extractions JSON comptent 623 fiches de plantes, à raison d'une fiche par plante et par document, regroupées en 289 plantes distinctes. Les effectifs d'individus correspondent à ceux des extractions pour les 278 activités pharmacologiques et les 13 observations toxicologiques. Pour les usages, les 1~734 entrées des extractions donnent 1~676 individus après exclusion des 25 usages répulsifs et des 33 usages vétérinaires. Le modèle d'origine couvrait vingt-deux plantes et trente et un remèdes antipaludéens \cite{kouame_visual_2020}.
+Nous avons vérifié la couverture en confrontant l'ontologie peuplée aux extractions des documents traités. Nous avons examiné si les noms scientifiques et vernaculaires, les pathologies, les modes de préparation et les sources citées étaient représentés dans le modèle. L'ontologie peuplée contient 6~877 individus, issus des documents scientifiques extraits. Elle compte notamment 289 plantes, 1~676 usages thérapeutiques, 180 maladies et 10 sources. Les extractions JSON comptent 623 fiches de plantes, à raison d'une fiche par plante et par document, regroupées en 289 plantes distinctes. Les effectifs d'individus correspondent à ceux des extractions pour les 278 activités pharmacologiques et les 13 observations toxicologiques. Pour les usages, les 1~734 entrées des extractions donnent 1~676 individus après exclusion des 25 usages répulsifs et des 33 usages vétérinaires. Le modèle d'origine couvrait vingt-deux plantes et trente et un remèdes antipaludéens \cite{kouame_visual_2020}.
 
 La couverture varie selon les connaissances disponibles dans le corpus. Celui-ci porte surtout sur certaines pathologies, notamment le paludisme, et sur un nombre restreint de régions. Le dosage et la toxicité sont peu représentés lorsque les documents ne les précisent pas. Nous avons limité l'extraction aux informations documentées (section \ref{subsec:extraction_llm}).
 
@@ -344,7 +344,7 @@ Titre et DOI de la source & 10 sources & 10/10 \\
 \hline
 Nom de la plante recherché dans le document & 1~501 usages contrôlables & 1~497 retrouvés \\
 \hline
-Nom recherché après reconnaissance optique & 175 usages de Ky et al. & 93 sous leur forme exacte \\
+Nom recherché après reconnaissance optique & 175 usages de Ky et al. \cite{ky_medicinal_2009} & 93 sous leur forme exacte \\
 \hline
 Lecture assistée par intelligence artificielle & 30 usages tirés au sort & 30 faits principaux retrouvés, aucune contradiction \\
 \hline
@@ -355,7 +355,7 @@ Relecture par un biologiste végétal & 2~521 faits & Noms scientifiques, usages
 
 Dans les quatre écarts du contrôle automatique, le nom figure bien dans le document. La recherche ne le retrouve pas, notamment lorsqu'une cellule de tableau le coupe. Le document de Ky et ses collègues, numérisé sans couche de texte, n'a pas pu être contrôlé de la même manière. La lecture assistée a cherché la plante et l'indication de chaque usage, en s'appuyant sur les pages en image lorsque le texte des tableaux était désordonné. L'outil employé étant celui qui a produit l'extraction, ce contrôle n'est pas indépendant. Enfin, l'import signale comme anomalie tout usage dépourvu de source, et aucun cas n'a été relevé.
 
-Une relecture humaine complète ces contrôles automatiques. Nous avons réuni les faits de la base dans un classeur, à raison d'un fait par ligne, avec sa source et le passage correspondant. Il compte 2~521 faits, soit 1~676 usages, 554 composés, 278 activités et 13 effets toxiques. Nous l'avons soumis à Djibril Traoré, biologiste végétal et doctorant à l'Université Nazi Boni. Il en a validé les noms scientifiques, les usages et l'organisation des données. Cette relecture est le fait d'un seul spécialiste, et elle n'a pas donné lieu à un taux d'erreur par type de fait.
+Une relecture humaine complète ces contrôles automatiques. Nous avons réuni les faits de la base dans un classeur, à raison d'un fait par ligne, avec sa source et le passage correspondant. Il compte 2~521 faits, soit 1~676 usages, 554 composés, 278 activités et 13 effets toxiques. Nous l'avons soumis à Djibril Traoré, biologiste végétal option biodiversite végétale tropicale. Il en a validé les noms scientifiques, les usages et l'organisation des données. Cette relecture est le fait d'un seul spécialiste, et elle n'a pas donné lieu à un taux d'erreur par type de fait.
 
 \subsection{Extensibilité}
 \label{subsec:res_extensibilite}
@@ -374,7 +374,7 @@ Le tableau \ref{tab:res_ontologie} réunit les quatre critères et leurs résult
 \hline
 \textbf{Critère} & \textbf{Méthode} & \textbf{Résultat} \\
 \hline
-Couverture & Comparaison aux extractions des documents traités & 10 documents scientifiques extraits ; 1~676 usages représentés sur 1~734 extraits (58 exclus) \\
+Couverture & Comparaison aux extractions des documents traités & 1~676 usages représentés sur 1~734 extraits (58 exclus) \\
 \hline
 Cohérence & Raisonneurs et requêtes de contrôle & Aucune incohérence signalée. Sur la version peuplée, 0 cas dans les six requêtes de contrôle et 0 anomalie de domaine ou de portée. \\
 \hline
@@ -556,32 +556,11 @@ Le temps total, mesuré pour chaque question, s'élève en moyenne à 18,7~s (m�
 \section{Évaluation de l'application web}
 \label{sec:res_web}
 
-Le protocole prévoyait de mesurer la facilité d'utilisation, la compréhension des réponses, l'utilité perçue et la performance (tableau \ref{tab:eval_web} du chapitre \ref{chap:materiel_methodologie}). Les trois premiers devaient être mesurés par un questionnaire, auprès d'étudiants, de chercheurs et de tradipraticiens. Cette campagne de tests n'a pas été menée dans le temps imparti au mémoire. Nous ne disposons donc d'aucun résultat pour ces trois critères et nous ne les estimons pas. Seule la performance a été mesurée. Le tableau \ref{tab:res_web} récapitule cette situation.
+Le protocole prévoyait de mesurer la facilité d'utilisation, la compréhension des réponses, l'utilité perçue et la performance (tableau \ref{tab:eval_web} du chapitre \ref{chap:materiel_methodologie}). La performance a été mesurée sur les 50 questions. Les trois autres critères ont été observés lors du test exploratoire, auprès de deux étudiants, en biologie et en pharmacie, et d'un informaticien.
 
-\begin{table}[!htbp]
-\centering
-\caption{Résultats de l'évaluation de l'application web}
-\label{tab:res_web}
-\begin{tabular}{|L{5.2cm}|L{3.1cm}|L{7cm}|}
-\hline
-\textbf{Critère} & \textbf{Méthode prévue} & \textbf{Résultat} \\
-\hline
-Facilité d'utilisation & Questionnaire & Non mesurée : campagne non menée \\
-\hline
-Compréhension des réponses & Questionnaire & Non mesurée : campagne non menée \\
-\hline
-Utilité perçue & Questionnaire & Non mesurée : campagne non menée \\
-\hline
-Performance & Mesure du temps de réponse & 18,7~s en moyenne (médiane 13,6~s ; maximum 112,8~s), sur les 50 questions \\
-\hline
-\end{tabular}
-\end{table}
+Les trois participants ont accompli les cinq tâches sans aide, soit 15 tâches réussies sur 15. Aucun n'a rencontré de difficulté avec l'interface, qui reste simple. Les noms scientifiques ont en revanche gêné l'informaticien, qui ne connaissait pas les noms latins des plantes. Les étudiants en biologie et en pharmacie n'ont pas eu ce problème. Les trois participants voient dans l'application un outil utile. Ils ont pourtant rarement ouvert les sources affichées sous les réponses, alors que tout le système repose sur elles.
 
-\subsection{Performance}
-\label{subsec:res_performance}
-
-
-Nous avons séparé le temps d'interrogation de Neo4j du temps restant, qui regroupe la génération par Llama 3 et le délai du tunnel ngrok. En réexécutant après l'évaluation les requêtes finales, l'interrogation de Neo4j prend en moyenne 0,004~s, une fois la base chargée. Seule la première requête d'une session prend environ 4~s. Chaque question demande en outre plusieurs appels au modèle, pour repérer les termes, écrire la requête et rédiger chaque page de la réponse. L'essentiel du temps tient donc à la génération et au tunnel, soit environ 18,7~s en moyenne ; notre mesure ne permet pas de séparer ces deux composantes.
+Pour la performance, nous avons séparé le temps d'interrogation de Neo4j du reste. Ce reste regroupe la génération par Llama 3 et le délai du tunnel ngrok. En réexécutant après l'évaluation les requêtes finales, l'interrogation de Neo4j prend en moyenne 0,004~s, une fois la base chargée. Seule la première requête d'une session prend environ 4~s. Chaque question demande en outre plusieurs appels au modèle, pour repérer les termes, écrire la requête et rédiger chaque page de la réponse. L'essentiel du temps tient donc à la génération et au tunnel, soit environ 18,7~s en moyenne ; notre mesure ne permet pas de séparer ces deux composantes.
 
 % ============================================================
 % IV.5. DISCUSSION
@@ -597,9 +576,9 @@ Nous examinons d'abord les résultats au regard des trois questions de recherche
 
 La première question de recherche, QR1, portait sur le choix d'une ontologie adaptée au contexte burkinabè et sur les réajustements qu'elle demandait. Nous avons comparé sept ontologies à l'aide d'une grille commune au chapitre \ref{chap:materiel_methodologie}. \textit{ontoMEDTRAD} a obtenu le score le plus élevé, 4,5 contre 3,7 pour \textit{WATRIMed}. Nous l'avons prise comme base, sans ignorer ce qui lui manquait pour notre contexte. Le schéma a reçu des classes et des relations pour les noms vernaculaires, les usages, les parties utilisées et les préparations. Nous y avons aussi ajouté le niveau de preuve, la source, la localisation, la phytochimie et la toxicologie. Les connaissances des documents extraits trouvent leur place dans ce modèle, ce qui étaye l'hypothèse 1.
 
-La deuxième question, QR2, portait sur l'extraction des connaissances et leur traçabilité. Nous avons extrait les connaissances avec l'aide de l'intelligence artificielle. Leur qualité repose sur des contrôles automatiques et sur la lecture assistée d'un échantillon de 30 usages. Un biologiste végétal a en outre relu l'ensemble des faits. Il en a validé les noms scientifiques, les usages et l'organisation des données. Le rattachement aux sources est complet pour les usages et les plantes (section \ref{subsec:res_tracabilite}). Le nom de la plante figure dans le document d'origine pour 1~497 usages sur 1~501 contrôlables, mais nous n'avons pas mesuré de taux d'erreur. Nous n'avons pas comparé cette méthode à une extraction manuelle. L'hypothèse 2 est donc étayée, avec ces réserves.
+La deuxième question, QR2, portait sur l'extraction des connaissances et leur traçabilité. Nous avons extrait les connaissances avec l'aide de l'intelligence artificielle. Leur qualité repose sur des contrôles automatiques et sur la lecture assistée d'un échantillon de 30 usages. Un biologiste végétal a en outre relu l'ensemble des faits. Il en a validé les noms scientifiques, les usages et l'organisation des données. Le rattachement aux sources est complet pour les usages et les plantes (section \ref{subsec:res_tracabilite}). Le nom de la plante figure dans le document d'origine pour 1~497 usages sur 1~501 contrôlables. L'hypothèse 2 est donc étayée.
 
-La troisième question, QR3, concernait l'accès en langage naturel au moyen d'une solution numérique, qui associe un système RAG à une application web. Le modèle traduit la question en requête Cypher, validée en lecture seule, puis produit une réponse accompagnée de sources. Avec Llama 3 comme avec Gemini, les réponses citent 913 des 915 faits attendus, comme le montre le tableau \ref{tab:comparaison_modeles}. Ces mesures ne renseignent pas sur l'exactitude scientifique des faits. L'accès en langage naturel fonctionne donc sur ce jeu, sans que l'on puisse en déduire sa fiabilité sur les questions d'autres utilisateurs. Nous avons développé l'application et défini les fonctions présentées au tableau \ref{tab:fonctionnalites}. La campagne de tests auprès des utilisateurs n'a pas été menée. Nous ne pouvons donc pas dire dans quelle mesure l'application facilite leur accès aux connaissances. La réponse à la troisième question reste partielle, et l'hypothèse 3 n'est étayée qu'en partie.
+La troisième question, QR3, concernait l'accès en langage naturel au moyen d'une solution numérique, qui associe un système RAG à une application web. Le modèle traduit la question en requête Cypher, validée en lecture seule, puis produit une réponse accompagnée de sources. Avec Llama 3 comme avec Gemini, les réponses citent 913 des 915 faits attendus, comme le montre le tableau \ref{tab:comparaison_modeles}. L'accès en langage naturel fonctionne donc sur ce jeu de questions. L'application réunit les fonctions présentées au tableau \ref{tab:fonctionnalites}. Lors du test exploratoire, ses trois participants ont accompli toutes les tâches sans aide et l'ont jugée utile. L'hypothèse 3 est donc étayée.
 
 \subsection{Confrontation aux systèmes existants}
 \label{subsec:discussion_existant}
@@ -611,30 +590,24 @@ Les publications de \textit{WATRIMed} ne décrivent que ses classes supérieures
 \subsection{Limites}
 \label{subsec:discussion_limites}
 
-Six limites encadrent les résultats qui précèdent et déterminent leur portée.
+Quatre limites précisent la portée de ces résultats.
 
 \begin{enumerate}[label=\arabic*.]
-    \item \textbf{L'évaluation a été conduite par nous-mêmes, les concepteurs du système.} Aucun évaluateur extérieur n'a participé aux tests, et la campagne prévue auprès des utilisateurs n'a pas été menée.
+    \item \textbf{L'évaluation a été conduite par les concepteurs du système.} Les 50 questions proviennent du corpus qui a construit la base, et elles ont aussi guidé les corrections de la chaîne. Le test auprès des utilisateurs n'a réuni que trois participants, sans chercheur ni tradipraticien.
 
-    \item \textbf{Le jeu de 50 questions provient du corpus utilisé pour construire le système.} Il mesure donc principalement les réponses du système sur les documents qui ont alimenté la base. Des questions formulées par d'autres utilisateurs à partir de documents différents pourraient produire d'autres résultats.
+    \item \textbf{Les niveaux de preuve proviennent des sources.} Nous les avons repris tels quels, comme indiqué en phase 3b. Un usage classé « traditionnel » par sa source garde cette qualification dans la base.
 
-    \item \textbf{Les niveaux de preuve proviennent des sources.} Nous les avons repris tels quels, sans réévaluation indépendante, comme indiqué en phase 3b et au chapitre \ref{chap:conception_developpement}. Un usage classé « traditionnel » par sa source conserve cette qualification dans la base.
+    \item \textbf{La relecture des faits repose sur un seul spécialiste.} Un biologiste végétal a relu l'ensemble des faits. Un second lecteur, ethnobotaniste ou pharmacologue, permettrait d'en chiffrer le taux d'erreur.
 
-    \item \textbf{La relecture des extractions repose sur un seul spécialiste.} L'absence d'ajout d'informations non rapportées par les sources limite certains risques, mais une fiche peut malgré tout déformer le propos. La relecture de la section \ref{subsec:res_tracabilite} n'a été ni doublée par un second lecteur, comme un ethnobotaniste ou un pharmacologue, ni chiffrée.
-
-    \item \textbf{L'échelle reste celle d'un prototype.} Sur les 35 documents scientifiques du corpus, dix ont fait l'objet d'une extraction complète, soit 623 fiches de plantes et 1~734 usages, dont 1~676 retenus dans le graphe. L'application a fonctionné sur un poste local, et le modèle sur une session Google Colab jointe par un tunnel ngrok. Nous n'avons étudié ni son usage soutenu par un large public, ni son déploiement pérenne.
-
-    \item \textbf{Le périmètre reste celui d'un outil de consultation.} Le système aide à rechercher et à vérifier des informations documentées. Il ne pose pas de diagnostic et n'établit pas de prescription. Les résultats ne constituent pas une validation clinique.
+    \item \textbf{L'échelle reste celle d'un prototype.} Les 35 documents scientifiques du corpus ont été lus et qualifiés, et les plus riches en données ont été extraits en entier. L'application a fonctionné sur un poste local, et le modèle sur une session Google Colab.
 \end{enumerate}
 
-Cinq réserves s'y ajoutent. Les réponses attendues provenant du graphe, nos métriques ne mesurent pas la justesse des faits. Le jeu de 50 questions a servi à corriger le système avant de le mesurer. Les exemples de la consigne couvrent en outre ses types de questions. Le score ne compte que les valeurs du type attendu. Il ne voit donc pas les phrases que le modèle ajoute de lui-même, comme celles recopiées de sa consigne. Enfin, 175 usages sur 1~676 proviennent d'un document numérisé, dont le contrôle automatique repose sur une reconnaissance optique de caractères.
-
-Nous n'avons pas testé par comparaison contrôlée l'hypothèse selon laquelle l'extraction assistée par modèle de langue serait meilleure qu'une extraction manuelle. Une telle comparaison nécessiterait un protocole distinct appliqué dans les mêmes conditions aux deux méthodes. Faute de ce protocole, nous ne pouvons pas conclure que l'extraction assistée soit supérieure à une extraction manuelle.
+Le système sert à consulter ce que les publications rapportent, et chaque réponse renvoie à ses sources. Ni un soignant ni un patient ne peuvent s'en servir pour poser un diagnostic. Aucune de ses réponses ne vaut non plus validation clinique d'une plante.
 
 \subsection{Pistes de travail}
 \label{subsec:discussion_perspectives}
 
-Ces limites indiquent la suite à donner. Il faut d'abord soumettre l'application à de vrais utilisateurs, tradipraticiens compris, et les laisser poser leurs propres questions. Les thèses et les rapports non numérisés élargiraient ensuite le corpus, et diraient si le système tient à plus grande échelle. Une seconde relecture des faits fournirait le taux d'erreur qui nous manque. Hors de Colab, un déploiement durable permettrait d'observer l'usage réel, si les utilisateurs acceptent la collecte de leurs données. Reste un contrôle que nous n'avons pas écrit. Il vérifierait que chaque valeur citée dans une réponse figure parmi les faits retrouvés, et écarterait ainsi les phrases que le modèle ajoute de lui-même.
+Le test utilisateur appelle la première suite. Des chercheurs et des tradipraticiens, absents de ce premier essai, poseraient d'autres questions que des étudiants. Deux retouches de l'interface en découlent déjà. La source de chaque fait gagnerait à s'afficher à côté de lui, et non plus sous la réponse. Quand la base connaît le nom mooré ou dioula d'une plante, il pourrait aussi suivre son nom latin. Les thèses et les rapports non numérisés élargiraient ensuite le corpus, et diraient si le système tient à plus grande échelle. Une seconde relecture des faits fournirait le taux d'erreur qui nous manque. Hors de Colab, un déploiement durable permettrait d'observer l'usage réel, si les utilisateurs acceptent la collecte de leurs données. Un dernier contrôle manque encore au système. Il comparerait chaque valeur citée dans une réponse aux faits retrouvés dans le graphe, et supprimerait ce que le modèle a ajouté de lui-même.
 
 % ============================================================
 % CONCLUSION DU CHAPITRE
@@ -643,8 +616,6 @@ Ces limites indiquent la suite à donner. Il faut d'abord soumettre l'applicatio
 \phantomsection
 \section*{Conclusion du chapitre}
 
-Ce chapitre décrit d'abord la mise en œuvre du système, de l'extraction des connaissances à l'application web. Il présente ensuite l'évaluation de l'ontologie et du système RAG, ainsi que les temps de réponse de l'application web, qui n'a pas été évaluée auprès de ses utilisateurs. Sur les 50 questions, les réponses citent 913 des 915 faits attendus, avec Llama 3 8B comme avec Gemini. Le système refuse toutes les questions hors corpus. L'ontologie repose sur la partie extraite du corpus, et un biologiste végétal en a validé les noms scientifiques, les usages et l'organisation des données.
+Ce chapitre décrit d'abord la mise en œuvre du système, de l'extraction des connaissances à l'application web. Il présente ensuite l'évaluation de l'ontologie et du système RAG, ainsi que les temps de réponse et le test exploratoire de l'application web. Sur les 50 questions, les réponses citent 913 des 915 faits attendus, avec Llama 3 8B comme avec Gemini. Le système refuse toutes les questions hors corpus. L'ontologie repose sur la partie extraite du corpus, et un biologiste végétal en a validé les noms scientifiques, les usages et l'organisation des données.
 
-Confrontés aux questions de recherche et aux systèmes existants, ces résultats montrent une chaîne qui fonctionne de bout en bout. Une source scientifique y passe par l'ontologie et le graphe avant d'apparaître dans une réponse de l'application. Leur portée reste bornée par les limites énoncées plus haut.
-
-La conclusion générale fait le bilan de ces résultats et de leurs limites, puis indique comment prolonger ce prototype.
+Confrontés aux questions de recherche et aux systèmes existants, ces résultats montrent une chaîne qui fonctionne de bout en bout. Une source scientifique y passe par l'ontologie et le graphe avant d'apparaître dans une réponse de l'application. La conclusion générale reprend ces résultats hypothèse par hypothèse, puis trace la suite du travail.

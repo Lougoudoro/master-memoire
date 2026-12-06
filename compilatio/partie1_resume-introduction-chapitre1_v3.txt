@@ -1,0 +1,372 @@
+Dédicace
+À ma famille, pour les soirées et les week-ends
+que ce mémoire lui a pris.
+i
+
+Remerciements
+Ce mémoire n’aurait pas abouti sans l’aide de plusieurs personnes. Nous voulons ici les nommer et dire ce que chacune nous a apporté.
+Nous remercions tout particulièrement : ❖ Dr Belko Abdoul Aziz DIALLO, notre encadreur, pour sa disponibilité, ses conseils et la rigueur
+avec laquelle il a suivi ce travail du début à la fin ; ❖ Monsieur le Directeur de l’Institut Burkinabè des Arts et Métiers (IBAM) et son équipe
+pédagogique et administrative, pour la qualité de la formation reçue et leur accompagnement ; ❖ les membres du jury, pour avoir accepté d’évaluer ce travail ; ❖ Monsieur Traoré Djibril, biologiste végétal option biodiversite végétale tropicale, pour la
+relecture des faits extraits et la validation des noms scientifiques, des usages et de l’organisation des données ; ❖ les chercheurs burkinabè dont les travaux sur les plantes médicinales constituent le corpus de cette étude, sans lesquels ce mémoire n’aurait pas pu voir le jour ; ❖ nos camarades de promotion et nos collègues, pour leur esprit d’entraide et les échanges qui ont enrichi ce travail ; ❖ notre famille, pour son soutien indéfectible depuis toujours, et particulièrement durant la préparation de ce mémoire ; ❖ tous nos amis et toutes les personnes qui, de près ou de loin, ont contribué à l’aboutissement de ce travail.
+ii
+
+Résumé
+Les connaissances scientifiques sur les plantes médicinales du Burkina Faso sont dispersées entre des articles, des thèses et des rapports. Leurs terminologies varient, ce qui complique la recherche d’une information sourcée. Ce mémoire propose un accès intelligent et traçable à ces connaissances. Nous avons comparé sept ontologies, retenu ontoMEDTRAD et adapté son modèle au contexte burkinabè. Le corpus réunit 44 documents, dont 35 documents scientifiques, tous lus et qualifiés. Les dix plus riches en données ont fait l’objet d’une extraction complète, assistée par un modèle de langue. L’ontologie peuplée, OntoPlantMedBF, compte 92 classes et 6 877 individus, dont 289 plantes et 1 676 usages thérapeutiques reliés à une source. Importée dans Neo4j, elle alimente un système de génération augmentée par récupération (RAG). Llama 3 8B traduit chaque question en requête Cypher, limitée à la lecture, puis rédige une réponse sourcée. Une application web Streamlit y donne accès. Sur 50 questions, les réponses citent 913 des 915 faits attendus, et les 5 hors corpus reçoivent un refus. Le F1-score moyen des 45 autres atteint 0,995, avec Llama 3 8B comme avec Gemini, le modèle de comparaison. Ces mesures suivent des corrections guidées par les mêmes questions. Elles portent sur la restitution du graphe et non sur la justesse scientifique des faits. Un biologiste végétal a relu les 2 521 faits de la base et en a validé les noms scientifiques et les usages. Lors d’un test exploratoire, trois utilisateurs ont accompli toutes les tâches proposées sans aide. Le corpus reste à élargir. Ce prototype de consultation ne pose aucun diagnostic. Mots-clés : plantes médicinales, Burkina Faso, ontologie, graphe de connaissances, Neo4j, génération augmentée par récupération, modèle de langue, traçabilité.
+iii
+
+Abstract
+Scientific knowledge about the medicinal plants of Burkina Faso is scattered across articles, theses and reports. Their terminology varies, which makes sourced information hard to find. This thesis proposes intelligent and traceable access to this knowledge. We compared seven ontologies, selected ontoMEDTRAD and adapted its model to the Burkinabè context. The corpus gathers 44 documents, including 35 scientific documents, all read and assessed. The ten most data-rich ones underwent a complete extraction, assisted by a language model. The populated ontology, OntoPlantMedBF, contains 92 classes and 6,877 individuals, including 289 plants and 1,676 therapeutic uses linked to a source. We loaded it into Neo4j, where it serves as the knowledge source of a Retrieval-Augmented Generation (RAG) system. For each question, Llama 3 8B writes a Cypher query that can only read the graph, and its answer cites where the facts come from. Users reach the system through a Streamlit web application. We tested it on 50 questions. The answers cite 913 of the 915 expected facts, and the system declines the 5 questions that fall outside the corpus. On the remaining 45, the mean F1-score is 0.995, and Gemini, used for comparison, scores the same. We obtained these figures after fixing the system with the help of these very questions. They show how faithfully the graph is restored, and say nothing about whether the facts are scientifically correct. A plant biologist reviewed the 2,521 facts of the base and validated their scientific names and uses. In an exploratory test, three users completed all the proposed tasks without help. The corpus remains to be extended. This consultation prototype does not make any diagnosis. Keywords: medicinal plants, Burkina Faso, ontology, knowledge graph, Neo4j, Retrieval-Augmented Generation, language model, traceability.
+iv
+
+Introduction générale
+Contexte et justification du sujet
+Au Burkina Faso, les plantes médicinales occupent une place centrale dans les pratiques de santé. L’Organisation mondiale de la santé rappelle que la médecine traditionnelle demeure, pour une large part des populations des pays en développement, le premier recours de soins [73]. Dans le pays, elle assure les soins primaires de près de 80 % de la population [2]. Une population majoritairement rurale y dépend fortement des produits végétaux locaux pour se soigner [77]. Cette importance est reconnue au niveau national. Le CNRST porte, avec des universités, un projet d’herbier national dédié aux plantes médicinales, couplé à une chimiothèque de marqueurs chimiques [9]. Ces plantes font par ailleurs l’objet de nombreux travaux scientifiques [50], qui portent sur leur identification, leurs usages, leurs propriétés pharmacologiques et leur toxicité.
+Ce qui manque n’est donc pas le savoir, mais un moyen de le réunir. Une enquête ethnobotanique paraît dans une revue, un test de toxicité dans une thèse, un inventaire dans un rapport de projet [77]. Chaque auteur nomme à sa façon les plantes et les maladies. Une même espèce figure ainsi sous son nom latin dans un article et sous un nom mooré dans un autre. Comparer deux études devient un travail de recoupement. Pour savoir quelles plantes sont citées contre le paludisme, et qui l’affirme, il faut aujourd’hui ouvrir les documents un à un.
+Cette dispersion fait perdre du temps au chercheur, qui refait parfois une recherche déjà menée ailleurs. Un étudiant qui prépare son mémoire ne sait pas toujours quelle source croire. Le tradipraticien détient une part de ce savoir, mais il compare difficilement sa pratique aux résultats des laboratoires. Les communautés qui ont transmis ces remèdes n’en trouvent presque jamais une version réunie. Il y a aussi un risque pour la santé. Certaines plantes deviennent toxiques à forte dose, et une posologie mal recopiée peut nuire. Nous tenons donc à ce que chaque information reste reliée au document qui la rapporte.
+Les ontologies apportent une partie de la réponse. En fixant le sens des concepts d’un domaine et les liens qui les unissent, elles rendent les connaissances partageables et interrogeables par une machine [61]. Nous n’en construisons pas une de zéro. Nous partons d’un modèle publié sur les plantes médicinales, ajusté au Burkina Faso puis rempli avec les faits tirés de la littérature. Un modèle de langue sert ensuite d’intermédiaire avec l’utilisateur. Il traduit une question posée en français courant en requête sur la base, puis rédige la réponse en citant ses sources.
+Problématique de la recherche
+Les connaissances scientifiques sur les plantes médicinales du Burkina Faso sont abondantes [50]. Elles proviennent de sources variées, comme les articles, les thèses, les mémoires, les rapports de recherche et les bases de données institutionnelles [77]. Leur exploitation pose toutefois problème. Les ontologies peuvent aider à les structurer [57]. Comme aucune ontologie ne répond nécessairement aux besoins du contexte burkinabè, nous comparons les modèles disponibles et retenons celui qui convient le mieux à l’étude.
+1
+
+L’accès constitue une seconde difficulté, car une base structurée peut être riche sans être compréhensible. L’intelligence artificielle pourrait contribuer à réduire cet écart [46]. Nous étudions donc les connaissances issues de la littérature scientifique, leur organisation dans une ontologie adaptée et leur exploitation dans une solution numérique. Notre question principale est la suivante :
+Comment réajuster une ontologie existante à partir de la littérature scientifique sur les plantes médicinales du Burkina Faso, puis permettre son interrogation par l’intelligence artificielle afin d’obtenir, en langage naturel, des réponses pertinentes et traçables jusqu’aux sources ? Trois questions spécifiques, notées QR1 à QR3, guident notre étude : QR1. Quelle ontologie existante convient le mieux pour représenter les connaissances sur les plantes médicinales du Burkina Faso, et quels réajustements faut-il lui apporter ? QR2. Dans quelle mesure l’intelligence artificielle peut-elle aider à extraire de la littérature scientifique des connaissances fidèles aux documents et rattachées à leurs sources ? QR3. Dans quelle mesure une solution numérique interrogeable en langage naturel facilite-t-elle l’accès à ces connaissances pour les chercheurs, les étudiants et les tradipraticiens ?
+Objectifs de la recherche
+Notre objectif général est de réajuster une ontologie représentative pour structurer les connaissances issues de la littérature scientifique sur les plantes médicinales du Burkina Faso. Il s’agit ensuite d’exploiter ces connaissances au moyen de l’intelligence artificielle et d’une solution numérique, afin d’en faciliter l’accès et la diffusion. Trois objectifs spécifiques, notés OS1 à OS3, répondent chacun à la question de même rang :
+OS1. Sélectionner, par une étude comparative, l’ontologie la plus adaptée au contexte burkinabè, puis réajuster son modèle conceptuel. OS2. Peupler l’ontologie à partir des publications scientifiques, en s’aidant de l’intelligence artificielle, et rattacher chaque fait extrait au document qui le rapporte. OS3. Développer une solution numérique permettant d’interroger ces connaissances en langage naturel, puis évaluer la qualité de ses réponses.
+Hypothèses de recherche
+Nous formulons trois hypothèses, une par question. La première porte sur le choix et le réajustement de l’ontologie, la deuxième sur l’extraction des connaissances et la troisième sur leur accès. Le chapitre IV et la conclusion les confrontent aux résultats.
+Hypothèse 1 : Une revue méthodique des ontologies existantes permet de sélectionner un modèle qui, après réajustement, représente les connaissances sur les plantes médicinales du Burkina Faso. Hypothèse 2 : L’intelligence artificielle, associée à une vérification manuelle, permet d’extraire de la littérature scientifique des connaissances fidèles aux documents et traçables jusqu’à leurs sources. Hypothèse 3 : Une solution numérique qui répond en langage naturel, par des réponses pertinentes et sourcées, devrait faciliter l’accès aux connaissances documentées sur ces plantes.
+2
+
+Démarche méthodologique adoptée
+La démarche se déroule en six phases, que résume la figure 1. La première réunit le corpus. Le travail se divise ensuite en deux volets menés de front. D’un côté, nous choisissons une ontologie puis l’adaptons, dans le volet modèle conceptuel. De l’autre, nous trions les documents et en extrayons les connaissances, dans le volet modèle de données. Ces volets ne sont pas étanches, car les fiches d’extraction suivent le schéma du modèle adapté. Ils se rejoignent au peuplement de l’ontologie, avant l’accès en langage naturel et l’évaluation. Le chapitre II détaille chaque phase et son livrable.
+Figure 1 – Démarche méthodologique adoptée
+• Phase 1. Nous réunissons les ontologies existantes et les documents scientifiques sur les plantes médicinales du Burkina Faso.
+• Phases 2a et 3a, volet modèle conceptuel. Nous comparons les ontologies candidates selon huit critères, puis adaptons le modèle retenu au contexte burkinabè.
+• Phases 2b et 3b, volet modèle de données. Nous sélectionnons les documents selon des critères d’inclusion, puis en extrayons des fiches structurées et sourcées à l’aide de l’intelligence artificielle.
+• Phase 4. Les fiches deviennent des individus de l’ontologie, que nous importons dans une base orientée graphe.
+• Phase 5. Nous développons le système d’accès en langage naturel et la solution numérique qui présente les réponses et leurs sources.
+• Phase 6. Nous évaluons l’ontologie, le système d’accès et les temps de réponse de la solution, en déclarant les ajustements apportés.
+3
+
+Délimitation du champ d’étude
+Notre étude porte sur les plantes médicinales documentées au Burkina Faso et sur les usages et propriétés biologiques que rapportent les sources scientifiques. Nous nous appuyons sur la littérature accessible et vérifiable, sans mener d’enquête de terrain directe. Les consignes données aux outils d’intelligence artificielle facilitent l’extraction sans constituer des sources scientifiques. Nous nous référons donc aux documents eux-mêmes. Nous reprenons aussi les niveaux de preuve indiqués par les sources, sans les réévaluer. Le système sert à consulter et à diffuser ces connaissances. Il ne remplace pas l’avis d’un professionnel de santé, ne pose pas de diagnostic et n’établit pas de prescription.
+Résultats attendus
+Chaque objectif spécifique conduit à un résultat attendu : • pour OS1, une comparaison des ontologies existantes et un modèle conceptuel adapté au contexte
+burkinabè ; • pour OS2, l’ontologie OntoPlantMedBF, peuplée de connaissances reliées à leurs sources et
+importée dans une base interrogeable ; • pour OS3, une solution numérique qui répond en langage naturel avec ses sources, et une mesure
+de la qualité de ses réponses. La contribution de ce travail tient à la chaîne formée par ces trois résultats. Elle conserve le lien entre chaque information et sa source, du document scientifique à la réponse affichée. Les chercheurs, les étudiants et les autres utilisateurs peuvent ainsi consulter les informations documentées et vérifier leur origine.
+Structuration du mémoire
+Après cette introduction générale, le mémoire comprend quatre chapitres et une conclusion générale. • Chapitre I, Cadre théorique et revue de littérature. Il présente les notions liées aux plantes
+médicinales, aux ontologies, aux bases de connaissances et à l’intelligence artificielle. Il analyse ensuite les travaux connexes et situe notre recherche par rapport à eux. • Chapitre II, Matériel et méthodologie. Il décrit le corpus, les ontologies candidates, l’environnement technique et les six phases de la démarche. Il donne la comparaison des ontologies et le protocole d’évaluation. • Chapitre III, Conception du système. Il présente l’ontologie adaptée, le modèle de la base de connaissances, la chaîne de traitement du système RAG et l’architecture de la solution numérique. • Chapitre IV, Implémentation, résultats et discussion. Il décrit la mise en œuvre, de l’extraction des connaissances à la solution numérique. Il expose ensuite les résultats de l’évaluation et discute les limites. • Conclusion générale. Elle rappelle les principaux résultats, donne le statut des hypothèses et présente les perspectives.
+4
+
+Chapitre I
+Cadre théorique et revue de littérature
+Introduction du chapitre
+Dans ce chapitre, nous présenterons les notions liées aux plantes médicinales et aux connaissances scientifiques accumulées sur le Burkina Faso, puis les principes de l’ingénierie des connaissances et des ontologies. Nous examinerons ensuite l’apport de l’intelligence artificielle à l’accès à ces connaissances. Nous passerons enfin en revue les travaux déjà consacrés au sujet, pour situer notre recherche par rapport à eux. Le chapitre s’organisera en quatre sections, de la définition du domaine à la comparaison avec la littérature existante.
+I.1 Plantes médicinales et connaissances scientifiques au Burkina Faso
+I.1.1 Concepts fondamentaux
+Définition des plantes médicinales Selon l’Organisation Mondiale de la Santé (OMS), une plante médicinale est toute plante dont une ou plusieurs parties contiennent des substances utilisables à des fins thérapeutiques [71]. On appelle principes actifs ces substances qui agissent sur l’organisme. Leur effet va de la prévention d’une affection à sa guérison.
+Les lignes directrices de l’Union Internationale pour la Conservation de la Nature (UICN), rédigées avec l’OMS et le WWF, élargissent ce point de vue [28]. La plante médicinale y répond à deux demandes. Le tradipraticien en tire ses remèdes, et l’industrie pharmaceutique y puise sa matière première.
+Médecine traditionnelle et pharmacopée L’OMS appelle médecine traditionnelle l’ensemble des connaissances et des pratiques de soins qu’une culture a accumulées [71]. Ces pratiques reposent sur des théories et des croyances locales, et sur une longue expérience. Certaines s’expliquent scientifiquement, d’autres pas encore. Elles servent à garder la santé autant qu’à prévenir, diagnostiquer ou traiter la maladie [73]. La pharmacopée traditionnelle en est la part matérielle, faite des remèdes et de leurs préparations [71]. On y trouve la recette et la dose, la voie d’administration, et parfois les cas où le remède est déconseillé.
+Ethnobotanique et ethnomédecine L’ethnobotanique étudie scientifiquement les liens entre les plantes et les sociétés humaines [72]. Elle relève les usages, mais aussi la façon dont un peuple nomme les végétaux et les range en catégories. L’ethnomédecine restreint ce regard au soin. Elle cherche comment une société explique la maladie et la guérison, et décrit les rituels et les gestes qui accompagnent le traitement [72].
+5
+
+Contexte burkinabè Au Burkina Faso, près de 80 % de la population se soigne d’abord par la médecine traditionnelle [2]. Elle coûte peu et reste proche des habitudes, ce qui en fait le premier recours, et le tradipraticien y occupe une place centrale. Zerbo et al. ont observé ce recours chez les Sanan [76]. Ils y ont relevé 94 espèces, avec la manière de les préparer et de les administrer. Ouedraogo et al. ont choisi une autre entrée, celle des plantes à potentiel aromatique du pays [50]. Leur revue en recense 84, dont elle décrit les propriétés et les usages.
+Or ces savoirs ne se présentent pas de façon homogène. Ils varient selon les ethnies, diffèrent selon les régions, et s’enrichissent des découvertes nouvelles. Une telle diversité rend leur documentation particulièrement complexe [42].
+I.1.2 Plantes médicinales documentées dans la littérature scientifique
+Inventaires et recensements La littérature scientifique burkinabè recense plusieurs centaines d’espèces médicinales. Guinko [23] a identifié 304 espèces utilisées en médecine traditionnelle, Nacoulma [43] en a documenté 280 avec leurs usages et Zerbo et al. [76] ont recensé 94 espèces chez les Sanan. Ces plantes se répartissent dans des familles botaniques variées. Les plus représentées sont les Fabacées, les Combretacées, les Rubiacées et les Euphorbiacées [43]. Cette diversité reflète la richesse de la flore burkinabè.
+Connaissances rapportées sur ces plantes Les travaux décrivent d’abord la plante elle-même, sa distribution et ses périodes de récolte. Certaines espèces sont endémiques à une région [23]. Ils précisent ensuite la partie utilisée. Chez les Sanan, les feuilles dominent avec 31 % des cas, devant l’écorce du tronc à 25 %, la racine à 23 % et les fruits à 10 % [76]. Les décoctions restent courantes. Les macérations, les poudres et, plus rarement, les extraits alcooliques sont aussi employés [43].
+Le paludisme constitue une cible fréquente des études, aux côtés des infections respiratoires et digestives. Le diabète fait aussi l’objet d’études spécifiques [56]. Les études expérimentales évaluent des activités antimicrobiennes, antipaludiques, anti-inflammatoires ou antioxydantes, ainsi que la toxicité [43, 50, 35]. Certaines plantes s’avèrent toxiques à forte dose, ce qui rend la posologie décisive pour la sécurité d’emploi [43]. Les analyses phytochimiques identifient enfin des métabolites secondaires, comme les alcaloïdes, les flavonoïdes, les tanins, les saponines et les huiles essentielles [78, 50]. Ces informations correspondent aux classes de notre ontologie, qu’il s’agisse des parties utilisées, des préparations, des maladies, des activités, des composés ou des effets toxicologiques.
+I.1.3 Types de connaissances et niveaux de preuve
+Typologie des connaissances Les connaissances relatives aux plantes médicinales sont de nature variée, et chaque type possède sa propre valeur comme ses propres limites. Elles se distinguent par la manière dont elles sont produites. Les connaissances ethnobotaniques viennent des enquêtes de terrain, les connaissances phytochimiques et pharmacologiques du laboratoire, et les connaissances cliniques des essais sur l’homme.
+Connaissances ethnobotaniques Elles sont recueillies auprès des populations, par enquêtes et entretiens. Le tradipraticien interrogé nomme la plante, dit comment il la prépare et parfois quelle croyance s’y attache. Pour le chercheur, ces réponses désignent les espèces à tester en laboratoire. Elles conservent aussi la mémoire d’un patrimoine. Ces données ont toutefois leurs faiblesses. Un informateur oublie parfois une étape, et deux guérisseurs soignent rarement une maladie de la même manière. Quand plus personne ne transmet une recette, elle disparaît avec celui qui la connaissait.
+6
+
+Connaissances phytochimiques et pharmacologiques La phytochimie étudie la composition de la plante. Elle en isole les molécules actives et en mesure la teneur, puis compare les profils chimiques d’espèces voisines. La pharmacologie teste ensuite l’effet des extraits [25]. Les essais in vitro se font sur des cellules ou des micro-organismes, les essais in vivo sur des animaux de laboratoire. Leurs résultats sont chiffrés, qu’il s’agisse d’une concentration inhibitrice médiane, la CI50, ou d’un écart à un témoin positif. La toxicité y est souvent mesurée aussi. Un effet observé chez le rat ne se retrouve pourtant pas toujours chez l’homme.
+Connaissances cliniques Elles viennent d’essais menés chez l’homme. Ces essais sont rares pour les plantes médicinales. Ils coûtent cher, s’étalent sur des mois et demandent l’avis d’un comité d’éthique. Ils fournissent pourtant la preuve la plus solide. Dans un essai bien conduit, la plante est comparée au traitement de référence, et ses effets indésirables sont relevés. La médecine fondée sur les preuves s’appuie d’abord sur eux [55].
+Hiérarchie des niveaux de preuve La médecine fondée sur les preuves (evidence-based medicine) distingue plusieurs niveaux [7], que nous complétons par les études animales et in vitro :
+1. Méta-analyses et revues systématiques : preuve la plus forte. Elles synthétisent plusieurs essais cliniques.
+2. Essais cliniques randomisés contrôlés : preuve très forte. Ils comparent un traitement à un placebo ou à un standard.
+3. Études de cohorte : preuve modérée. Elles suivent des groupes dans le temps. 4. Études cas-témoins : preuve modérée. Elles comparent des cas à des témoins. 5. Études expérimentales animales : preuve faible. Elles ne sont pas directement transposables à
+l’homme. 6. Études in vitro : preuve très faible. Elles sont éloignées des conditions réelles. 7. Savoirs traditionnels et avis d’experts : preuve anecdotique. Ils sont utiles pour générer des
+hypothèses mais non validés. La figure I.1 résume cette hiérarchie. Les usages extraits de notre corpus se situent au bas de cette échelle, car tous relèvent du savoir traditionnel rapporté. Dans notre modèle, la propriété niveauPreuve conserve la qualification indiquée par la source (section III.1.3 du chapitre III).
+7
+
+Figure I.1 – Hiérarchie des niveaux de preuve
+I.2 Ingénierie des connaissances et ontologies
+I.2.1 Représentation des connaissances
+La représentation des connaissances est une discipline de l’intelligence artificielle qui formalise l’information pour la rendre exploitable par la machine [11]. Elle s’appuie sur des langages structurés qui autorisent le raisonnement automatique et l’interrogation. Elle vise à capter la sémantique des connaissances, à les rendre interopérables, réutilisables et faciles à faire évoluer.
+Plusieurs modèles ont été proposés, des réseaux sémantiques aux cadres et aux règles de production. Les ontologies se distinguent par leur sémantique formelle, qui autorise le raisonnement et le partage entre systèmes [21]. C’est ce modèle que retient notre recherche pour structurer des connaissances issues de sources multiples. Ces modèles formels s’appuient aujourd’hui sur les langages du web sémantique, empilés du document à la donnée reliée puis au raisonnement (figure I.2).
+8
+
+Figure I.2 – Les langages du web sémantique, d’après le schéma du W3C [68]
+I.2.2 Ontologies et réutilisation d’ontologies existantes
+Définition formelle Une ontologie se définit comme « une spécification explicite et formelle d’une conceptualisation partagée » [61, p. 184]. Chaque élément de cette formule compte :
+• Spécification explicite : les concepts sont définis clairement, les termes précis, les définitions non ambiguës.
+• Spécification formelle : l’ontologie est exprimée dans un langage logique, interprétable par la machine, ce qui autorise le raisonnement.
+• Conceptualisation : l’ontologie représente une vision du monde, sélectionnant les concepts pertinents et laissant de côté les détails non pertinents.
+• Partagée : l’ontologie est consensuelle, acceptée par une communauté, ce qui facilite la communication.
+Composants d’une ontologie Les ontologies sont composées de plusieurs éléments [61] : • Classes, ou concepts : les entités du domaine, telles que Plante, Maladie, Substance active ou Mode de préparation. Elles sont organisées en hiérarchies appelées taxonomies [61]. • Propriétés, ou attributs : les caractéristiques des classes, par exemple le nom scientifique, le nom vernaculaire, la partie utilisée ou le dosage. Leurs valeurs peuvent être des chaînes, des nombres ou des dates [61]. • Relations : les liens entre les classes. Ainsi, une plante « traite » une maladie et « contient » une substance, tandis qu’une préparation « est_préparée_par » un mode [61]. • Axiomes : des contraintes logiques qui assurent la cohérence de l’ontologie, par exemple « une plante peut avoir plusieurs usages » ou « une partie utilisée doit être une partie de la plante »[61].
+9
+
+• Instances, ou individus : des exemples concrets, comme « Cassia alata », instance de Plante, ou « Paludisme », instance de Maladie.
+Langages d’ontologies Le langage RDF décrit les connaissances sous forme de triplets sujet-prédicatobjet, et RDFS lui ajoute les classes, les propriétés et l’héritage [67]. OWL, le standard du W3C, est plus expressif et autorise des axiomes complexes [66]. Notre ontologie est exprimée en OWL et enregistrée au format Turtle, une syntaxe lisible de RDF.
+Réutilisation d’ontologies Les méthodes d’ingénierie ontologique recommandent de partir d’une ontologie existante [16]. Le concepteur n’a pas à redéfinir des notions déjà validées. Il reprend un modèle que d’autres équipes ont déjà testé sur leurs propres données. Les systèmes bâtis sur le même modèle échangent aussi leurs données plus facilement.
+Dans le domaine biomédical, les candidates ne manquent pas. Certaines décrivent les plantes médicinales, d’autres la médecine traditionnelle [57]. La section I.4 examine celles qui touchent à notre sujet.
+I.2.3 Adaptation et enrichissement ontologique
+Adaptation d’une ontologie Adapter une ontologie, c’est la modifier pour la faire servir dans un autre contexte [33]. On y vient quand le modèle source couvre mal le domaine visé, ou qu’il a été pensé pour d’autres usagers. Au Burkina Faso, il faut par exemple des classes pour les maladies fréquentes du pays. Un nom en mooré, en dioula ou en fulfuldé demande une propriété que le modèle d’origine n’a pas forcément. D’autres changements touchent aux relations, aux classes hors sujet que l’on retire ou aux restrictions logiques. L’alignement, lui, laisse les ontologies intactes et se borne à établir des correspondances entre elles [14]. Notre recherche adapte une ontologie unique et n’en aligne pas plusieurs.
+Enrichissement ontologique L’enrichissement ajoute de nouvelles connaissances à l’ontologie à partir de sources externes [45]. Ces sources peuvent être des textes scientifiques, des bases de données, d’autres ontologies ou des savoirs d’experts. La démarche identifie les sources, en extrait les faits et les convertit au format de l’ontologie. Elle les intègre ensuite, vérifie leur cohérence et documente chaque modification.
+I.2.4 Bases de connaissances et interrogation sémantique
+Définition et structure Une base de connaissances stocke des connaissances structurées [22]. Elle contient des instances et des faits, et l’ontologie lui sert de schéma conceptuel. Par exemple, l’ontologie définit la classe « Plante » et la propriété « aPourUsage ». La base contient alors l’instance « Cassia alata » et le fait « Cassia alata aPourUsage Paludisme ».
+Bases de connaissances orientées graphe Nos données valent surtout par leurs liens. Une plante renvoie à un usage, l’usage à une maladie, et chacun à une source. Une base orientée graphe stocke ces objets comme des nœuds et leurs liens comme des relations, au lieu de les répartir entre des tables [53]. Passer d’une plante à ses usages revient alors à suivre un lien, là où une base relationnelle ferait une jointure. Un nouveau type de nœud, comme un composé chimique, s’ajoute sans reprendre le schéma. Un extrait de graphe dessiné reste aussi lisible pour un lecteur qui n’est pas informaticien.
+10
+
+Interrogation avec Cypher Neo4j s’interroge en Cypher, un langage déclaratif [19]. La requête suivante en donne un exemple.
+MATCH (p:Plante)-[:estRapportePour]->(:UsageTherapeutique) -[:aPourMaladieCible]->(m:Maladie {nom: "paludisme"}) RETURN DISTINCT p.nomScientifique
+Elle renvoie le nom scientifique des plantes rapportées contre le paludisme. Le motif cherché suit MATCH, et ce que l’on veut obtenir suit RETURN. Une clause WHERE pourrait filtrer davantage, par exemple sur la partie utilisée. Ce langage nous convient pour deux raisons. Une seule requête y croise plusieurs critères en suivant plusieurs relations. Le chemin peut aussi aller jusqu’à la source du fait, que la réponse cite alors.
+I.3 Intelligence artificielle pour l’accès aux connaissances
+I.3.1 Traitement des requêtes en langage naturel
+Le traitement automatique du langage naturel (TALN) rend les textes interprétables par la machine. Il analyse les énoncés sur les plans syntaxique et sémantique, puis les convertit en formes exploitables [29]. Il permet ainsi à un utilisateur d’interroger un système en langage courant, par exemple avec la question « Quelles plantes sont utilisées contre le paludisme ? ».
+Les modèles récents reposent sur l’architecture transformer [65], fondée sur un mécanisme d’attention qui prend en compte un contexte étendu. Les modèles de langue génératifs, entraînés sur de grandes quantités de textes, en sont issus. Ils prédisent la suite d’un texte et peuvent ainsi rédiger une réponse ou traduire une question dans un langage formel. Llama 3, que nous utilisons, appartient à cette famille.
+I.3.2 Extraction et structuration assistées par des modèles de langue
+L’extraction d’information repère des faits dans un texte libre pour en faire des données structurées [20]. Elle isole des entités, comme une plante ou une maladie, et la relation qui les unit. Un modèle de langue peut s’en charger sans être entraîné pour la tâche. Sa consigne lui indique les informations à relever et le format de sortie, par exemple un fichier JSON. Le même modèle lit ainsi un article de quelques pages comme une thèse entière.
+Le procédé comporte toutefois des risques. Il arrive que le modèle ajoute un fait absent du texte, ou en déforme un. Deux passages sur le même document peuvent aussi produire des fiches différentes. Chaque fait extrait doit donc garder la trace du passage d’où il vient, sans quoi personne ne pourra le contrôler. Le chapitre IV décrit les consignes et les contrôles appliqués dans notre étude.
+I.3.3 Recherche sémantique et génération de réponses
+Recherche sémantique La recherche sémantique dépasse la simple correspondance de mots [4]. Elle s’appuie sur le sens des termes et sur l’ontologie sous-jacente pour retrouver une information pertinente, quelle que soit la formulation de l’utilisateur. Dans une base orientée graphe, une approche consiste à faire traduire la question par un modèle de langue en requête Cypher, puis à exécuter cette requête.
+Génération augmentée par récupération La génération augmentée par récupération, ou RAG pour Retrieval-Augmented Generation, couple une recherche d’information à un modèle génératif [39]. Le système cherche d’abord dans la base les éléments liés à la question. Le modèle de langue ne rédige qu’ensuite, à partir de ce qu’on lui a fourni. Sa réponse repose alors sur des faits documentés, et non
+11
+
+sur ce qu’il a retenu de son entraînement. Ce montage nous sert de deux façons. Les sources des faits peuvent être citées, et une connaissance nouvelle n’exige qu’un ajout dans la base, sans réentraîner le modèle.
+I.3.4 Traçabilité et fiabilité des réponses
+En médecine, un système n’est crédible que si l’on peut vérifier d’où viennent ses affirmations [18]. Ce contrôle suppose que chaque information soit reliée à sa source. Encore faut-il distinguer les sources entre elles. On accorde plus de crédit à un article relu par des pairs, ou au rapport d’un institut reconnu, qu’à une page web sans auteur.
+Le niveau de preuve du fait compte aussi. L’emploi d’une plante contre la fièvre par un tradipraticien ne démontre pas son efficacité. Un test in vitro établit un effet sur des cellules, un essai in vivo un effet chez l’animal. Seul l’essai clinique concerne des patients. Un système de consultation doit donc afficher ce niveau à côté de l’usage. Sinon, le lecteur prendra un usage rapporté pour une efficacité prouvée. L’outil sert à s’informer, et le diagnostic reste l’affaire du soignant.
+I.4 Travaux connexes et positionnement scientifique
+Nous examinerons dans cette section les travaux consacrés à la modélisation des connaissances en médecine traditionnelle à base de plantes. Nous distinguerons les ontologies développées en Afrique de celles qui concernent directement le Burkina Faso. Nous examinerons ensuite les systèmes et les plateformes qui donnent accès à ces connaissances, puis situerons notre démarche par rapport à l’ensemble de ces travaux.
+I.4.1 Ontologies dans le domaine des plantes médicinales
+Ontologies internationales
+Deux familles d’ontologies internationales touchent à notre domaine. Les premières décrivent la plante elle-même, sa structure et ses traits. Les secondes décrivent les médicaments et leurs principes actifs.
+FLOPO, une ontologie des traits botaniques La Flora Phenotype Ontology, ou FLOPO, décrit les traits morphologiques des plantes vasculaires [26]. Ses auteurs l’ont construite par fouille de textes dans des flores, dont plusieurs flores africaines comme la Flora of West Tropical Africa. Elle compte 25 407 classes, associées à 26 104 taxons. Ses auteurs l’ont aussi confrontée aux traits de l’African Plant Database, présentée plus loin. Chaque classe associe une structure végétale à une qualité, par exemple une fleur rouge. L’ontologie est publiée en OWL et en accès libre.
+FLOPO décrit la plante sans ses usages. Elle ne représente ni les noms vernaculaires, ni les usages thérapeutiques, ni les préparations, ni les sources qui rapportent un usage. Les auteurs de FLOPO signalent en outre des classes dénuées de sens, nées d’erreurs d’analyse du texte. FLOPO apporte un vocabulaire botanique stable, doté d’identifiants pérennes et ancré dans des flores africaines. Elle montre aussi qu’une extraction automatique à partir de flores peut produire une ontologie à grande échelle.
+DrOn, une ontologie des médicaments Hanna et ses collègues ont construit DrOn pour fournir des informations cohérentes sur les médicaments aux applications du web sémantique [24]. Leur premier cas d’usage était la recherche comparative sur l’efficacité des traitements. L’ontologie est générée à partir de RxNorm, la nomenclature des médicaments de la Bibliothèque nationale de médecine des
+12
+
+États-Unis. Elle relie chaque produit à ses ingrédients actifs, en reprenant les classes de la base ChEBI des entités chimiques lorsque c’est possible. Elle compte 514 268 classes et suit les principes de l’OBO Foundry.
+Son champ reste celui des médicaments sur ordonnance ou en vente libre aux États-Unis. Les extraits de plantes n’y figurent que comme ingrédients, sans usage traditionnel, partie utilisée ni mode de préparation. DrOn montre en revanche comment rattacher un produit à ses principes actifs, une relation proche de celle qui lie une plante à ses composés.
+Ontologies de la médecine traditionnelle africaine
+Plusieurs équipes ont conçu, ces dernières années, des ontologies propres à la médecine traditionnelle africaine. Elles tiennent compte d’un soin qui ne sépare pas le corps de la vie sociale ni du spirituel. Leurs modèles font donc une place à ces dimensions culturelles.
+WATRIMed, un graphe de connaissances pour la médecine traditionnelle ouest-africaine WATRIMed, pour West African Herbal based Traditional Medicine, est décrite dans deux publications qui se complètent [59, 58]. Son modèle met en relation les plantes médicinales d’Afrique de l’Ouest, les recettes des tradipraticiens et les maladies qu’elles visent. Ses auteurs le branchent en outre sur des bases de données publiques. Ils le nomment HTM Ontology, pour Herbal Traditional Medicine Ontology.
+Le noyau du modèle compte 556 concepts dans la version présentée à MEDINFO 2019 [59]. Il réunit 143 plantes médicinales ouest-africaines identifiées et 108 recettes employées par les tradipraticiens contre 110 maladies et symptômes courants de la sous-région. La note de conception associée décrit un modèle de 472 concepts et de 75 propriétés, dont 57 propriétés objet et 18 propriétés de données [58]. Les classes principales qui y figurent sont :
+• Medicinal Plant, la plante médicinale, et Plant Part, la partie de plante ; • Recipe, la recette, et Formulation, la forme galénique ; • Chemical Component, le composé chimique, et Therapeutic Action, l’action thérapeutique ; • Vernacular Name et Vocabulary, pour les noms vernaculaires et les vocabulaires ; • ContraIndication, Adverse Reaction et Usage Precaution, pour les contre-indications, les
+réactions indésirables et les précautions d’emploi. Les relations principales partent de la plante vers ses composés chimiques, ses actions thérapeutiques et ses noms vernaculaires. D’autres décrivent les contre-indications, les réactions indésirables, les formes galéniques, ou le fait qu’une ressource dérive d’une autre. Le projet a tiré parti de l’expérience de l’Organisation ouest-africaine de la santé (WAHO), qui réunit les États de la sous-région [58]. Ces deux publications ne montrent pourtant que les classes supérieures et quelques relations. L’ontologie complète n’est pas téléchargeable, si bien qu’on ne peut pas la reprendre telle quelle. Son apport tient à ses liens avec les grandes bases de connaissances. Ses auteurs y voient aussi un moyen de repérer un jour les interactions entre plantes et médicaments.
+ontoMEDTRAD : ontologie visuelle pour l’Afrique de l’Ouest ontoMEDTRAD a été développée pour la médecine traditionnelle ouest-africaine [36]. Elle se distingue par une approche à la fois formelle et visuelle, l’ontologie étant répartie en deux modules complémentaires :
+• ontoCONCEPT-Term : ontologie terminologique du domaine, qui couvre notamment les plantes, les recettes, les maladies et les préparations ;
+• ontoICONE : module qui associe des icônes à ces concepts. Elles facilitent la compréhension par des tradipraticiens souvent illettrés dans les langues officielles.
+13
+
+Elle modélise explicitement le parcours de soin. Ce parcours relie le praticien de la médecine traditionnelle au patient, à ses signes, à ses symptômes et à ses maladies. Il passe par les ressources médicinales, qu’elles soient végétales, animales ou minérales, puis par la recette, ses ingrédients et les parties de plantes employées. Il aboutit aux modes de préparation et d’administration, au remède et à sa forme galénique. L’ontologie distingue aussi cinq types de plante, à savoir l’arbre, l’arbuste, la palme, l’herbe et la liane. Elle recense enfin neuf parties utilisées. Ce sont la feuille, le fruit, la fleur, la racine, le tronc, l’écorce de tronc, l’écorce de racine, la sève et la plante entière.
+Les relations de base y sont la subsomption, de type « est un », et la relation partie-tout, de type « est une partie de ». Le modèle compte 144 concepts, 789 individus et 2 734 axiomes en logique de description ALCHOIQ. Il les complète par 76 propriétés associatives et 16 propriétés de données.
+Bien que conçue principalement pour la Côte d’Ivoire et le Sénégal, ontoMEDTRAD est théoriquement transposable au Burkina Faso. Elle met l’accent sur la représentation des recettes multi-plantes, en particulier antipaludéennes. Son jeu de données compte ainsi 22 plantes et 31 remèdes antipaludéens [37]. Elle propose aussi une méthode originale pour franchir les barrières linguistiques et l’illettrisme grâce à la dimension iconique.
+Ce modèle reste difficile à employer tel quel au Burkina Faso. Il ne représente ni les noms vernaculaires locaux, ni le niveau de preuve d’un usage. Il ne rattache pas non plus chaque fait à la publication qui le rapporte, alors qu’un accès traçable à la littérature scientifique l’exige. Sa validation globale reste par ailleurs annoncée comme une perspective, et son fichier OWL n’est pas téléchargeable publiquement [36]. Sa description du parcours de soin correspond en revanche aux usages, recettes et préparations rapportés par les enquêtes ethnobotaniques burkinabè.
+ATHMed : un système à base de connaissances pour la médecine traditionnelle africaine L’approche ATHMed, pour African Traditional Herbal Medicine, est née au Ghana mais vise tout le continent [12]. Elle prévoit un système à base de connaissances où l’on recueille, conserve, indexe et retrouve les savoirs sur la médecine par les plantes. Les auteurs suivent une démarche de recherche en science du design. Ils ont mené des entretiens semi-directifs avec vingt parties prenantes ghanéennes. On y trouve des universités et des organismes de recherche, mais aussi des tradipraticiens, des cliniques, l’autorité de régulation et des usagers.
+Le cadre proposé superpose trois couches. La première recueille les connaissances auprès des experts et les stocke. La deuxième raisonne, grâce à un raisonneur sémantique et à un extracteur fondé sur l’apprentissage automatique. La dernière offre une interface où l’utilisateur pose ses questions en langage naturel. Les connaissances y seraient gardées sous forme de corpus annoté, et la recherche tiendrait compte du contexte et des expressions de plusieurs mots.
+L’article reste toutefois au stade d’une proposition. L’ontologie ATHMed y est annoncée comme un modèle à dériver, et la mise en œuvre du système est explicitement renvoyée à des travaux ultérieurs. À ce stade, ATHMed est donc un cadre d’architecture plutôt qu’une ontologie réutilisable. Son originalité tient à l’hybridation entre ontologie et techniques d’apprentissage automatique, destinée à extraire et à structurer les connaissances à partir de textes.
+L’ontologie « profonde » d’Ayimdji et al. Ayimdji et ses collègues, chercheurs au Cameroun et au Gabon, proposent une démarche pour construire une ontologie « profonde » de la médecine traditionnelle africaine [3]. Ils partent d’une ontologie antérieure du domaine, qu’ils jugent proche d’un glossaire. Leur démarche procède en deux temps. Une ontologie primaire définit d’abord chaque concept de façon simple, au premier degré. Des spécialistes, comme des ethnobotanistes ou des chimistes, y ajoutent ensuite les aspects cachés du concept, appelés facettes. Les auteurs formalisent ce processus en logique de description ALC. Ils l’illustrent par des énoncés recueillis auprès de l’Institut de pharmacopée et de médecine traditionnelle de Libreville. Une calebasse y désigne ainsi à la fois un récipient tiré d’un fruit, une mesure de dose et une contrainte de conservation.
+14
+
+L’article s’arrête au cadre formel. On n’y trouve ni classes, ni données, ni évaluation, et aucune ontologie n’est proposée au téléchargement. Les auteurs disent seulement qu’une version OWL est en chantier sous Protégé, pour un système d’aide à la décision clinique. Ils estiment eux-mêmes qu’une équipe pluridisciplinaire doit d’abord recenser les concepts du domaine. Leur démarche apporte une manière d’enrichir pas à pas la définition d’un concept, en gardant la trace de chaque interprétation. Les auteurs relient aussi la cueillette à l’aube à la teneur en huiles essentielles. Cet exemple montre qu’un savoir rapporté peut recouvrir une explication vérifiable.
+Ontologie pour les tradipraticiens (bone-setters) en Afrique de l’Ouest (2024) Un travail récent (2024) propose une ontologie destinée aux tradipraticiens spécialisés dans le traitement des fractures. Dérivée du domaine des bone-setters en Afrique de l’Ouest, elle est appelée ontoFRACTURECARE [13]. Les auteurs constatent que les bone-setters restent le premier recours des populations rurales, leur pratique se révélant là où la médecine conventionnelle montre ses limites. La plupart des praticiens sont toutefois âgés et analphabètes, et l’intérêt des jeunes générations fait défaut. Les auteurs, en Côte d’Ivoire, ont construit l’ontologie selon la méthode ON-ODM, à partir d’une enquête auprès de huit rebouteux et de quatre traumatologues. Elle compte plus de 47 classes, formalisées en OWL sous Protégé et testées par des requêtes SPARQL. Elle décrit le diagnostic, l’origine naturelle ou mystique du mal, les soins, les remèdes et les consignes données au patient.
+L’ontologie vise à structurer, mettre en valeur et fournir une désignation consensuelle des concepts pertinents. Elle est destinée à servir de guide pour une prise de décision intelligente dans le processus de soins. Son domaine se limite toutefois au traitement des fractures et ne couvre pas les usages des plantes médicinales. Elle n’est en outre publiée que sous forme de fragments de diagrammes. Ce travail montre qu’une ontologie peut structurer les savoirs de praticiens âgés et peu alphabétisés, dont la transmission est menacée.
+Particularités ontologiques de la médecine traditionnelle africaine L’étude de ces ontologies fait apparaître trois particularités récurrentes :
+• Holisme : le corps est une entité interconnectée, faite de composantes naturelles et surnaturelles [63]. La santé désigne un bien-être physique, mental, spirituel, social et écologique à la fois.
+• Causalité surnaturelle : la maladie n’est pas seulement un dysfonctionnement mécanique, elle peut résulter d’une rupture de l’harmonie entre l’homme et le cosmos.
+• Traitement magico-rationnel : il articule les pouvoirs des plantes et ceux du guérisseur. Les catégories de maladies varient aussi selon les sociétés. Souley [60] a ainsi étudié les entités nosologiques populaires chez les Haoussa, comme zahí, sanyi et shawara. Une ontologie de la médecine traditionnelle doit donc pouvoir accueillir des catégories de maladies qui ne correspondent pas à la nosologie biomédicale.
+Inventaires et structuration de données ethnobotaniques au Burkina Faso
+Au Burkina Faso, de nombreux travaux recensent les plantes médicinales et leurs usages. Il s’agit d’études ethnobotaniques publiées dans des revues, de thèses et de rapports de projets. Menés dans différentes régions, ils documentent les noms scientifiques et vernaculaires, les parties utilisées, les pathologies traitées et les modes de préparation. Certains rapportent aussi les dosages et la toxicité. Le tableau I.1 en présente des exemples.
+15
+
+Travail
+
+Table I.1 – Exemples d’inventaires de plantes médicinales au Burkina Faso
+
+Région
+
+Objet
+
+Résultat
+
+Tibiri et al. [62]
+
+Tout le pays
+
+Maladies hépatiques
+
+212 espèces, tradipraticiens géolocalisés
+
+Ouédraogo et al. [49] Six grandes villes
+
+Plantes vendues sur les marchés
+
+104 espèces, statut de conservation
+
+Nadembega et al. [44]
+
+Centre-Est
+
+Santé des enfants
+
+185 espèces de 52 familles
+
+Zongo et al. [78]
+
+Kourittenga
+
+Jaunisse et troubles hépatiques Étude ethnopharmacologique ciblée
+
+Traoré et al. [64]
+
+Burkina Faso
+
+Traitement des plaies
+
+70 espèces
+
+Zerbo et al. [75]
+
+Pays San
+
+Soins infantiles
+
+79 espèces, 167 recettes
+
+Flahaut [17]
+
+Ouest
+
+Soins de la mère et de l’enfant Thèse de pharmacie souvent citée
+
+Deux projets visent en outre à structurer ces connaissances. Le projet AI4D prévoit une base de données ouverte et interrogeable sur les plantes médicinales du Burkina Faso [1]. Ses champs standardisés couvrent le nom scientifique, la famille, les noms en mooré, en dioula et en fulfuldé, la localisation, le statut de conservation et les usages médicaux.
+L’Herbier National des Plantes Médicinales du Burkina Faso (projet « Herbier avec chimiothèque ») Le projet « Herbier avec chimiothèque » vise à créer un herbier national dédié aux plantes médicinales, couplé à une chimiothèque des marqueurs chimiques des plantes répertoriées [9]. Il prévoit des enquêtes auprès des tradipraticiens, en commençant par les régions du Centre et du Plateau central. Ces enquêtes inventorient les plantes utilisées contre les dix pathologies prioritaires définies par le ministère de la Santé. Les plantes sont ensuite identifiées, géolocalisées et mises en herbier, et des marqueurs chimiques sont dosés pour les vingt plus utilisées par pathologie. L’ensemble alimente une base de données nationale, que la section I.4.2 analyse comme outil existant.
+Ces travaux donnent au pays une base empirique solide, mais aucun ne repose sur une ontologie formelle. Leurs résultats tiennent dans des tableaux d’articles, des bases relationnelles simples ou des fichiers PDF. Chaque étude garde son propre format, et rien ne relie la base de l’herbier national aux enquêtes publiées. Pour notre travail, ces inventaires restent malgré tout la source principale. Ils disent, espèce par espèce, ce que l’on soigne avec la plante, quelle partie on emploie et comment on la prépare.
+Synthèse comparative des ontologies existantes
+Les initiatives africaines partagent une même ambition, celle de formaliser les connaissances sur la médecine traditionnelle. WATRIMed et ontoMEDTRAD modélisent les plantes, les recettes et les maladies traitées. ATHMed et l’ontologie profonde restent au stade de cadres, et ontoFRACTURECARE se limite aux fractures. Le volume des données diffère aussi, avec 143 plantes pour WATRIMed et 22 pour ontoMEDTRAD. Le tableau I.2 présente une synthèse comparative des ontologies identifiées dans la littérature. Il indique pour chacune le domaine, la couverture, la particularité et la limite principale.
+
+16
+
+Table I.2 – Synthèse comparative des ontologies de la littérature
+
+Ontologie
+
+Domaine
+
+Couverture
+
+Particularité
+
+Limite principale
+
+FLOPO [26]
+
+Botanique
+
+Traits
+
+Tirée de flores, Pas d’usages
+
+morphologiques dont africaines médicinaux
+
+DrOn [24]
+
+Pharmacologie Médicaments, effets
+
+Standard
+
+Limitée aux
+
+pharmaceutique médicaments
+
+modernes
+
+WATRIMed [59, 58]
+
+Med. trad. Ouest-Afr.
+
+Plantes, recettes, Graphe relié à
+
+maladies
+
+DBpedia, IPNI,
+
+Wikidata
+
+Seules les classes supérieures sont publiées
+
+ontoMEDTRAD [36]
+
+Med. trad. Ouest-Afr.
+
+Plantes, recettes Approche
+
+Validation
+
+visuelle iconique globale non
+
+faite ; 22 plantes
+
+ATHMed [12]
+
+Med. trad. Afr. Plantes, traitements
+
+Hybride ontologie/ML
+
+Cadre proposé, Ghana
+
+Ayimdji et al. [3]
+
+Med. trad. Afr.
+
+Concepts et leurs aspects cachés
+
+Facettes ajoutées Cadre formel,
+
+par des
+
+sans données
+
+spécialistes
+
+ontoFRACTURECARE [13] Med. trad. (fractures)
+
+Bone-setters
+
+Structuration des Limité au connaissances traitement des
+fractures
+
+Le tableau fait d’abord ressortir les limites des ontologies internationales. L’ontologie botanique FLOPO décrit bien la plante mais ignore ses usages médicinaux. L’ontologie pharmaceutique DrOn reste centrée sur les médicaments modernes.
+Pour l’Afrique, plusieurs initiatives se distinguent. OntoMEDTRAD [36] est la plus aboutie pour l’Afrique de l’Ouest grâce à son approche visuelle. WATRIMed [59, 58] couvre l’Afrique de l’Ouest, avec des exemples burkinabès, mais seules ses classes supérieures sont publiées. Aucune des deux n’est téléchargeable.
+Aucune de ces ontologies n’est spécifiquement consacrée aux plantes médicinales du Burkina Faso. La traçabilité systématique des sources et la restitution des niveaux de preuve attribués par ces sources restent également peu abordées. Notre recherche porte sur ces deux aspects.
+
+I.4.2 Systèmes intelligents d’accès aux connaissances
+Typologie des systèmes Plusieurs familles de systèmes donnent accès aux connaissances médicinales, chacune adossée à une approche technique différente :
+• Systèmes experts : ils traduisent le raisonnement d’un spécialiste en règles logiques [6], à l’image de MYCIN pour les infections. Un savoir traditionnel se plie mal à de telles règles, et leur entretien est lourd.
+• Systèmes à base de cas : ils cherchent, pour un problème nouveau, le cas passé le plus proche [34]. Il leur faut donc beaucoup de cas, et une situation sans précédent les laisse démunis.
+• Chatbots médicaux : ils assurent une interaction en langage naturel [27], comme Ada ou Babylon Health. Leur base de connaissances et leur fiabilité peuvent varier.
+
+17
+
+• Plateformes d’ontologies : elles autorisent des requêtes sémantiques formelles [61]. Leurs interfaces peuvent être complexes et s’adresser surtout aux experts.
+Plateformes de données sur les plantes médicinales africaines Plusieurs plateformes en ligne rassemblent déjà des connaissances sur les plantes africaines. Nous en examinons quatre, de la plus générale à la plus proche du contexte burkinabè. Il s’agit de l’African Plant Database et de PROTA4U. S’y ajoutent la pharmacopée de l’Organisation ouest-africaine de la santé et la base de l’Herbier national.
+African Plant Database Les Conservatoire et Jardin botaniques de Genève et l’Institut national sud-africain de la biodiversité tiennent cette base à jour [10]. Elle recense environ 65 000 espèces du continent et de Madagascar. Pour chacune, elle donne les noms, la distribution et des données écologiques.
+Elle ne décrit aucun usage médicinal, et un tiers environ de ses espèces n’ont ni description ni carte. Elle ne répond donc pas à une question sur le traitement d’une maladie. Elle reste en revanche la référence taxonomique pour vérifier le nom scientifique d’une plante africaine.
+PROTA4U Le programme PROTA, mené de 2000 à 2013 depuis Wageningen, a publié la base PROTA4U [52]. Elle réunit environ 11 000 articles sur les plantes utiles d’Afrique tropicale, dont deux volumes consacrés aux plantes médicinales. Ces synthèses sont rédigées en anglais et en français.
+Le programme s’est arrêté en 2013, et sa base n’est plus mise à jour. Elle s’interroge par mots-clés, si bien qu’une recherche générale renvoie des milliers de résultats. Ses synthèses offrent malgré tout une description de référence pour de nombreuses espèces présentes au Burkina Faso.
+Pharmacopée de l’Organisation ouest-africaine de la santé L’Organisation ouest-africaine de la santé, dont le siège est à Bobo-Dioulasso, publie une pharmacopée des plantes médicinales de la région [70]. Son premier volume fixe des normes de qualité, et les ministres de la Santé de la CEDEAO l’ont adopté en 2014. Un second volume de monographies a suivi en 2020.
+Ces monographies restent des documents à lire, que l’on ne peut pas interroger comme une base. Elles ne couvrent aussi qu’un nombre limité de plantes. Elles apportent une référence officielle, reconnue par les États de la région, sur la qualité des plantes médicinales.
+Base de l’Herbier national des plantes médicinales Le CNRST diffuse depuis 2016 la base de l’Herbier national des plantes médicinales et de sa chimiothèque [9]. Ce projet, présenté plus haut, associe le CNRST, l’université Joseph Ki-Zerbo et l’université de Liège. La base recense 169 plantes, avec un code, un nom local, le nom scientifique et la famille. Elle les présente en galerie, en tableau et sur une carte. Chaque fiche peut indiquer les pathologies associées, des recettes, des marqueurs chimiques et des références bibliographiques.
+Beaucoup de fiches restent cependant incomplètes. Dans les fiches que nous avons consultées, les informations phytochimiques et bibliographiques sont rarement renseignées, et certaines plantes n’ont ni nom local ni pathologie. L’interrogation passe par une recherche par mots-clés. Cette base est néanmoins la plus proche de notre étude, car elle porte sur les plantes médicinales du Burkina Faso et sur leurs noms locaux.
+Synthèse sur les plateformes existantes Le tableau I.3 met ces quatre plateformes côte à côte. Toutes fournissent des données de référence, ouvertes pour la plupart, sur les noms, la répartition ou les usages des plantes. Aucune ne comprend une question formulée en langage naturel. Le lien entre un usage et la publication qui le rapporte y manque, ou n’apparaît que par endroits. Seule la base de l’Herbier national porte sur le Burkina Faso, et nombre de ses fiches sont encore lacunaires.
+18
+
+

@@ -3,11 +3,11 @@
 \addcontentsline{toc}{section}{Contexte et justification du sujet}
 Au Burkina Faso, les plantes médicinales occupent une place centrale dans les pratiques de santé. L'Organisation mondiale de la santé rappelle que la médecine traditionnelle demeure, pour une large part des populations des pays en développement, le premier recours de soins \cite{who2013strategy}. Dans le pays, elle assure les soins primaires de près de 80\,\% de la population \cite{ares2018medecine}. Une population majoritairement rurale y dépend fortement des produits végétaux locaux pour se soigner \cite{zizka_traditional_2015}. Cette importance est reconnue au niveau national. Le CNRST porte, avec des universités, un projet d'herbier national dédié aux plantes médicinales, couplé à une chimiothèque de marqueurs chimiques \cite{burkinaherbiermed}. Ces plantes font par ailleurs l'objet de nombreux travaux scientifiques \cite{ouedraogo_revue_2024}, qui portent sur leur identification, leurs usages, leurs propriétés pharmacologiques et leur toxicité.
 
-Le problème ne vient pas d'un manque de connaissances, mais de leur dispersion. Les informations disponibles sont éparpillées dans la littérature scientifique \cite{zizka_traditional_2015}, notamment dans les articles, les thèses, les mémoires et les rapports de recherche. Or ces documents n'emploient pas les mêmes terminologies. Une même plante y est souvent désignée par plusieurs synonymes ou noms vernaculaires. Il devient alors difficile de comparer les résultats d'une étude à l'autre. Retrouver une information précise sur une plante ou une maladie, puis remonter à la source qui la soutient, l'est tout autant.
+Ce qui manque n'est donc pas le savoir, mais un moyen de le réunir. Une enquête ethnobotanique paraît dans une revue, un test de toxicité dans une thèse, un inventaire dans un rapport de projet \cite{zizka_traditional_2015}. Chaque auteur nomme à sa façon les plantes et les maladies. Une même espèce figure ainsi sous son nom latin dans un article et sous un nom mooré dans un autre. Comparer deux études devient un travail de recoupement. Pour savoir quelles plantes sont citées contre le paludisme, et qui l'affirme, il faut aujourd'hui ouvrir les documents un à un.
 
-Ce sont des personnes concrètes qui en pâtissent. Le chercheur y perd du temps. L'étudiant ne sait pas toujours à quelle source se fier. Le tradipraticien, qui détient une part de ce savoir, dispose de peu d'outils pour le confronter aux travaux scientifiques. La communauté, qui détient et transmet ces savoirs, n'a pas non plus de moyen simple de les retrouver réunis. Or ces plantes ne sont pas anodines, puisque certaines sont toxiques à forte dose et que la posologie compte. Chaque information doit donc pouvoir être reliée à la source qui la fonde.
+Cette dispersion coûte du temps au chercheur, qui peut souvent refaire des recherches que d'autres ont déjà menées. L'étudiant, quant à lui, hésite souvent sur la source à croire. Le tradipraticien, qui détient une part de ce savoir, mais il a peu d'outils pour le confronter aux résultats des laboratoires. Quant aux communautés qui l'ont transmis, elles n'en trouvent presque pas une version réunie. La question n'est pas seulement pratique. Certaines de ces plantes deviennent toxiques à forte dose, et une posologie mal rapportée peut nuire. D'où notre exigence que chaque information reste reliée au document qui la fonde.
 
-Les ontologies répondent en partie à ce besoin. Elles donnent aux concepts d'un domaine une définition claire et des relations explicites. Les connaissances deviennent alors interopérables et interrogeables \cite{studer1998knowledge}. Nous reprenons donc un modèle existant consacré aux plantes médicinales, que nous adaptons au contexte burkinabè et enrichissons à partir de la littérature scientifique. L'intelligence artificielle facilite ensuite l'accès à ces connaissances. Le système interprète les requêtes en langage naturel, recherche l'information dans la base et présente les résultats dans une application. Chaque réponse y est rattachée à ses sources scientifiques.
+Les ontologies apportent une partie de la réponse. En fixant le sens des concepts d'un domaine et les liens qui les unissent, elles rendent les connaissances partageables et interrogeables par une machine \cite{studer1998knowledge}. Nous n'en construisons pas une de zéro. Nous partons d'un modèle publié sur les plantes médicinales, ajusté au Burkina Faso puis rempli avec les faits tirés de la littérature. Un modèle de langue sert ensuite d'intermédiaire avec l'utilisateur. Il traduit une question posée en français courant en requête sur la base, puis rédige la réponse en citant ses sources.
 
 \phantomsection
 \section*{Problématique de la recherche}
@@ -37,7 +37,7 @@ Notre objectif général est de réajuster une ontologie représentative pour st
 
 \begin{itemize}[label={}, leftmargin=0.5cm]
 \item \textbf{OS1.} Sélectionner, par une étude comparative, l'ontologie la plus adaptée au contexte burkinabè, puis réajuster son modèle conceptuel.
-\item \textbf{OS2.} Peupler l'ontologie avec des connaissances extraites de la littérature scientifique à l'aide de l'intelligence artificielle, tout en assurant leur traçabilité vers les sources.
+\item \textbf{OS2.} Peupler l'ontologie à partir des publications scientifiques, en s'aidant de l'intelligence artificielle, et rattacher chaque fait extrait au document qui le rapporte.
 \item \textbf{OS3.} Développer une solution numérique permettant d'interroger ces connaissances en langage naturel, puis évaluer la qualité de ses réponses.
 \end{itemize}
 
@@ -52,14 +52,14 @@ Nous formulons trois hypothèses, une par question. La première porte sur le ch
 
 \item \textbf{Hypothèse 2 :} L'intelligence artificielle, associée à une vérification manuelle, permet d'extraire de la littérature scientifique des connaissances fidèles aux documents et traçables jusqu'à leurs sources.
 
-\item \textbf{Hypothèse 3 :} Une solution numérique interrogeable en langage naturel devrait faciliter l'accès aux connaissances documentées sur les plantes médicinales du Burkina Faso, avec des réponses pertinentes et sourcées.
+\item \textbf{Hypothèse 3 :} Une solution numérique qui répond en langage naturel, par des réponses pertinentes et sourcées, devrait faciliter l'accès aux connaissances documentées sur ces plantes.
 \end{itemize}
 
 \phantomsection
 \section*{Démarche méthodologique adoptée}
 \addcontentsline{toc}{section}{Démarche méthodologique adoptée}
 
-Notre démarche compte six phases, illustrées par la figure \ref{fig:demarche_methodologique}. Après la constitution du corpus, deux volets sont menés en parallèle. Le volet modèle conceptuel sélectionne puis adapte l'ontologie. Le volet modèle de données sélectionne les documents puis en extrait les connaissances. Le modèle adapté fixe le schéma des fiches d'extraction, et les deux volets se rejoignent lors du peuplement de l'ontologie. Chaque phase fournit un livrable utile à la suivante. Le chapitre \ref{chap:materiel_methodologie} en donne le détail.
+La démarche se déroule en six phases, que résume la figure \ref{fig:demarche_methodologique}. La première réunit le corpus. Le travail se divise ensuite en deux volets menés de front. D'un côté, nous choisissons une ontologie puis l'adaptons, dans le volet modèle conceptuel. De l'autre, nous trions les documents et en extrayons les connaissances, dans le volet modèle de données. Ces volets ne sont pas étanches, car les fiches d'extraction suivent le schéma du modèle adapté. Ils se rejoignent au peuplement de l'ontologie, avant l'accès en langage naturel et l'évaluation. Le chapitre \ref{chap:materiel_methodologie} détaille chaque phase et son livrable.
 
 \begin{figure}[H]
     \begin{center}

@@ -13,7 +13,7 @@
 
 Ce chapitre décrit le système conçu pour donner accès aux connaissances scientifiques sur les plantes médicinales du Burkina Faso. Il présente OntoPlantMedBF, l'ontologie adaptée et peuplée, le modèle de la base de connaissances orientée graphe, la chaîne de traitement du système RAG et l'architecture de l'application web. Leur mise en œuvre est décrite au chapitre \ref{chap:resultats_discussion}.
 
-Nous avons modélisé ce système en UML, pour \textit{Unified Modeling Language}, un langage graphique dont l'Object Management Group maintient la spécification \cite{omg_uml_2017}. Cette notation distingue ce qu'un système contient de ce qu'il fait. Deux diagrammes de classes décrivent la structure de l'ontologie. Un diagramme de cas d'utilisation recense les actions offertes à l'utilisateur, et trois diagrammes de séquence en suivent le déroulement. Nous les avons établis d'après l'ontologie peuplée et le code de l'application. Ils représentent donc le système dans son état final, limites comprises.
+Nous avons modélisé ce système en UML, pour \textit{Unified Modeling Language}, un langage graphique dont l'Object Management Group maintient la spécification \cite{omg_uml_2017}. Cette notation distingue ce qu'un système contient de ce qu'il fait. Deux diagrammes de classes décrivent la structure de l'ontologie. Un diagramme de cas d'utilisation recense les actions offertes à l'utilisateur, et trois diagrammes de séquence en suivent le déroulement. Ils représentent donc le système dans son état final, limites comprises.
 
 % ============================================================
 % III.1. ONTOLOGIE ADAPTÉE ET ENRICHIE
@@ -70,7 +70,7 @@ Noms vernaculaires en langues locales & Langues (LangueLocales, LangueOfficielle
 \end{tabular}
 \end{table}
 
-Nous n'avons pas repris tels quels les concepts de recette, d'ingrédient et de remède d'ontoMEDTRAD. Nous avons retenu les classes \textit{UsageTherapeutique} et \textit{Preparation} pour représenter les besoins correspondants sous une forme adaptée. Nous n'avons pas conservé la classe générale \textit{Langues} comme axe autonome. Nous avons représenté la langue associée à un nom vernaculaire au moyen des propriétés de nom local et de code de langue. La figure \ref{fig:ontologie_conservee} présente le modèle réduit aux concepts retenus, importé dans Protégé~5. Cette étape intermédiaire a servi de base à la construction d'OntoPlantMedBF.
+Nous n'avons pas repris tels quels les concepts de recette, d'ingrédient et de remède d'ontoMEDTRAD. Nous avons retenu les classes \textit{UsageTherapeutique} et \textit{Preparation} pour représenter les besoins correspondants sous une forme adaptée. Nous n'avons pas conservé la classe générale \textit{Langues} comme axe autonome. Nous avons représenté la langue associée à un nom vernaculaire au moyen des propriétés de nom local et de code de langue. La figure \ref{fig:ontologie_conservee} présente le modèle réduit aux concepts retenus dans Protégé~5. Cette étape intermédiaire a servi de base à la construction d'OntoPlantMedBF.
 
 \begin{figure}[!htbp]
 \centering

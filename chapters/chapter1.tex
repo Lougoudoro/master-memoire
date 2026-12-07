@@ -6,12 +6,12 @@
 \phantomsection
 \section*{Introduction du chapitre}
 
-Dans ce chapitre, nous présenterons les notions liées aux plantes médicinales et aux connaissances scientifiques accumulées sur le Burkina Faso, puis les principes de l'ingénierie des connaissances et des ontologies. Nous examinerons ensuite l'apport de l'intelligence artificielle à l'accès à ces connaissances. Nous passerons enfin en revue les travaux déjà consacrés au sujet, pour situer notre recherche par rapport à eux. Le chapitre s'organisera en quatre sections, de la définition du domaine à la comparaison avec la littérature existante.
+Dans ce chapitre, nous présenterons les notions liées aux plantes médicinales et aux connaissances scientifiques accumulées sur ces plantes au Burkina Faso, puis les principes de l'ingénierie des connaissances et des ontologies. Nous examinerons ensuite l'apport de l'intelligence artificielle à l'accès à ces connaissances. Nous passerons enfin en revue les travaux déjà consacrés au sujet, pour situer notre recherche par rapport à eux. Le chapitre s'organisera en quatre sections, de la définition du domaine à la comparaison avec la littérature existante.
 
 % ==========================================
 % SECTION I.1
 % ==========================================
-\section{Plantes médicinales et connaissances scientifiques au Burkina Faso}
+\section{Plantes médicinales du Burkina Faso}
 \label{sec:plantes_medicinales}
 
 \subsection{Concepts fondamentaux}
@@ -29,7 +29,7 @@ L'OMS appelle médecine traditionnelle l'ensemble des connaissances et des prati
 L'ethnobotanique étudie scientifiquement les liens entre les plantes et les sociétés humaines \cite{who2002monographs}. Elle relève les usages, mais aussi la façon dont un peuple nomme les végétaux et les range en catégories. L'ethnomédecine restreint ce regard au soin. Elle cherche comment une société explique la maladie et la guérison, et décrit les rituels et les gestes qui accompagnent le traitement \cite{who2002monographs}.
 
 \paragraph{Contexte burkinabè}
-Au Burkina Faso, près de 80\,\% de la population se soigne d'abord par la médecine traditionnelle \cite{ares2018medecine}. Elle coûte peu et reste proche des habitudes, ce qui en fait le premier recours, et le tradipraticien y occupe une place centrale. Zerbo et al. ont observé ce recours chez les Sanan \cite{zerbo_plantes_2011}. Ils y ont relevé 94 espèces, avec la manière de les préparer et de les administrer. Ouedraogo et al. ont choisi une autre entrée, celle des plantes à potentiel aromatique du pays \cite{ouedraogo_revue_2024}. Leur revue en recense 84, dont elle décrit les propriétés et les usages.
+Au Burkina Faso, près de 80\,\% de la population se soigne d'abord par la médecine traditionnelle \cite{ares2018medecine}. Elle coûte peu et est accessible sur place, ce qui en fait le premier recours, et le tradipraticien y occupe une place centrale. Zerbo et al. ont observé ce recours chez les Sanan \cite{zerbo_plantes_2011}. Ils y ont relevé 94 espèces, avec la manière de les préparer et de les administrer. Ouedraogo et al. ont choisi une autre entrée, celle des plantes à potentiel aromatique du pays \cite{ouedraogo_revue_2024}. Leur revue en recense 84, dont elle décrit les propriétés et les usages.
 
 Or ces savoirs ne se présentent pas de façon homogène. Ils varient selon les ethnies, diffèrent selon les régions, et s'enrichissent des découvertes nouvelles. Une telle diversité rend leur documentation particulièrement complexe \cite{millogo2001}.
 
@@ -42,7 +42,7 @@ La littérature scientifique burkinabè recense plusieurs centaines d'espèces m
 \paragraph{Connaissances rapportées sur ces plantes}
 Les travaux décrivent d'abord la plante elle-même, sa distribution et ses périodes de récolte. Certaines espèces sont endémiques à une région \cite{guinko1984}. Ils précisent ensuite la partie utilisée. Chez les Sanan, les feuilles dominent avec 31\,\% des cas, devant l'écorce du tronc à 25\,\%, la racine à 23\,\% et les fruits à 10\,\% \cite{zerbo_plantes_2011}. Les décoctions restent courantes. Les macérations, les poudres et, plus rarement, les extraits alcooliques sont aussi employés \cite{nacoulma1996}.
 
-Le paludisme constitue une cible fréquente des études, aux côtés des infections respiratoires et digestives. Le diabète fait aussi l'objet d'études spécifiques \cite{sempore_potential_2021}. Les études expérimentales évaluent des activités antimicrobiennes, antipaludiques, anti-inflammatoires ou antioxydantes, ainsi que la toxicité \cite{nacoulma1996, ouedraogo_revue_2024, konate_toxicity_2012}. Certaines plantes s'avèrent toxiques à forte dose, ce qui rend la posologie décisive pour la sécurité d'emploi \cite{nacoulma1996}. Les analyses phytochimiques identifient enfin des métabolites secondaires, comme les alcaloïdes, les flavonoïdes, les tanins, les saponines et les huiles essentielles \cite{zongo2025, ouedraogo_revue_2024}. Ces informations correspondent aux classes de notre ontologie, qu'il s'agisse des parties utilisées, des préparations, des maladies, des activités, des composés ou des effets toxicologiques.
+Le paludisme constitue une cible fréquente des études, aux côtés des infections respiratoires et digestives. Le diabète fait aussi l'objet d'études spécifiques \cite{sempore_potential_2021}. Les études expérimentales évaluent des activités antimicrobiennes, antipaludiques, anti-inflammatoires ou antioxydantes, ainsi que la toxicité \cite{nacoulma1996, ouedraogo_revue_2024, konate_toxicity_2012}. Certaines plantes s'avèrent toxiques à forte dose, ce qui rend la posologie décisive pour la sécurité d'emploi \cite{nacoulma1996}. Les analyses phytochimiques identifient enfin des métabolites secondaires, comme les alcaloïdes, les flavonoïdes, les tanins, les saponines et les huiles essentielles \cite{zongo2025, ouedraogo_revue_2024}.
 
 \subsection{Types de connaissances et niveaux de preuve}
 \label{subsec:types_connaissances}
@@ -71,7 +71,7 @@ La médecine fondée sur les preuves (\textit{evidence-based medicine}) distingu
     \item \textbf{Savoirs traditionnels et avis d'experts :} preuve anecdotique. Ils sont utiles pour générer des hypothèses mais non validés.
 \end{enumerate}
 
-La figure \ref{fig:niveaux_preuve} résume cette hiérarchie. Les usages extraits de notre corpus se situent au bas de cette échelle, car tous relèvent du savoir traditionnel rapporté. Dans notre modèle, la propriété \textit{niveauPreuve} conserve la qualification indiquée par la source (section \ref{subsec:proprietes_ajoutees} du chapitre \ref{chap:conception_developpement}).
+La figure \ref{fig:niveaux_preuve} résume cette hiérarchie.
 
 \begin{figure}[H]
 \centering
@@ -123,7 +123,7 @@ Les ontologies sont composées de plusieurs éléments \cite{studer1998knowledge
 \end{itemize}
 
 \paragraph{Langages d'ontologies}
-Le langage RDF décrit les connaissances sous forme de triplets sujet-prédicat-objet, et RDFS lui ajoute les classes, les propriétés et l'héritage \cite{w3crdf2014}. OWL, le standard du W3C, est plus expressif et autorise des axiomes complexes \cite{w3cowl2012}. Notre ontologie est exprimée en OWL et enregistrée au format Turtle, une syntaxe lisible de RDF.
+Le langage RDF décrit les connaissances sous forme de triplets sujet-prédicat-objet, et RDFS lui ajoute les classes, les propriétés et l'héritage \cite{w3crdf2014}. OWL, le standard du W3C, est plus expressif et autorise des axiomes complexes \cite{w3cowl2012}.
 
 \paragraph{Réutilisation d'ontologies}
 Les méthodes d'ingénierie ontologique recommandent de partir d'une ontologie existante \cite{mariano_fernandez-lopez_pdf_nodate}. Le concepteur n'a pas à redéfinir des notions déjà validées. Il reprend un modèle que d'autres équipes ont déjà testé sur leurs propres données. Les systèmes bâtis sur le même modèle échangent aussi leurs données plus facilement.
@@ -146,7 +146,7 @@ L'enrichissement ajoute de nouvelles connaissances à l'ontologie à partir de s
 Une base de connaissances stocke des connaissances structurées \cite{guarino1995formalontology}. Elle contient des instances et des faits, et l'ontologie lui sert de schéma conceptuel. Par exemple, l'ontologie définit la classe \textit{\og Plante \fg} et la propriété \textit{\og aPourUsage \fg}. La base contient alors l'instance \textit{\og Cassia alata \fg} et le fait \textit{\og Cassia alata aPourUsage Paludisme \fg}.
 
 \paragraph{Bases de connaissances orientées graphe}
-Nos données valent surtout par leurs liens. Une plante renvoie à un usage, l'usage à une maladie, et chacun à une source. Une base orientée graphe stocke ces objets comme des nœuds et leurs liens comme des relations, au lieu de les répartir entre des tables \cite{robinson2015graph}. Passer d'une plante à ses usages revient alors à suivre un lien, là où une base relationnelle ferait une jointure. Un nouveau type de nœud, comme un composé chimique, s'ajoute sans reprendre le schéma. Un extrait de graphe dessiné reste aussi lisible pour un lecteur qui n'est pas informaticien.
+Les données valent surtout par leurs liens. Une plante renvoie à un usage, l'usage à une maladie, et chacun à une source. Une base orientée graphe stocke ces objets comme des nœuds et leurs liens comme des relations, au lieu de les répartir entre des tables \cite{robinson2015graph}. Passer d'une plante à ses usages revient alors à suivre un lien, là où une base relationnelle ferait une jointure. Un nouveau type de nœud, comme un composé chimique, s'ajoute sans reprendre le schéma. Un extrait de graphe dessiné reste aussi lisible pour un lecteur qui n'est pas informaticien.
 
 \paragraph{Interrogation avec Cypher}
 Neo4j s'interroge en Cypher, un langage déclaratif \cite{francis2018cypher}. La requête suivante en donne un exemple.
@@ -167,14 +167,14 @@ Elle renvoie le nom scientifique des plantes rapportées contre le paludisme. Le
 
 Le traitement automatique du langage naturel (TALN) rend les textes interprétables par la machine. Il analyse les énoncés sur les plans syntaxique et sémantique, puis les convertit en formes exploitables \cite{jurafsky2023slp}. Il permet ainsi à un utilisateur d'interroger un système en langage courant, par exemple avec la question \og Quelles plantes sont utilisées contre le paludisme ? \fg.
 
-Les modèles récents reposent sur l'architecture \textit{transformer} \cite{vaswani2017attention}, fondée sur un mécanisme d'attention qui prend en compte un contexte étendu. Les modèles de langue génératifs, entraînés sur de grandes quantités de textes, en sont issus. Ils prédisent la suite d'un texte et peuvent ainsi rédiger une réponse ou traduire une question dans un langage formel. Llama 3, que nous utilisons, appartient à cette famille.
+Les modèles récents reposent sur l'architecture \textit{transformer} \cite{vaswani2017attention}, fondée sur un mécanisme d'attention qui prend en compte un contexte étendu. Les modèles de langue génératifs, entraînés sur de grandes quantités de textes, en sont issus. Ils prédisent la suite d'un texte et peuvent ainsi rédiger une réponse ou traduire une question dans un langage formel.
 
 \subsection{Extraction et structuration assistées par des modèles de langue}
 \label{subsec:extraction_ia}
 
 L'extraction d'information repère des faits dans un texte libre pour en faire des données structurées \cite{grishman2019informationextraction}. Elle isole des entités, comme une plante ou une maladie, et la relation qui les unit. Un modèle de langue peut s'en charger sans être entraîné pour la tâche. Sa consigne lui indique les informations à relever et le format de sortie, par exemple un fichier JSON. Le même modèle lit ainsi un article de quelques pages comme une thèse entière.
 
-Ce gain de temps se paie en fiabilité. Le modèle peut citer une plante absente du texte, ou changer l'organe utilisé dans une recette. Deux passages sur le même document ne donnent pas non plus toujours la même fiche. Chaque fait extrait doit donc garder la trace du passage d'où il vient, sans quoi personne ne pourra le contrôler. Le chapitre \ref{chap:resultats_discussion} décrit les consignes et les contrôles appliqués dans notre étude.
+Les fiches obtenues ne sont pourtant pas toujours fidèles au texte. Le modèle peut citer une plante que le document ne mentionne pas, ou indiquer pour une recette un autre organe que celui décrit. Deux passages sur le même document ne donnent pas non plus toujours la même fiche. Chaque fait extrait doit donc garder la trace du passage d'où il vient, sans quoi personne ne pourra le contrôler. Le chapitre \ref{chap:resultats_discussion} décrit les consignes et les contrôles appliqués dans notre étude.
 
 \subsection{Recherche sémantique et génération de réponses}
 \label{subsec:recherche_semantique}
@@ -188,9 +188,9 @@ La génération augmentée par récupération, ou RAG pour \textit{Retrieval-Aug
 \subsection{Traçabilité et fiabilité des réponses}
 \label{subsec:tracabilite_fiabilite}
 
-En médecine, un système n'est crédible que si l'on peut vérifier d'où viennent ses affirmations \cite{floridi2018ai4people}. Ce contrôle suppose que chaque information soit reliée à sa source. Encore faut-il distinguer les sources entre elles. Un article relu par des pairs pèse plus lourd qu'une page web anonyme, même quand les deux citent la même plante.
+En médecine, un système n'est crédible que si l'on peut vérifier d'où viennent ses affirmations \cite{floridi2018ai4people}. Ce contrôle suppose que chaque information soit reliée à sa source. Encore faut-il distinguer les sources entre elles. Un article de revue à comité de lecture offre plus de garanties qu'une page web anonyme, même si tous deux citent la même plante.
 
-À source égale, le niveau de preuve du fait compte aussi. Qu'un guérisseur soigne la fièvre avec une plante ne prouve pas qu'elle agit. Le test \textit{in vitro} montre un effet sur des cellules, l'essai \textit{in vivo} sur l'animal, l'essai clinique sur des patients. Notre ontologie garde ce niveau pour chaque usage, dans la propriété \textit{niveauPreuve}. Un lecteur peut ainsi distinguer un usage rapporté d'une efficacité démontrée. Le diagnostic, lui, reste l'affaire du soignant.
+Le niveau de preuve du fait doit aussi être pris en compte. Qu'un tradipraticien emploie une plante contre la fièvre montre qu'elle est utilisée, sans prouver qu'elle agit. Son effet se démontre par des essais sur des cellules \textit{in vitro}, sur l'animal \textit{in vivo} ou chez des patients lors d'un essai clinique. Notre ontologie conserve ce niveau pour chaque usage, dans la propriété \textit{niveauPreuve}. Le lecteur sait alors si un usage est seulement rapporté ou si son effet a été démontré.
 
 % ==========================================
 % SECTION I.4
@@ -272,22 +272,11 @@ Ayimdji et ses collègues, chercheurs au Cameroun et au Gabon, proposent une dé
 
 L'article s'arrête au cadre formel. On n'y trouve ni classes, ni données, ni évaluation, et aucune ontologie n'est proposée au téléchargement. Les auteurs disent seulement qu'une version OWL est en chantier sous Protégé, pour un système d'aide à la décision clinique. Ils estiment eux-mêmes qu'une équipe pluridisciplinaire doit d'abord recenser les concepts du domaine. Leur démarche apporte une manière d'enrichir pas à pas la définition d'un concept, en gardant la trace de chaque interprétation. Les auteurs relient aussi la cueillette à l'aube à la teneur en huiles essentielles. Cet exemple montre qu'un savoir rapporté peut recouvrir une explication vérifiable.
 
-\paragraph{Ontologie pour les tradipraticiens (bone-setters) en Afrique de l'Ouest (2024)}
+\paragraph{Ontologie pour les tradipraticiens (\textit{bone-setters}) en Afrique de l'Ouest (2024)}
 
-Un travail récent (2024) propose une ontologie destinée aux tradipraticiens spécialisés dans le traitement des fractures. Dérivée du domaine des bone-setters en Afrique de l'Ouest, elle est appelée ontoFRACTURECARE \cite{diomande_ontofracturecare_2024}. Les auteurs constatent que les bone-setters restent le premier recours des populations rurales, leur pratique se révélant là où la médecine conventionnelle montre ses limites. La plupart des praticiens sont toutefois âgés et analphabètes, et l'intérêt des jeunes générations fait défaut. Les auteurs, en Côte d'Ivoire, ont construit l'ontologie selon la méthode ON-ODM, à partir d'une enquête auprès de huit rebouteux et de quatre traumatologues. Elle compte plus de 47 classes, formalisées en OWL sous Protégé et testées par des requêtes SPARQL. Elle décrit le diagnostic, l'origine naturelle ou mystique du mal, les soins, les remèdes et les consignes données au patient.
+Un travail récent (2024) propose une ontologie destinée aux tradipraticiens spécialisés dans le traitement des fractures. Dérivée du domaine des \textit{bone-setters} en Afrique de l'Ouest, elle est appelée ontoFRACTURECARE \cite{diomande_ontofracturecare_2024}. Les auteurs constatent que les \textit{bone-setters} restent le premier recours des populations rurales, leur pratique se révélant là où la médecine conventionnelle montre ses limites. La plupart des praticiens sont toutefois âgés et analphabètes, et l'intérêt des jeunes générations fait défaut. Les auteurs, en Côte d'Ivoire, ont construit l'ontologie selon la méthode ON-ODM, à partir d'une enquête auprès de huit rebouteux et de quatre traumatologues. Elle compte plus de 47 classes, formalisées en OWL sous Protégé et testées par des requêtes SPARQL. Elle décrit le diagnostic, l'origine naturelle ou mystique du mal, les soins, les remèdes et les consignes données au patient.
 
 L'ontologie vise à structurer, mettre en valeur et fournir une désignation consensuelle des concepts pertinents. Elle est destinée à servir de guide pour une prise de décision intelligente dans le processus de soins. Son domaine se limite toutefois au traitement des fractures et ne couvre pas les usages des plantes médicinales. Elle n'est en outre publiée que sous forme de fragments de diagrammes. Ce travail montre qu'une ontologie peut structurer les savoirs de praticiens âgés et peu alphabétisés, dont la transmission est menacée.
-
-\paragraph{Particularités ontologiques de la médecine traditionnelle africaine}
-
-L'étude de ces ontologies fait apparaître trois particularités récurrentes :
-\begin{itemize}[label={$\bullet$}, leftmargin=1cm]
-    \item \textbf{Holisme :} le corps est une entité interconnectée, faite de composantes naturelles et surnaturelles \cite{tosam2024}. La santé désigne un bien-être physique, mental, spirituel, social et écologique à la fois.
-    \item \textbf{Causalité surnaturelle :} la maladie n'est pas seulement un dysfonctionnement mécanique, elle peut résulter d'une rupture de l'harmonie entre l'homme et le cosmos.
-    \item \textbf{Traitement magico-rationnel :} il articule les pouvoirs des plantes et ceux du guérisseur.
-\end{itemize}
-
-Les catégories de maladies varient aussi selon les sociétés. Souley \cite{souley1999} a ainsi étudié les entités nosologiques populaires chez les Haoussa, comme zahí, sanyi et shawara. Une ontologie de la médecine traditionnelle doit donc pouvoir accueillir des catégories de maladies qui ne correspondent pas à la nosologie biomédicale.
 
 \subsubsection{Inventaires et structuration de données ethnobotaniques au Burkina Faso}
 \label{subsubsec:inventaires_burkina}
@@ -314,8 +303,6 @@ Zongo et al. \cite{zongo2025} & Kourittenga & Jaunisse et troubles hépatiques &
 Traoré et al. \cite{traore2025wounds} & Burkina Faso & Traitement des plaies & 70 espèces \\
 \addlinespace
 Zerbo et al. \cite{zerbo_contribution_2008} & Pays San & Soins infantiles & 79 espèces, 167 recettes \\
-\addlinespace
-Flahaut \cite{flahaut1999} & Ouest & Soins de la mère et de l'enfant & Thèse de pharmacie souvent citée \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -346,15 +333,15 @@ FLOPO \cite{hoehndorf2016flopo} & Botanique & Traits morphologiques & Tirée de 
 \addlinespace
 DrOn \cite{hanna2013dron} & Pharmacologie & Médicaments, effets & Standard pharmaceutique & Limitée aux médicaments modernes \\
 \addlinespace
-WATRIMed \cite{watrimed2019, watrimed_design_2019} & Med. trad. Ouest-Afr. & Plantes, recettes, maladies & Graphe relié à DBpedia, IPNI, Wikidata & Seules les classes supérieures sont publiées \\
+WATRIMed \cite{watrimed2019, watrimed_design_2019} & Médecine traditionnelle ouest-africaine & Plantes, recettes, maladies & Graphe relié à DBpedia, IPNI, Wikidata & Seules les classes supérieures sont publiées \\
 \addlinespace
-ontoMEDTRAD \cite{kouame_systeme_2018} & Med. trad. Ouest-Afr. & Plantes, recettes & Approche visuelle iconique & Validation globale non faite ; 22 plantes \\
+ontoMEDTRAD \cite{kouame_systeme_2018} & Médecine traditionnelle ouest-africaine & Plantes, recettes & Approche visuelle iconique & Validation globale non faite ; 22 plantes \\
 \addlinespace
-ATHMed \cite{devine_knowledge_2022} & Med. trad. Afr. & Plantes, traitements & Hybride ontologie/ML & Cadre proposé, Ghana \\
+ATHMed \cite{devine_knowledge_2022} & Médecine traditionnelle africaine & Plantes, traitements & Hybride ontologie/ML & Cadre proposé, Ghana \\
 \addlinespace
-Ayimdji et al. \cite{ayimdji_towards_2011} & Med. trad. Afr. & Concepts et leurs aspects cachés & Facettes ajoutées par des spécialistes & Cadre formel, sans données \\
+Ayimdji et al. \cite{ayimdji_towards_2011} & Médecine traditionnelle africaine & Concepts et leurs aspects cachés & Facettes ajoutées par des spécialistes & Cadre formel, sans données \\
 \addlinespace
-ontoFRACTURECARE \cite{diomande_ontofracturecare_2024} & Med. trad. (fractures) & Bone-setters & Structuration des connaissances & Limité au traitement des fractures \\
+ontoFRACTURECARE \cite{diomande_ontofracturecare_2024} & Médecine traditionnelle des fractures & \textit{Bone-setters} & Structuration des connaissances & Limité au traitement des fractures \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -363,19 +350,12 @@ Le tableau fait d'abord ressortir les limites des ontologies internationales. L'
 
 Pour l'Afrique, plusieurs initiatives se distinguent. OntoMEDTRAD \cite{kouame_systeme_2018} est la plus aboutie pour l'Afrique de l'Ouest grâce à son approche visuelle. WATRIMed \cite{watrimed2019, watrimed_design_2019} couvre l'Afrique de l'Ouest, avec des exemples burkinabès, mais seules ses classes supérieures sont publiées. Aucune des deux n'est téléchargeable.
 
-Aucune de ces ontologies n'est spécifiquement consacrée aux plantes médicinales du Burkina Faso. La traçabilité systématique des sources et la restitution des niveaux de preuve attribués par ces sources restent également peu abordées. Notre recherche porte sur ces deux aspects.
+Aucune de ces ontologies n'est consacrée aux plantes médicinales du Burkina Faso. Elles abordent aussi peu le rattachement de chaque fait à sa source et le niveau de preuve que cette source lui attribue. La section~\ref{subsec:positionnement} montre comment notre travail répond à ces manques.
 
 \subsection{Systèmes intelligents d'accès aux connaissances}
 \label{subsec:systemes_intelligents}
 
-\paragraph{Typologie des systèmes}
-Plusieurs familles de systèmes donnent accès aux connaissances médicinales, chacune adossée à une approche technique différente :
-\begin{itemize}[label={$\bullet$}, leftmargin=1cm]
-    \item \textbf{Systèmes experts :} ils traduisent le raisonnement d'un spécialiste en règles logiques \cite{buchanan1984rulebased}, à l'image de MYCIN pour les infections. Un savoir traditionnel se plie mal à de telles règles, et leur entretien est lourd.
-    \item \textbf{Systèmes à base de cas :} ils cherchent, pour un problème nouveau, le cas passé le plus proche \cite{kolodner1993casebased}. Il leur faut donc beaucoup de cas, et une situation sans précédent les laisse démunis.
-    \item \textbf{Chatbots médicaux :} ils assurent une interaction en langage naturel \cite{hussain2018chatbot}, comme Ada ou Babylon Health. Leur base de connaissances et leur fiabilité peuvent varier.
-    \item \textbf{Plateformes d'ontologies :} elles autorisent des requêtes sémantiques formelles \cite{studer1998knowledge}. Leurs interfaces peuvent être complexes et s'adresser surtout aux experts.
-\end{itemize}
+Cette sous-section examine deux familles de travaux. Les premiers sont des plateformes en ligne qui rassemblent des données sur les plantes médicinales africaines. Les seconds associent un modèle de langue à une base de connaissances, pour extraire des faits ou répondre en langage naturel.
 
 \paragraph{Plateformes de données sur les plantes médicinales africaines}
 Plusieurs plateformes en ligne rassemblent déjà des connaissances sur les plantes africaines. Nous en examinons quatre, de la plus générale à la plus proche du contexte burkinabè. Il s'agit de l'African Plant Database et de PROTA4U. S'y ajoutent la pharmacopée de l'Organisation ouest-africaine de la santé et la base de l'Herbier national.

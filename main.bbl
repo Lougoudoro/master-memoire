@@ -246,41 +246,6 @@
       \verb https://www.sciencedirect.com/science/article/pii/S2667031323000672
       \endverb
     \endentry
-    \entry{buchanan1984rulebased}{book}{}{}
-      \name{editor}{2}{}{%
-        {{hash=9c8f929dd0a8b95eaa41769ea38e6516}{%
-           family={Buchanan},
-           familyi={B\bibinitperiod},
-           given={Bruce\bibnamedelima G.},
-           giveni={B\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
-        {{hash=9621204a6515d00ea4903bc995c67316}{%
-           family={Shortliffe},
-           familyi={S\bibinitperiod},
-           given={Edward\bibnamedelima H.},
-           giveni={E\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
-      }
-      \list{location}{1}{%
-        {Reading, MA, USA}%
-      }
-      \list{publisher}{1}{%
-        {Addison-Wesley}%
-      }
-      \strng{namehash}{b8b8836d8bd9c5b0ae53bf0f569bdf7d}
-      \strng{fullhash}{b8b8836d8bd9c5b0ae53bf0f569bdf7d}
-      \strng{fullhashraw}{b8b8836d8bd9c5b0ae53bf0f569bdf7d}
-      \strng{bibnamehash}{b8b8836d8bd9c5b0ae53bf0f569bdf7d}
-      \strng{editorbibnamehash}{b8b8836d8bd9c5b0ae53bf0f569bdf7d}
-      \strng{editornamehash}{b8b8836d8bd9c5b0ae53bf0f569bdf7d}
-      \strng{editorfullhash}{b8b8836d8bd9c5b0ae53bf0f569bdf7d}
-      \strng{editorfullhashraw}{b8b8836d8bd9c5b0ae53bf0f569bdf7d}
-      \field{sortinit}{B}
-      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
-      \field{labelnamesource}{editor}
-      \field{labeltitlesource}{title}
-      \field{isbn}{0-201-10172-6}
-      \field{title}{Rule-Based Expert Systems: The MYCIN Experiments of the Stanford Heuristic Programming Project}
-      \field{year}{1984}
-    \endentry
     \entry{burns2011levels}{article}{}{}
       \name{author}{3}{}{%
         {{hash=605c50fac28aa58394bfa4cb6993bf45}{%
@@ -737,40 +702,6 @@
       \verb 10.1017/S0269888902000462
       \endverb
     \endentry
-    \entry{flahaut1999}{thesis}{}{}
-      \name{author}{1}{}{%
-        {{hash=ae4090f481d8f14000526ccd087a0906}{%
-           family={Flahaut},
-           familyi={F\bibinitperiod},
-           given={Élisabeth},
-           giveni={É\bibinitperiod}}}%
-      }
-      \list{institution}{1}{%
-        {Université de Lille II}%
-      }
-      \strng{namehash}{ae4090f481d8f14000526ccd087a0906}
-      \strng{fullhash}{ae4090f481d8f14000526ccd087a0906}
-      \strng{fullhashraw}{ae4090f481d8f14000526ccd087a0906}
-      \strng{bibnamehash}{ae4090f481d8f14000526ccd087a0906}
-      \strng{authorbibnamehash}{ae4090f481d8f14000526ccd087a0906}
-      \strng{authornamehash}{ae4090f481d8f14000526ccd087a0906}
-      \strng{authorfullhash}{ae4090f481d8f14000526ccd087a0906}
-      \strng{authorfullhashraw}{ae4090f481d8f14000526ccd087a0906}
-      \field{sortinit}{F}
-      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{note}{143 pages}
-      \field{title}{Pharmacopée et médecine traditionnelle dans l'Ouest du Burkina Faso : plantes médicinales et soins du couple mère-enfant}
-      \field{type}{Thèse de doctorat en pharmacie}
-      \field{year}{1999}
-      \verb{urlraw}
-      \verb https://passioneuro.fr/wp-content/Documents/These_E-FLAHAUT_1999.pdf
-      \endverb
-      \verb{url}
-      \verb https://passioneuro.fr/wp-content/Documents/These_E-FLAHAUT_1999.pdf
-      \endverb
-    \endentry
     \entry{floridi2018ai4people}{article}{}{}
       \name{author}{13}{}{%
         {{hash=0d57a43cc17e895c38b6d1656af4ece5}{%
@@ -1200,40 +1131,6 @@
       \verb https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5109718/
       \endverb
     \endentry
-    \entry{hussain2018chatbot}{inproceedings}{}{}
-      \name{author}{2}{}{%
-        {{hash=6668cc47e061a3a056ad1070b77757a6}{%
-           family={Hussain},
-           familyi={H\bibinitperiod},
-           given={Shafquat},
-           giveni={S\bibinitperiod}}}%
-        {{hash=e8a9d5b1a255523fe31c0947b204384e}{%
-           family={Ginige},
-           familyi={G\bibinitperiod},
-           given={Athula},
-           giveni={A\bibinitperiod}}}%
-      }
-      \strng{namehash}{7b3c64c489042362cb5f3838e1bcc1b9}
-      \strng{fullhash}{7b3c64c489042362cb5f3838e1bcc1b9}
-      \strng{fullhashraw}{7b3c64c489042362cb5f3838e1bcc1b9}
-      \strng{bibnamehash}{7b3c64c489042362cb5f3838e1bcc1b9}
-      \strng{authorbibnamehash}{7b3c64c489042362cb5f3838e1bcc1b9}
-      \strng{authornamehash}{7b3c64c489042362cb5f3838e1bcc1b9}
-      \strng{authorfullhash}{7b3c64c489042362cb5f3838e1bcc1b9}
-      \strng{authorfullhashraw}{7b3c64c489042362cb5f3838e1bcc1b9}
-      \field{sortinit}{H}
-      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{Proceedings of the 32nd International Conference on Advanced Information Networking and Applications Workshops}
-      \field{title}{Extending a Conventional Chatbot Knowledge Base to External Knowledge Source and Introducing User Based Sessions for Diabetes Education}
-      \field{year}{2018}
-      \field{pages}{698\bibrangedash 703}
-      \range{pages}{6}
-      \verb{doi}
-      \verb 10.1109/WAINA.2018.00170
-      \endverb
-    \endentry
     \entry{iucn1993guidelines}{book}{}{}
       \name{author}{3}{}{%
         {{hash=8b68168328142541db7be10303b951d0}{%
@@ -1559,36 +1456,6 @@
       \field{year}{2001}
       \field{pages}{75\bibrangedash 91}
       \range{pages}{17}
-    \endentry
-    \entry{kolodner1993casebased}{book}{}{}
-      \name{author}{1}{}{%
-        {{hash=618b8d757423ade5ebce305963d3c85b}{%
-           family={Kolodner},
-           familyi={K\bibinitperiod},
-           given={Janet\bibnamedelima L.},
-           giveni={J\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
-      }
-      \list{location}{1}{%
-        {San Mateo, CA, USA}%
-      }
-      \list{publisher}{1}{%
-        {Morgan Kaufmann}%
-      }
-      \strng{namehash}{618b8d757423ade5ebce305963d3c85b}
-      \strng{fullhash}{618b8d757423ade5ebce305963d3c85b}
-      \strng{fullhashraw}{618b8d757423ade5ebce305963d3c85b}
-      \strng{bibnamehash}{618b8d757423ade5ebce305963d3c85b}
-      \strng{authorbibnamehash}{618b8d757423ade5ebce305963d3c85b}
-      \strng{authornamehash}{618b8d757423ade5ebce305963d3c85b}
-      \strng{authorfullhash}{618b8d757423ade5ebce305963d3c85b}
-      \strng{authorfullhashraw}{618b8d757423ade5ebce305963d3c85b}
-      \field{sortinit}{K}
-      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{isbn}{1-55860-237-2}
-      \field{title}{Case-Based Reasoning}
-      \field{year}{1993}
     \endentry
     \entry{konate_toxicity_2012}{article}{}{}
       \name{author}{9}{}{%
@@ -2918,55 +2785,6 @@
       \verb https://ebooks.iospress.nl/doi/10.3233/SHTI190528
       \endverb
     \endentry
-    \entry{souley1999}{incollection}{}{}
-      \name{author}{1}{}{%
-        {{hash=55346bd1bc8d98933164db6e6c64f8da}{%
-           family={Souley},
-           familyi={S\bibinitperiod},
-           given={Abdoulaye},
-           giveni={A\bibinitperiod}}}%
-      }
-      \name{editor}{2}{}{%
-        {{hash=c4f8c88349aad565e71ce86146fa0599}{%
-           family={Jaffré},
-           familyi={J\bibinitperiod},
-           given={Yannick},
-           giveni={Y\bibinitperiod}}}%
-        {{hash=796c453026200d6d4e595284607909e2}{%
-           family={Olivier\bibnamedelimb de\bibnamedelima Sardan},
-           familyi={O\bibinitperiod\bibinitdelim d\bibinitperiod\bibinitdelim S\bibinitperiod},
-           given={Jean-Pierre},
-           giveni={J\bibinithyphendelim P\bibinitperiod}}}%
-      }
-      \list{publisher}{1}{%
-        {Presses Universitaires de France}%
-      }
-      \strng{namehash}{55346bd1bc8d98933164db6e6c64f8da}
-      \strng{fullhash}{55346bd1bc8d98933164db6e6c64f8da}
-      \strng{fullhashraw}{55346bd1bc8d98933164db6e6c64f8da}
-      \strng{bibnamehash}{55346bd1bc8d98933164db6e6c64f8da}
-      \strng{authorbibnamehash}{55346bd1bc8d98933164db6e6c64f8da}
-      \strng{authornamehash}{55346bd1bc8d98933164db6e6c64f8da}
-      \strng{authorfullhash}{55346bd1bc8d98933164db6e6c64f8da}
-      \strng{authorfullhashraw}{55346bd1bc8d98933164db6e6c64f8da}
-      \strng{editorbibnamehash}{a32f9d603979aa217cb7ad3f4f25912e}
-      \strng{editornamehash}{a32f9d603979aa217cb7ad3f4f25912e}
-      \strng{editorfullhash}{a32f9d603979aa217cb7ad3f4f25912e}
-      \strng{editorfullhashraw}{a32f9d603979aa217cb7ad3f4f25912e}
-      \field{sortinit}{S}
-      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{La construction sociale des maladies : les entités nosologiques populaires en Afrique de l'Ouest}
-      \field{title}{Trois entités hausa parentes : zahi, sanyi et shawara}
-      \field{year}{1999}
-      \verb{urlraw}
-      \verb https://horizon.documentation.ird.fr/exl-doc/pleins_textes/divers17-11/010050662.pdf
-      \endverb
-      \verb{url}
-      \verb https://horizon.documentation.ird.fr/exl-doc/pleins_textes/divers17-11/010050662.pdf
-      \endverb
-    \endentry
     \entry{studer1998knowledge}{article}{}{}
       \name{author}{3}{}{%
         {{hash=e0c7ea82e283188bb50d580b79aae9e3}{%
@@ -3093,44 +2911,6 @@
       \endverb
       \verb{url}
       \verb https://pmc.ncbi.nlm.nih.gov/articles/PMC7883685/
-      \endverb
-    \endentry
-    \entry{tosam2024}{incollection}{}{}
-      \name{author}{1}{}{%
-        {{hash=796b3750689784722e866f118033b51e}{%
-           family={Tosam},
-           familyi={T\bibinitperiod},
-           given={Mbih\bibnamedelima Jerome},
-           giveni={M\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
-      }
-      \list{publisher}{1}{%
-        {Springer}%
-      }
-      \strng{namehash}{796b3750689784722e866f118033b51e}
-      \strng{fullhash}{796b3750689784722e866f118033b51e}
-      \strng{fullhashraw}{796b3750689784722e866f118033b51e}
-      \strng{bibnamehash}{796b3750689784722e866f118033b51e}
-      \strng{authorbibnamehash}{796b3750689784722e866f118033b51e}
-      \strng{authornamehash}{796b3750689784722e866f118033b51e}
-      \strng{authorfullhash}{796b3750689784722e866f118033b51e}
-      \strng{authorfullhashraw}{796b3750689784722e866f118033b51e}
-      \field{sortinit}{T}
-      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{booktitle}{Contemporary African Metaphysical Thought}
-      \field{title}{Metaphysical Issues in African Philosophy of Medicine}
-      \field{year}{2024}
-      \field{pages}{227\bibrangedash 252}
-      \range{pages}{26}
-      \verb{doi}
-      \verb 10.1007/978-3-031-73963-7_12
-      \endverb
-      \verb{urlraw}
-      \verb https://link.springer.com/chapter/10.1007/978-3-031-73963-7_12
-      \endverb
-      \verb{url}
-      \verb https://link.springer.com/chapter/10.1007/978-3-031-73963-7_12
       \endverb
     \endentry
     \entry{traore2025wounds}{article}{}{}

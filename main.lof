@@ -3,35 +3,35 @@
 \babel@toc {french}{}\relax 
 \contentsline {figure}{\numberline {1}{\ignorespaces Démarche méthodologique adoptée}}{3}{figure.0.1}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {I.1}{\ignorespaces Hiérarchie des niveaux de preuve}}{8}{figure.1.1}%
-\contentsline {figure}{\numberline {I.2}{\ignorespaces Les langages du web sémantique}}{9}{figure.1.2}%
+\contentsline {figure}{\numberline {I.1}{\ignorespaces Hiérarchie des niveaux de preuve}}{7}{figure.1.1}%
+\contentsline {figure}{\numberline {I.2}{\ignorespaces Les langages du web sémantique}}{8}{figure.1.2}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {II.1}{\ignorespaces Constitution du corpus documentaire}}{22}{figure.2.1}%
-\contentsline {figure}{\numberline {II.2}{\ignorespaces Dispositif technique d'expérimentation}}{24}{figure.2.2}%
-\contentsline {figure}{\numberline {II.3}{\ignorespaces Démarche méthodologique détaillée}}{29}{figure.2.3}%
+\contentsline {figure}{\numberline {II.1}{\ignorespaces Constitution du corpus documentaire}}{21}{figure.2.1}%
+\contentsline {figure}{\numberline {II.2}{\ignorespaces Dispositif technique d'expérimentation}}{23}{figure.2.2}%
+\contentsline {figure}{\numberline {II.3}{\ignorespaces Démarche méthodologique détaillée}}{28}{figure.2.3}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {III.1}{\ignorespaces L'ontologie initiale ontoMEDTRAD reconstituée sous Protégé~5 (arbre des classes)}}{40}{figure.3.1}%
-\contentsline {figure}{\numberline {III.2}{\ignorespaces Concepts d'ontoMEDTRAD conservés comme base d'OntoPlantMedBF}}{41}{figure.3.2}%
-\contentsline {figure}{\numberline {III.3}{\ignorespaces Hiérarchie des classes d'OntoPlantMedBF sous Protégé~5}}{42}{figure.3.3}%
-\contentsline {figure}{\numberline {III.4}{\ignorespaces Hiérarchies des classes d'OntoPlantMedBF}}{43}{figure.3.4}%
-\contentsline {figure}{\numberline {III.5}{\ignorespaces Vue OntoGraf d'une partie de la hiérarchie des classes sous Protégé~5}}{44}{figure.3.5}%
-\contentsline {figure}{\numberline {III.6}{\ignorespaces Arborescence des propriétés de données dans Protégé}}{46}{figure.3.6}%
-\contentsline {figure}{\numberline {III.7}{\ignorespaces Arborescence des propriétés objet dans Protégé}}{47}{figure.3.7}%
-\contentsline {figure}{\numberline {III.8}{\ignorespaces Diagramme de classes d'OntoPlantMedBF}}{48}{figure.3.8}%
-\contentsline {figure}{\numberline {III.9}{\ignorespaces Chaîne de traitement du système RAG}}{50}{figure.3.9}%
-\contentsline {figure}{\numberline {III.10}{\ignorespaces Diagramme de séquence d'une question posée à l'assistant}}{52}{figure.3.10}%
-\contentsline {figure}{\numberline {III.11}{\ignorespaces Diagramme de cas d'utilisation de l'application web}}{54}{figure.3.11}%
-\contentsline {figure}{\numberline {III.12}{\ignorespaces Diagramme de séquence de l'ouverture de la fiche d'une plante}}{55}{figure.3.12}%
-\contentsline {figure}{\numberline {III.13}{\ignorespaces Diagramme de séquence de la recherche par pathologie}}{56}{figure.3.13}%
+\contentsline {figure}{\numberline {III.1}{\ignorespaces L'ontologie initiale ontoMEDTRAD reconstituée sous Protégé~5 (arbre des classes)}}{39}{figure.3.1}%
+\contentsline {figure}{\numberline {III.2}{\ignorespaces Concepts d'ontoMEDTRAD conservés comme base d'OntoPlantMedBF}}{40}{figure.3.2}%
+\contentsline {figure}{\numberline {III.3}{\ignorespaces Hiérarchie des classes d'OntoPlantMedBF sous Protégé~5}}{41}{figure.3.3}%
+\contentsline {figure}{\numberline {III.4}{\ignorespaces Hiérarchies des classes d'OntoPlantMedBF}}{42}{figure.3.4}%
+\contentsline {figure}{\numberline {III.5}{\ignorespaces Vue OntoGraf d'une partie de la hiérarchie des classes sous Protégé~5}}{43}{figure.3.5}%
+\contentsline {figure}{\numberline {III.6}{\ignorespaces Arborescence des propriétés de données dans Protégé}}{45}{figure.3.6}%
+\contentsline {figure}{\numberline {III.7}{\ignorespaces Arborescence des propriétés objet dans Protégé}}{46}{figure.3.7}%
+\contentsline {figure}{\numberline {III.8}{\ignorespaces Diagramme de classes d'OntoPlantMedBF}}{47}{figure.3.8}%
+\contentsline {figure}{\numberline {III.9}{\ignorespaces Chaîne de traitement du système RAG}}{49}{figure.3.9}%
+\contentsline {figure}{\numberline {III.10}{\ignorespaces Diagramme de séquence d'une question posée à l'assistant}}{51}{figure.3.10}%
+\contentsline {figure}{\numberline {III.11}{\ignorespaces Diagramme de cas d'utilisation de l'application web}}{53}{figure.3.11}%
+\contentsline {figure}{\numberline {III.12}{\ignorespaces Diagramme de séquence de l'ouverture de la fiche d'une plante}}{54}{figure.3.12}%
+\contentsline {figure}{\numberline {III.13}{\ignorespaces Diagramme de séquence de la recherche par pathologie}}{55}{figure.3.13}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {IV.1}{\ignorespaces Extrait du graphe peuplé dans Neo4j Browser : le sous-graphe de \textit {Cochlospermum planchonii}}}{62}{figure.4.1}%
-\contentsline {figure}{\numberline {IV.2}{\ignorespaces L'assistant de l'application web : une réponse sourcée produite avec Llama~3 8B}}{65}{figure.4.2}%
-\contentsline {figure}{\numberline {IV.3}{\ignorespaces Fiche de \textit {Cochlospermum planchonii} dans l'application web}}{66}{figure.4.3}%
-\contentsline {figure}{\numberline {A.1}{\ignorespaces Diagramme de déploiement de l'application}}{86}{figure.annexe.1}%
-\contentsline {figure}{\numberline {A.2}{\ignorespaces Recherche du terme « paludisme » dans la base}}{87}{figure.annexe.2}%
-\contentsline {figure}{\numberline {A.3}{\ignorespaces Usages rapportés contre le paludisme}}{88}{figure.annexe.3}%
-\contentsline {figure}{\numberline {A.4}{\ignorespaces Graphe des entités reliées à \textit {Cochlospermum planchonii}}}{88}{figure.annexe.4}%
-\contentsline {figure}{\numberline {A.5}{\ignorespaces Sources scientifiques de la base}}{89}{figure.annexe.5}%
-\contentsline {figure}{\numberline {A.6}{\ignorespaces Alerte de toxicité sous une réponse de l'assistant}}{89}{figure.annexe.6}%
-\contentsline {figure}{\numberline {A.7}{\ignorespaces Planning prévisionnel du travail}}{90}{figure.annexe.7}%
-\contentsline {figure}{\numberline {A.8}{\ignorespaces Déroulement réel du travail}}{90}{figure.annexe.8}%
+\contentsline {figure}{\numberline {IV.1}{\ignorespaces Extrait du graphe peuplé dans Neo4j Browser : le sous-graphe de \textit {Cochlospermum planchonii}}}{61}{figure.4.1}%
+\contentsline {figure}{\numberline {IV.2}{\ignorespaces L'assistant de l'application web : une réponse sourcée produite avec Llama~3 8B}}{64}{figure.4.2}%
+\contentsline {figure}{\numberline {IV.3}{\ignorespaces Fiche de \textit {Cochlospermum planchonii} dans l'application web}}{65}{figure.4.3}%
+\contentsline {figure}{\numberline {A.1}{\ignorespaces Diagramme de déploiement de l'application}}{84}{figure.annexe.1}%
+\contentsline {figure}{\numberline {A.2}{\ignorespaces Recherche du terme « paludisme » dans la base}}{85}{figure.annexe.2}%
+\contentsline {figure}{\numberline {A.3}{\ignorespaces Usages rapportés contre le paludisme}}{86}{figure.annexe.3}%
+\contentsline {figure}{\numberline {A.4}{\ignorespaces Graphe des entités reliées à \textit {Cochlospermum planchonii}}}{86}{figure.annexe.4}%
+\contentsline {figure}{\numberline {A.5}{\ignorespaces Sources scientifiques de la base}}{87}{figure.annexe.5}%
+\contentsline {figure}{\numberline {A.6}{\ignorespaces Alerte de toxicité sous une réponse de l'assistant}}{87}{figure.annexe.6}%
+\contentsline {figure}{\numberline {A.7}{\ignorespaces Planning prévisionnel du travail}}{88}{figure.annexe.7}%
+\contentsline {figure}{\numberline {A.8}{\ignorespaces Déroulement réel du travail}}{88}{figure.annexe.8}%

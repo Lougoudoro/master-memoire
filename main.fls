@@ -491,6 +491,7 @@ INPUT C:\Users\sloug\AppData\Local\Programs\MiKTeX\fonts\tfm\public\newtx\ntxsyc
 INPUT C:\Users\sloug\AppData\Local\Programs\MiKTeX\fonts\tfm\public\newtx\ntxexa.tfm
 INPUT C:\Users\sloug\AppData\Local\Programs\MiKTeX\fonts\tfm\public\newtx\ntxexa.tfm
 INPUT C:\Users\sloug\AppData\Local\Programs\MiKTeX\fonts\tfm\public\newtx\ntxexa.tfm
+INPUT C:\Users\sloug\AppData\Local\Programs\MiKTeX\fonts\tfm\public\newtx\ntx-Italic-tlf-t1.tfm
 INPUT .\chapters\chapter2.tex
 INPUT .\chapters\chapter2.tex
 INPUT chapters\chapter2.tex
@@ -638,7 +639,6 @@ INPUT .\images\sequence_pathologie.png
 INPUT .\chapters\chapter4.tex
 INPUT .\chapters\chapter4.tex
 INPUT chapters\chapter4.tex
-INPUT C:\Users\sloug\AppData\Local\Programs\MiKTeX\fonts\tfm\public\newtx\ntx-Italic-tlf-t1.tfm
 INPUT .\images\capture_neo4j.png
 INPUT .\images\capture_neo4j.png
 INPUT .\images\capture_neo4j.png

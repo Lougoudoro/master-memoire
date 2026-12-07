@@ -13,12 +13,12 @@
 \contentsline {section}{Problématique de la recherche}{1}{section*.12}%
 \contentsline {section}{Objectifs de la recherche}{2}{section*.13}%
 \contentsline {section}{Hypothèses de recherche}{2}{section*.14}%
-\contentsline {section}{Démarche méthodologique adoptée}{3}{section*.15}%
-\contentsline {section}{Délimitation du champ d'étude}{4}{section*.16}%
+\contentsline {section}{Démarche méthodologique adoptée}{2}{section*.15}%
+\contentsline {section}{Délimitation du champ d'étude}{3}{section*.16}%
 \contentsline {section}{Résultats attendus}{4}{section*.17}%
 \contentsline {section}{Structuration du mémoire}{4}{section*.18}%
 \contentsline {chapter}{\numberline {I}Cadre théorique et revue de littérature}{5}{chapter.1}%
-\contentsline {section}{\numberline {I.1}Plantes médicinales et connaissances scientifiques au Burkina Faso}{5}{section.1.1}%
+\contentsline {section}{\numberline {I.1}Plantes médicinales du Burkina Faso}{5}{section.1.1}%
 \contentsline {subsection}{\numberline {I.1.1}Concepts fondamentaux}{5}{subsection.1.1.1}%
 \contentsline {paragraph}{Définition des plantes médicinales}{5}{paragraph*.20}%
 \contentsline {paragraph}{Médecine traditionnelle et pharmacopée}{5}{paragraph*.21}%
@@ -30,151 +30,149 @@
 \contentsline {subsection}{\numberline {I.1.3}Types de connaissances et niveaux de preuve}{6}{subsection.1.1.3}%
 \contentsline {paragraph}{Typologie des connaissances}{6}{paragraph*.26}%
 \contentsline {paragraph}{Connaissances ethnobotaniques}{6}{paragraph*.27}%
-\contentsline {paragraph}{Connaissances phytochimiques et pharmacologiques}{7}{paragraph*.28}%
+\contentsline {paragraph}{Connaissances phytochimiques et pharmacologiques}{6}{paragraph*.28}%
 \contentsline {paragraph}{Connaissances cliniques}{7}{paragraph*.29}%
 \contentsline {paragraph}{Hiérarchie des niveaux de preuve}{7}{paragraph*.30}%
 \contentsline {section}{\numberline {I.2}Ingénierie des connaissances et ontologies}{8}{section.1.2}%
 \contentsline {subsection}{\numberline {I.2.1}Représentation des connaissances}{8}{subsection.1.2.1}%
-\contentsline {subsection}{\numberline {I.2.2}Ontologies et réutilisation d'ontologies existantes}{9}{subsection.1.2.2}%
-\contentsline {paragraph}{Définition formelle}{9}{paragraph*.31}%
+\contentsline {subsection}{\numberline {I.2.2}Ontologies et réutilisation d'ontologies existantes}{8}{subsection.1.2.2}%
+\contentsline {paragraph}{Définition formelle}{8}{paragraph*.31}%
 \contentsline {paragraph}{Composants d'une ontologie}{9}{paragraph*.32}%
-\contentsline {paragraph}{Langages d'ontologies}{10}{paragraph*.33}%
-\contentsline {paragraph}{Réutilisation d'ontologies}{10}{paragraph*.34}%
-\contentsline {subsection}{\numberline {I.2.3}Adaptation et enrichissement ontologique}{10}{subsection.1.2.3}%
-\contentsline {paragraph}{Adaptation d'une ontologie}{10}{paragraph*.35}%
-\contentsline {paragraph}{Enrichissement ontologique}{10}{paragraph*.36}%
+\contentsline {paragraph}{Langages d'ontologies}{9}{paragraph*.33}%
+\contentsline {paragraph}{Réutilisation d'ontologies}{9}{paragraph*.34}%
+\contentsline {subsection}{\numberline {I.2.3}Adaptation et enrichissement ontologique}{9}{subsection.1.2.3}%
+\contentsline {paragraph}{Adaptation d'une ontologie}{9}{paragraph*.35}%
+\contentsline {paragraph}{Enrichissement ontologique}{9}{paragraph*.36}%
 \contentsline {subsection}{\numberline {I.2.4}Bases de connaissances et interrogation sémantique}{10}{subsection.1.2.4}%
 \contentsline {paragraph}{Définition et structure}{10}{paragraph*.37}%
 \contentsline {paragraph}{Bases de connaissances orientées graphe}{10}{paragraph*.38}%
-\contentsline {paragraph}{Interrogation avec Cypher}{11}{paragraph*.39}%
-\contentsline {section}{\numberline {I.3}Intelligence artificielle pour l'accès aux connaissances}{11}{section.1.3}%
-\contentsline {subsection}{\numberline {I.3.1}Traitement des requêtes en langage naturel}{11}{subsection.1.3.1}%
-\contentsline {subsection}{\numberline {I.3.2}Extraction et structuration assistées par des modèles de langue}{11}{subsection.1.3.2}%
+\contentsline {paragraph}{Interrogation avec Cypher}{10}{paragraph*.39}%
+\contentsline {section}{\numberline {I.3}Intelligence artificielle pour l'accès aux connaissances}{10}{section.1.3}%
+\contentsline {subsection}{\numberline {I.3.1}Traitement des requêtes en langage naturel}{10}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {I.3.2}Extraction et structuration assistées par des modèles de langue}{10}{subsection.1.3.2}%
 \contentsline {subsection}{\numberline {I.3.3}Recherche sémantique et génération de réponses}{11}{subsection.1.3.3}%
 \contentsline {paragraph}{Recherche sémantique}{11}{paragraph*.40}%
 \contentsline {paragraph}{Génération augmentée par récupération}{11}{paragraph*.41}%
-\contentsline {subsection}{\numberline {I.3.4}Traçabilité et fiabilité des réponses}{12}{subsection.1.3.4}%
-\contentsline {section}{\numberline {I.4}Travaux connexes et positionnement scientifique}{12}{section.1.4}%
-\contentsline {subsection}{\numberline {I.4.1}Ontologies dans le domaine des plantes médicinales}{12}{subsection.1.4.1}%
-\contentsline {subsubsection}{Ontologies internationales}{12}{subsubsection*.42}%
-\contentsline {paragraph}{FLOPO, une ontologie des traits botaniques}{12}{paragraph*.43}%
+\contentsline {subsection}{\numberline {I.3.4}Traçabilité et fiabilité des réponses}{11}{subsection.1.3.4}%
+\contentsline {section}{\numberline {I.4}Travaux connexes et positionnement scientifique}{11}{section.1.4}%
+\contentsline {subsection}{\numberline {I.4.1}Ontologies dans le domaine des plantes médicinales}{11}{subsection.1.4.1}%
+\contentsline {subsubsection}{Ontologies internationales}{11}{subsubsection*.42}%
+\contentsline {paragraph}{FLOPO, une ontologie des traits botaniques}{11}{paragraph*.43}%
 \contentsline {paragraph}{DrOn, une ontologie des médicaments}{12}{paragraph*.44}%
-\contentsline {subsubsection}{Ontologies de la médecine traditionnelle africaine}{13}{subsubsection*.45}%
-\contentsline {paragraph}{WATRIMed, un graphe de connaissances pour la médecine traditionnelle ouest-africaine}{13}{paragraph*.46}%
+\contentsline {subsubsection}{Ontologies de la médecine traditionnelle africaine}{12}{subsubsection*.45}%
+\contentsline {paragraph}{WATRIMed, un graphe de connaissances pour la médecine traditionnelle ouest-africaine}{12}{paragraph*.46}%
 \contentsline {paragraph}{ontoMEDTRAD : ontologie visuelle pour l'Afrique de l'Ouest}{13}{paragraph*.47}%
-\contentsline {paragraph}{ATHMed : un système à base de connaissances pour la médecine traditionnelle africaine}{14}{paragraph*.48}%
+\contentsline {paragraph}{ATHMed : un système à base de connaissances pour la médecine traditionnelle africaine}{13}{paragraph*.48}%
 \contentsline {paragraph}{L'ontologie « profonde » d'Ayimdji et al.}{14}{paragraph*.49}%
-\contentsline {paragraph}{Ontologie pour les tradipraticiens (bone-setters) en Afrique de l'Ouest (2024)}{15}{paragraph*.50}%
-\contentsline {paragraph}{Particularités ontologiques de la médecine traditionnelle africaine}{15}{paragraph*.51}%
-\contentsline {subsubsection}{Inventaires et structuration de données ethnobotaniques au Burkina Faso}{15}{subsubsection*.52}%
-\contentsline {paragraph}{L'Herbier National des Plantes Médicinales du Burkina Faso (projet « Herbier avec chimiothèque »)}{16}{paragraph*.53}%
-\contentsline {subsubsection}{Synthèse comparative des ontologies existantes}{16}{subsubsection*.54}%
-\contentsline {subsection}{\numberline {I.4.2}Systèmes intelligents d'accès aux connaissances}{17}{subsection.1.4.2}%
-\contentsline {paragraph}{Typologie des systèmes}{17}{paragraph*.55}%
-\contentsline {paragraph}{Plateformes de données sur les plantes médicinales africaines}{18}{paragraph*.56}%
-\contentsline {paragraph}{African Plant Database}{18}{paragraph*.57}%
-\contentsline {paragraph}{PROTA4U}{18}{paragraph*.58}%
-\contentsline {paragraph}{Pharmacopée de l'Organisation ouest-africaine de la santé}{18}{paragraph*.59}%
-\contentsline {paragraph}{Base de l'Herbier national des plantes médicinales}{18}{paragraph*.60}%
-\contentsline {paragraph}{Synthèse sur les plateformes existantes}{18}{paragraph*.61}%
-\contentsline {paragraph}{Systèmes RAG spécialisés}{19}{paragraph*.62}%
-\contentsline {paragraph}{Modèles de langue pour l'extraction et l'interrogation de graphes}{19}{paragraph*.63}%
-\contentsline {paragraph}{Synthèse des travaux sur les modèles de langue}{19}{paragraph*.64}%
-\contentsline {subsection}{\numberline {I.4.3}Positionnement de notre recherche}{20}{subsection.1.4.3}%
-\contentsline {chapter}{\numberline {II}Matériel et méthodologie}{22}{chapter.2}%
-\contentsline {section}{\numberline {II.1}Matériel}{22}{section.2.1}%
-\contentsline {subsection}{\numberline {II.1.1}Corpus documentaire}{22}{subsection.2.1.1}%
-\contentsline {subsection}{\numberline {II.1.2}Ontologies candidates}{23}{subsection.2.1.2}%
-\contentsline {subsection}{\numberline {II.1.3}Outils et environnement technique}{24}{subsection.2.1.3}%
-\contentsline {subsubsection}{Modèles de langage}{24}{subsubsection*.67}%
-\contentsline {subsubsection}{Plateforme d'exécution : Google Colab}{25}{subsubsection*.68}%
-\contentsline {subsubsection}{Base de connaissances : Neo4j Desktop}{25}{subsubsection*.69}%
-\contentsline {subsubsection}{Orchestration RAG : LangChain}{25}{subsubsection*.70}%
-\contentsline {subsubsection}{Interface web : Streamlit}{26}{subsubsection*.71}%
-\contentsline {subsubsection}{Bibliothèques Python}{26}{subsubsection*.72}%
-\contentsline {subsubsection}{Dispositif expérimental}{26}{subsubsection*.73}%
-\contentsline {subsection}{\numberline {II.1.4}Synthèse du matériel}{27}{subsection.2.1.4}%
-\contentsline {section}{\numberline {II.2}Méthodologie}{28}{section.2.2}%
-\contentsline {subsection}{\numberline {II.2.1}Phase 1 : Constitution du corpus}{29}{subsection.2.2.1}%
-\contentsline {subsubsection}{Recherche des ontologies}{29}{subsubsection*.74}%
-\contentsline {subsubsection}{Recherche des documents scientifiques}{29}{subsubsection*.75}%
-\contentsline {subsection}{\numberline {II.2.2}Phase 2a : Étude comparative des ontologies}{30}{subsection.2.2.2}%
-\contentsline {subsubsection}{Définition de la grille de critères}{30}{subsubsection*.76}%
-\contentsline {subsubsection}{Notation des ontologies}{31}{subsubsection*.77}%
-\contentsline {subsubsection}{Sélection de l'ontologie}{31}{subsubsection*.78}%
-\contentsline {subsection}{\numberline {II.2.3}Phase 3a : Adaptation du modèle conceptuel}{31}{subsection.2.2.3}%
-\contentsline {subsubsection}{Analyse des concepts existants}{32}{subsubsection*.79}%
-\contentsline {subsubsection}{Ajout de classes}{32}{subsubsection*.80}%
-\contentsline {subsubsection}{Ajout de propriétés}{32}{subsubsection*.81}%
-\contentsline {subsubsection}{Modification de relations}{33}{subsubsection*.82}%
-\contentsline {subsubsection}{Lien avec le volet modèle de données}{33}{subsubsection*.83}%
-\contentsline {subsection}{\numberline {II.2.4}Phase 2b : Sélection des documents}{33}{subsection.2.2.4}%
-\contentsline {subsubsection}{Critères d'inclusion}{33}{subsubsection*.84}%
-\contentsline {subsubsection}{Application des critères et organisation du corpus}{33}{subsubsection*.85}%
-\contentsline {subsection}{\numberline {II.2.5}Phase 3b : Extraction des connaissances par modèle de langue}{34}{subsection.2.2.5}%
-\contentsline {subsubsection}{Conception des prompts d'extraction}{34}{subsubsection*.86}%
-\contentsline {subsubsection}{Exécution de l'extraction}{34}{subsubsection*.87}%
-\contentsline {subsubsection}{Contrôle de la qualité des extractions}{34}{subsubsection*.88}%
-\contentsline {subsection}{\numberline {II.2.6}Phase 4 : Peuplement de l'ontologie et construction de la base graphe}{34}{subsection.2.2.6}%
-\contentsline {subsubsection}{Structuration des données et peuplement de l'ontologie}{35}{subsubsection*.89}%
-\contentsline {subsubsection}{Import et ajustement du modèle dans le graphe}{35}{subsubsection*.90}%
-\contentsline {subsubsection}{Import des données}{35}{subsubsection*.91}%
-\contentsline {subsubsection}{Requêtes de test}{35}{subsubsection*.92}%
-\contentsline {subsection}{\numberline {II.2.7}Phase 5 : Dispositif numérique : système RAG et application web}{35}{subsection.2.2.7}%
-\contentsline {subsubsection}{Architecture et intégration des composants}{35}{subsubsection*.93}%
-\contentsline {subsubsection}{Développement de l'application web}{36}{subsubsection*.94}%
-\contentsline {subsubsection}{Tests et validation}{36}{subsubsection*.95}%
-\contentsline {subsection}{\numberline {II.2.8}Phase 6 : Évaluation}{36}{subsection.2.2.8}%
-\contentsline {subsubsection}{Évaluation de l'ontologie}{36}{subsubsection*.96}%
-\contentsline {subsubsection}{Évaluation du système RAG}{36}{subsubsection*.97}%
-\contentsline {subsubsection}{Évaluation de l'application web}{37}{subsubsection*.98}%
-\contentsline {subsubsection}{Ajustements}{37}{subsubsection*.99}%
-\contentsline {subsection}{\numberline {II.2.9}Synthèse des phases}{38}{subsection.2.2.9}%
-\contentsline {chapter}{\numberline {III}Conception du système}{39}{chapter.3}%
-\contentsline {section}{\numberline {III.1}Ontologie adaptée et enrichie}{39}{section.3.1}%
-\contentsline {subsection}{\numberline {III.1.1}Vue d'ensemble du modèle}{39}{subsection.3.1.1}%
-\contentsline {subsection}{\numberline {III.1.2}Classes ajoutées}{44}{subsection.3.1.2}%
-\contentsline {subsection}{\numberline {III.1.3}Propriétés ajoutées}{44}{subsection.3.1.3}%
-\contentsline {subsection}{\numberline {III.1.4}Relations ajoutées}{46}{subsection.3.1.4}%
-\contentsline {subsection}{\numberline {III.1.5}Diagramme de classes}{48}{subsection.3.1.5}%
-\contentsline {section}{\numberline {III.2}Base de connaissances orientée graphe}{49}{section.3.2}%
-\contentsline {section}{\numberline {III.3}Système RAG d'accès aux connaissances}{49}{section.3.3}%
-\contentsline {section}{\numberline {III.4}Architecture de l'application web}{53}{section.3.4}%
-\contentsline {chapter}{\numberline {IV}Implémentation, résultats et discussion}{58}{chapter.4}%
-\contentsline {section}{\numberline {IV.1}Implémentation du système}{58}{section.4.1}%
-\contentsline {subsection}{\numberline {IV.1.1}Extraction assistée des connaissances}{58}{subsection.4.1.1}%
-\contentsline {subsubsection}{Environnement d'extraction}{58}{subsubsection*.104}%
-\contentsline {subsubsection}{Le prompt d'extraction}{58}{subsubsection*.105}%
-\contentsline {subsubsection}{Format de sortie}{59}{subsubsection*.106}%
-\contentsline {subsubsection}{Déroulement et contrôle}{60}{subsubsection*.107}%
-\contentsline {subsection}{\numberline {IV.1.2}Import et peuplement}{60}{subsection.4.1.2}%
-\contentsline {subsection}{\numberline {IV.1.3}Interrogation de la base}{62}{subsection.4.1.3}%
-\contentsline {subsection}{\numberline {IV.1.4}Câblage du système RAG}{63}{subsection.4.1.4}%
-\contentsline {subsection}{\numberline {IV.1.5}Traçabilité des réponses}{63}{subsection.4.1.5}%
-\contentsline {subsection}{\numberline {IV.1.6}Fonctionnalités de l'application}{63}{subsection.4.1.6}%
-\contentsline {subsection}{\numberline {IV.1.7}Gestion de session et déploiement}{64}{subsection.4.1.7}%
-\contentsline {section}{\numberline {IV.2}Évaluation de l'ontologie}{66}{section.4.2}%
-\contentsline {subsection}{\numberline {IV.2.1}Couverture}{66}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {IV.2.2}Cohérence}{66}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {IV.2.3}Traçabilité}{67}{subsection.4.2.3}%
-\contentsline {subsection}{\numberline {IV.2.4}Extensibilité}{67}{subsection.4.2.4}%
-\contentsline {subsection}{\numberline {IV.2.5}Synthèse de l'évaluation de l'ontologie}{68}{subsection.4.2.5}%
-\contentsline {section}{\numberline {IV.3}Évaluation du système RAG}{68}{section.4.3}%
-\contentsline {subsection}{\numberline {IV.3.1}Construction du jeu d'évaluation}{68}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {IV.3.2}Résultats quantitatifs}{69}{subsection.4.3.2}%
-\contentsline {subsection}{\numberline {IV.3.3}Analyse des échecs de la première version}{70}{subsection.4.3.3}%
-\contentsline {subsection}{\numberline {IV.3.4}Volumes d'interrogation de la base}{71}{subsection.4.3.4}%
-\contentsline {subsection}{\numberline {IV.3.5}Observations qualitatives}{71}{subsection.4.3.5}%
-\contentsline {section}{\numberline {IV.4}Évaluation de l'application web}{72}{section.4.4}%
-\contentsline {section}{\numberline {IV.5}Discussion}{72}{section.4.5}%
-\contentsline {subsection}{\numberline {IV.5.1}Confrontation aux questions et aux hypothèses}{72}{subsection.4.5.1}%
-\contentsline {subsection}{\numberline {IV.5.2}Confrontation aux systèmes existants}{73}{subsection.4.5.2}%
-\contentsline {subsection}{\numberline {IV.5.3}Limites}{73}{subsection.4.5.3}%
-\contentsline {subsection}{\numberline {IV.5.4}Pistes de travail}{73}{subsection.4.5.4}%
-\contentsline {chapter}{Conclusion générale}{75}{chapter*.109}%
-\contentsline {chapter}{Bibliographie}{77}{section*.110}%
-\contentsline {chapter}{Annexes}{83}{chapter*.112}%
-\contentsline {section}{Annexe A1 : Questions de l'évaluation du système RAG}{83}{section*.113}%
-\contentsline {section}{Annexe A2 : Cas d'utilisation et déploiement de l'application}{85}{section*.114}%
-\contentsline {section}{Annexe A3 : Écrans de l'application}{87}{section*.115}%
-\contentsline {section}{Annexe A4 : Planning prévisionnel et déroulement réel}{90}{section*.116}%
+\contentsline {paragraph}{Ontologie pour les tradipraticiens (\textit {bone-setters}) en Afrique de l'Ouest (2024)}{14}{paragraph*.50}%
+\contentsline {subsubsection}{Inventaires et structuration de données ethnobotaniques au Burkina Faso}{14}{subsubsection*.51}%
+\contentsline {paragraph}{L'Herbier National des Plantes Médicinales du Burkina Faso (projet « Herbier avec chimiothèque »)}{15}{paragraph*.52}%
+\contentsline {subsubsection}{Synthèse comparative des ontologies existantes}{15}{subsubsection*.53}%
+\contentsline {subsection}{\numberline {I.4.2}Systèmes intelligents d'accès aux connaissances}{16}{subsection.1.4.2}%
+\contentsline {paragraph}{Plateformes de données sur les plantes médicinales africaines}{16}{paragraph*.54}%
+\contentsline {paragraph}{African Plant Database}{17}{paragraph*.55}%
+\contentsline {paragraph}{PROTA4U}{17}{paragraph*.56}%
+\contentsline {paragraph}{Pharmacopée de l'Organisation ouest-africaine de la santé}{17}{paragraph*.57}%
+\contentsline {paragraph}{Base de l'Herbier national des plantes médicinales}{17}{paragraph*.58}%
+\contentsline {paragraph}{Synthèse sur les plateformes existantes}{17}{paragraph*.59}%
+\contentsline {paragraph}{Systèmes RAG spécialisés}{18}{paragraph*.60}%
+\contentsline {paragraph}{Modèles de langue pour l'extraction et l'interrogation de graphes}{18}{paragraph*.61}%
+\contentsline {paragraph}{Synthèse des travaux sur les modèles de langue}{18}{paragraph*.62}%
+\contentsline {subsection}{\numberline {I.4.3}Positionnement de notre recherche}{19}{subsection.1.4.3}%
+\contentsline {chapter}{\numberline {II}Matériel et méthodologie}{21}{chapter.2}%
+\contentsline {section}{\numberline {II.1}Matériel}{21}{section.2.1}%
+\contentsline {subsection}{\numberline {II.1.1}Corpus documentaire}{21}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {II.1.2}Ontologies candidates}{22}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {II.1.3}Outils et environnement technique}{23}{subsection.2.1.3}%
+\contentsline {subsubsection}{Modèles de langage}{23}{subsubsection*.65}%
+\contentsline {subsubsection}{Plateforme d'exécution : Google Colab}{24}{subsubsection*.66}%
+\contentsline {subsubsection}{Base de connaissances : Neo4j Desktop}{24}{subsubsection*.67}%
+\contentsline {subsubsection}{Orchestration RAG : LangChain}{24}{subsubsection*.68}%
+\contentsline {subsubsection}{Interface web : Streamlit}{25}{subsubsection*.69}%
+\contentsline {subsubsection}{Bibliothèques Python}{25}{subsubsection*.70}%
+\contentsline {subsubsection}{Dispositif expérimental}{25}{subsubsection*.71}%
+\contentsline {subsection}{\numberline {II.1.4}Synthèse du matériel}{26}{subsection.2.1.4}%
+\contentsline {section}{\numberline {II.2}Méthodologie}{27}{section.2.2}%
+\contentsline {subsection}{\numberline {II.2.1}Phase 1 : Constitution du corpus}{28}{subsection.2.2.1}%
+\contentsline {subsubsection}{Recherche des ontologies}{28}{subsubsection*.72}%
+\contentsline {subsubsection}{Recherche des documents scientifiques}{28}{subsubsection*.73}%
+\contentsline {subsection}{\numberline {II.2.2}Phase 2a : Étude comparative des ontologies}{29}{subsection.2.2.2}%
+\contentsline {subsubsection}{Définition de la grille de critères}{29}{subsubsection*.74}%
+\contentsline {subsubsection}{Notation des ontologies}{30}{subsubsection*.75}%
+\contentsline {subsubsection}{Sélection de l'ontologie}{30}{subsubsection*.76}%
+\contentsline {subsection}{\numberline {II.2.3}Phase 3a : Adaptation du modèle conceptuel}{30}{subsection.2.2.3}%
+\contentsline {subsubsection}{Analyse des concepts existants}{31}{subsubsection*.77}%
+\contentsline {subsubsection}{Ajout de classes}{31}{subsubsection*.78}%
+\contentsline {subsubsection}{Ajout de propriétés}{31}{subsubsection*.79}%
+\contentsline {subsubsection}{Modification de relations}{32}{subsubsection*.80}%
+\contentsline {subsubsection}{Lien avec le volet modèle de données}{32}{subsubsection*.81}%
+\contentsline {subsection}{\numberline {II.2.4}Phase 2b : Sélection des documents}{32}{subsection.2.2.4}%
+\contentsline {subsubsection}{Critères d'inclusion}{32}{subsubsection*.82}%
+\contentsline {subsubsection}{Application des critères et organisation du corpus}{32}{subsubsection*.83}%
+\contentsline {subsection}{\numberline {II.2.5}Phase 3b : Extraction des connaissances par modèle de langue}{33}{subsection.2.2.5}%
+\contentsline {subsubsection}{Conception des prompts d'extraction}{33}{subsubsection*.84}%
+\contentsline {subsubsection}{Exécution de l'extraction}{33}{subsubsection*.85}%
+\contentsline {subsubsection}{Contrôle de la qualité des extractions}{33}{subsubsection*.86}%
+\contentsline {subsection}{\numberline {II.2.6}Phase 4 : Peuplement de l'ontologie et construction de la base graphe}{33}{subsection.2.2.6}%
+\contentsline {subsubsection}{Structuration des données et peuplement de l'ontologie}{34}{subsubsection*.87}%
+\contentsline {subsubsection}{Import et ajustement du modèle dans le graphe}{34}{subsubsection*.88}%
+\contentsline {subsubsection}{Import des données}{34}{subsubsection*.89}%
+\contentsline {subsubsection}{Requêtes de test}{34}{subsubsection*.90}%
+\contentsline {subsection}{\numberline {II.2.7}Phase 5 : Dispositif numérique : système RAG et application web}{34}{subsection.2.2.7}%
+\contentsline {subsubsection}{Architecture et intégration des composants}{34}{subsubsection*.91}%
+\contentsline {subsubsection}{Développement de l'application web}{35}{subsubsection*.92}%
+\contentsline {subsubsection}{Tests et validation}{35}{subsubsection*.93}%
+\contentsline {subsection}{\numberline {II.2.8}Phase 6 : Évaluation}{35}{subsection.2.2.8}%
+\contentsline {subsubsection}{Évaluation de l'ontologie}{35}{subsubsection*.94}%
+\contentsline {subsubsection}{Évaluation du système RAG}{35}{subsubsection*.95}%
+\contentsline {subsubsection}{Évaluation de l'application web}{36}{subsubsection*.96}%
+\contentsline {subsubsection}{Ajustements}{36}{subsubsection*.97}%
+\contentsline {subsection}{\numberline {II.2.9}Synthèse des phases}{37}{subsection.2.2.9}%
+\contentsline {chapter}{\numberline {III}Conception du système}{38}{chapter.3}%
+\contentsline {section}{\numberline {III.1}Ontologie adaptée et enrichie}{38}{section.3.1}%
+\contentsline {subsection}{\numberline {III.1.1}Vue d'ensemble du modèle}{38}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {III.1.2}Classes ajoutées}{43}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {III.1.3}Propriétés ajoutées}{43}{subsection.3.1.3}%
+\contentsline {subsection}{\numberline {III.1.4}Relations ajoutées}{45}{subsection.3.1.4}%
+\contentsline {subsection}{\numberline {III.1.5}Diagramme de classes}{47}{subsection.3.1.5}%
+\contentsline {section}{\numberline {III.2}Base de connaissances orientée graphe}{48}{section.3.2}%
+\contentsline {section}{\numberline {III.3}Système RAG d'accès aux connaissances}{48}{section.3.3}%
+\contentsline {section}{\numberline {III.4}Architecture de l'application web}{52}{section.3.4}%
+\contentsline {chapter}{\numberline {IV}Implémentation, résultats et discussion}{57}{chapter.4}%
+\contentsline {section}{\numberline {IV.1}Implémentation du système}{57}{section.4.1}%
+\contentsline {subsection}{\numberline {IV.1.1}Extraction assistée des connaissances}{57}{subsection.4.1.1}%
+\contentsline {subsubsection}{Environnement d'extraction}{57}{subsubsection*.102}%
+\contentsline {subsubsection}{Le prompt d'extraction}{57}{subsubsection*.103}%
+\contentsline {subsubsection}{Format de sortie}{58}{subsubsection*.104}%
+\contentsline {subsubsection}{Déroulement et contrôle}{59}{subsubsection*.105}%
+\contentsline {subsection}{\numberline {IV.1.2}Import et peuplement}{59}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {IV.1.3}Interrogation de la base}{61}{subsection.4.1.3}%
+\contentsline {subsection}{\numberline {IV.1.4}Câblage du système RAG}{62}{subsection.4.1.4}%
+\contentsline {subsection}{\numberline {IV.1.5}Traçabilité des réponses}{62}{subsection.4.1.5}%
+\contentsline {subsection}{\numberline {IV.1.6}Fonctionnalités de l'application}{62}{subsection.4.1.6}%
+\contentsline {subsection}{\numberline {IV.1.7}Gestion de session et déploiement}{63}{subsection.4.1.7}%
+\contentsline {section}{\numberline {IV.2}Évaluation de l'ontologie}{65}{section.4.2}%
+\contentsline {subsection}{\numberline {IV.2.1}Couverture}{65}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {IV.2.2}Cohérence}{65}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {IV.2.3}Traçabilité}{66}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {IV.2.4}Extensibilité}{66}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {IV.2.5}Synthèse de l'évaluation de l'ontologie}{67}{subsection.4.2.5}%
+\contentsline {section}{\numberline {IV.3}Évaluation du système RAG}{67}{section.4.3}%
+\contentsline {subsection}{\numberline {IV.3.1}Construction du jeu d'évaluation}{67}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {IV.3.2}Résultats quantitatifs}{68}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {IV.3.3}Analyse des échecs de la première version}{69}{subsection.4.3.3}%
+\contentsline {subsection}{\numberline {IV.3.4}Volumes d'interrogation de la base}{70}{subsection.4.3.4}%
+\contentsline {subsection}{\numberline {IV.3.5}Observations qualitatives}{70}{subsection.4.3.5}%
+\contentsline {section}{\numberline {IV.4}Évaluation de l'application web}{71}{section.4.4}%
+\contentsline {section}{\numberline {IV.5}Discussion}{71}{section.4.5}%
+\contentsline {subsection}{\numberline {IV.5.1}Confrontation aux questions et aux hypothèses}{71}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {IV.5.2}Confrontation aux systèmes existants}{72}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {IV.5.3}Limites}{72}{subsection.4.5.3}%
+\contentsline {subsection}{\numberline {IV.5.4}Pistes de travail}{72}{subsection.4.5.4}%
+\contentsline {chapter}{Conclusion générale}{74}{chapter*.107}%
+\contentsline {chapter}{Bibliographie}{76}{section*.108}%
+\contentsline {chapter}{Annexes}{81}{chapter*.110}%
+\contentsline {section}{Annexe A1 : Questions de l'évaluation du système RAG}{81}{section*.111}%
+\contentsline {section}{Annexe A2 : Cas d'utilisation et déploiement de l'application}{83}{section*.112}%
+\contentsline {section}{Annexe A3 : Écrans de l'application}{85}{section*.113}%
+\contentsline {section}{Annexe A4 : Planning prévisionnel et déroulement réel}{88}{section*.114}%

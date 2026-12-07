@@ -150,6 +150,14 @@ Exemple construit avec les faits du chapitre I (`chapters/chapter1.tex`, §ontoM
 - Listes `itemize` avec `[label={$\bullet$}, leftmargin=1cm]` comme dans le reste du texte ; une puce = une phrase complète terminée par « ; », la dernière par « . ».
 - Ne touche pas aux `\label`, `\ref` et clés `\cite` existants sauf demande.
 
+## Figures draw.io
+
+Les schémas du mémoire sont faits avec draw.io. Leur source `.drawio` et leur PNG sont tous deux dans `images/`.
+
+- **La grille de fond de draw.io fait partie du style des figures.** L'auteur y tient, et elle donne leur unité visuelle aux schémas. Ne livre jamais une figure sur fond blanc uni.
+- **Modifie la source `.drawio`, puis fais réexporter le PNG par l'auteur.** Le diagramme et l'image doivent toujours correspondre.
+- **L'export se fait dans l'application draw.io**, par Fichier > Exporter en > PNG, avec la case « Grille » cochée. N'exporte pas en ligne de commande, car ce mode donne un fond blanc uni.
+
 ## Français : fautes fréquentes à corriger
 
 Relevées dans les mémoires modèles et typiques du registre :

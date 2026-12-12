@@ -1,0 +1,111 @@
+# ============================================================================
+# ontoMEDTRAD-conserve — ONTOLOGIE CONSERVÉE (étape 2, section III.1.1)
+# ----------------------------------------------------------------------------
+# Réutilisation partielle d'ontoMEDTRAD (Kouamé, 2018) : seuls les concepts du
+# périmètre de l'étude sont conservés. Aucune instance n'est reprise (les 789
+# individus d'origine relèvent d'un autre contexte ; la base de connaissances
+# orientée graphe est peuplée à partir de la littérature scientifique).
+#
+# Cette étape correspond à l'« ontologie conservée » : uniquement les concepts
+# retenus du modèle d'origine, SANS les ajouts du contexte burkinabè.
+# L'étape suivante (« ontologie adaptée ») est décrite dans
+# ontoMEDTRAD-adapte.ttl (= ce fichier + les classes et propriétés ajoutées).
+#
+# MODULES ÉCARTÉS (hors périmètre) :
+#   * iconisation (ontoICONE : Forme, Silhouette, Couleur, Pennation...) ;
+#   * pratique de la médecine traditionnelle (praticiens PMT, professions,
+#     expériences, centres, matériel) ;
+#   * suivi clinique du patient (Patient, état, anamnèse, examen clinique) ;
+#   * indices diagnostiques (Signe, Symptôme) ;
+#   * dimension linguistique portée comme classe (Langues, LangueLocales,
+#     LangueOfficielle) — reprise par les noms vernaculaires dans l'adaptée ;
+#   * divers non exploités (Glossaire, Croyance, LoiCadreMT, Excipient...).
+#
+# Source : KOUAME Appoh, « Système de gestion de la médecine traditionnelle
+# dans une plateforme web social et sémantique : une approche basée sur une
+# ontologie visuelle », thèse de doctorat, Université Gaston Berger de
+# Saint-Louis (Sénégal), 14 avril 2018 (HAL : tel-01842116).
+# ============================================================================
+
+@prefix :        <http://www.semanticweb.org/ontologies/2015/11/OntoMedTrad.owl#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# ============================================================================
+# En-tête de l'ontologie
+# ============================================================================
+<http://www.semanticweb.org/ontologies/2015/11/ontoMEDTRAD-conserve.owl>
+    a owl:Ontology ;
+    dcterms:title "ontoMEDTRAD — ontologie conservée (concepts retenus)"@fr ;
+    dcterms:description "Réutilisation partielle d'ontoMEDTRAD (Kouamé, 2018) : concepts du périmètre de l'étude conservés, modules hors périmètre (iconisation, clinique, praticiens, langues) écartés. Instances non reprises."@fr ;
+    dcterms:source "KOUAME Appoh, thèse de doctorat, Université Gaston Berger de Saint-Louis, 14 avril 2018 (HAL : tel-01842116)" ;
+    owl:versionInfo "2.0 — ontologie conservée, 2026-10-11" .
+
+# ============================================================================
+# CLASSES CONSERVÉES — plantes : types, taxonomie et parties de plante
+# ============================================================================
+:Plante a owl:Class ; rdfs:label "Plante"@fr ; rdfs:comment "Conservée : ressource médicinale d'intérêt pour l'étude."@fr .
+:Arbre a owl:Class ; rdfs:subClassOf :Plante ; rdfs:label "Arbre"@fr .
+:Arbuste a owl:Class ; rdfs:subClassOf :Plante ; rdfs:label "Arbuste"@fr .
+:Palme a owl:Class ; rdfs:subClassOf :Plante ; rdfs:label "Palme"@fr .
+:Herbe a owl:Class ; rdfs:subClassOf :Plante ; rdfs:label "Herbe"@fr .
+:Liane a owl:Class ; rdfs:subClassOf :Plante ; rdfs:label "Liane"@fr .
+
+:FamillePlante a owl:Class ; rdfs:label "Famille de plante"@fr .
+:GenrePlante a owl:Class ; rdfs:label "Genre de plante"@fr .
+:OrdrePlante a owl:Class ; rdfs:label "Ordre de plante"@fr .
+
+:PartieDePlante a owl:Class ; rdfs:label "Partie de plante"@fr .
+:Feuille a owl:Class ; rdfs:subClassOf :PartieDePlante ; rdfs:label "Feuille"@fr .
+:Fruit a owl:Class ; rdfs:subClassOf :PartieDePlante ; rdfs:label "Fruit"@fr .
+:Fleur a owl:Class ; rdfs:subClassOf :PartieDePlante ; rdfs:label "Fleur"@fr .
+:Racine a owl:Class ; rdfs:subClassOf :PartieDePlante ; rdfs:label "Racine"@fr .
+:Tronc a owl:Class ; rdfs:subClassOf :PartieDePlante ; rdfs:label "Tronc"@fr .
+:EcorceDeTronc a owl:Class ; rdfs:subClassOf :PartieDePlante ; rdfs:label "Écorce de tronc"@fr .
+:EcorceDeRacine a owl:Class ; rdfs:subClassOf :PartieDePlante ; rdfs:label "Écorce de racine"@fr .
+:Seve a owl:Class ; rdfs:subClassOf :PartieDePlante ; rdfs:label "Sève"@fr .
+:PlanteEntiere a owl:Class ; rdfs:subClassOf :PartieDePlante ; rdfs:label "Plante entière"@fr .
+
+# ============================================================================
+# CLASSES CONSERVÉES — maladies (CIM-10), préparation, localisation, sources
+# ============================================================================
+:Maladie a owl:Class ; rdfs:label "Maladie"@fr ; rdfs:comment "Conservée : les catégories CIM-10 servent de socle."@fr .
+:CategorieMaladieCIM10 a owl:Class ; rdfs:subClassOf :Maladie ; rdfs:label "Catégorie de maladie CIM-10"@fr .
+:TypeMaladieCIM10 a owl:Class ; rdfs:subClassOf :Maladie ; rdfs:label "Type de maladie CIM-10"@fr .
+
+:ModeDePreparation a owl:Class ; rdfs:label "Mode de préparation"@fr .
+:ModeDePreparatRecetPlante a owl:Class ; rdfs:subClassOf :ModeDePreparation ; rdfs:label "Mode de préparation de recette à base de plante"@fr .
+:Sechage a owl:Class ; rdfs:subClassOf :ModeDePreparation ; rdfs:label "Séchage"@fr .
+
+:Localite a owl:Class ; rdfs:label "Localité"@fr .
+:Pays a owl:Class ; rdfs:subClassOf :Localite ; rdfs:label "Pays"@fr .
+:Region a owl:Class ; rdfs:subClassOf :Localite ; rdfs:label "Région"@fr .
+
+:ReferenceScientifique a owl:Class ; rdfs:label "Référence scientifique"@fr .
+
+# ============================================================================
+# PROPRIÉTÉS OBJET CONSERVÉES
+# ============================================================================
+:aPourFamillePlante a owl:ObjectProperty ; rdfs:label "a pour famille de plante"@fr ; rdfs:domain :Plante ; rdfs:range :FamillePlante .
+:aPourGenrePlante a owl:ObjectProperty ; rdfs:label "a pour genre de plante"@fr ; rdfs:domain :Plante ; rdfs:range :GenrePlante .
+:aPourHabitatLocalite a owl:ObjectProperty ; rdfs:label "a pour habitat localité"@fr ; rdfs:domain :Plante ; rdfs:range :Localite .
+:aPourCategoriMaladie a owl:ObjectProperty ; rdfs:label "a pour catégorie de maladie"@fr ; rdfs:domain :Maladie ; rdfs:range :CategorieMaladieCIM10 .
+:aEtreLocalitedePays a owl:ObjectProperty ; rdfs:label "être localité de pays"@fr ; rdfs:domain :Localite ; rdfs:range :Pays .
+
+# ============================================================================
+# PROPRIÉTÉS DE DONNÉES CONSERVÉES
+# ============================================================================
+:aPourNomScientifique a owl:DatatypeProperty ; rdfs:label "a pour nom scientifique"@fr ; rdfs:domain :Plante ; rdfs:range xsd:string .
+:aPourNomBotanique a owl:DatatypeProperty ; rdfs:label "a pour nom botanique"@fr ; rdfs:domain :Plante ; rdfs:range xsd:string .
+:aPourSynonymePlante a owl:DatatypeProperty ; rdfs:label "a pour synonyme (plante)"@fr ; rdfs:domain :Plante ; rdfs:range xsd:string .
+:aPourNomEnLangueOfficelle a owl:DatatypeProperty ; rdfs:label "a pour nom en langue officielle"@fr ; rdfs:domain :Plante ; rdfs:range xsd:string .
+:aCoordoneesGPS a owl:DatatypeProperty ; rdfs:label "a pour coordonnées GPS"@fr ; rdfs:domain :Localite ; rdfs:range xsd:string .
+
+# ============================================================================
+# INDIVIDUS — non inclus (aucune instance reprise ; le graphe Neo4j est peuplé
+# à partir de la littérature scientifique sur les plantes médicinales du
+# Burkina Faso).
+# ============================================================================

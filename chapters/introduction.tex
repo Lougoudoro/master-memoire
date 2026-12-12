@@ -1,169 +1,117 @@
+\phantomsection
+\section*{Contexte et justification du sujet}
+\addcontentsline{toc}{section}{Contexte et justification du sujet}
+Au Burkina Faso, les plantes médicinales occupent une place centrale dans les pratiques de santé. L'Organisation mondiale de la santé rappelle que la médecine traditionnelle demeure, pour une large part des populations des pays en développement, le premier recours de soins \cite{who2013strategy}. Dans le pays, elle assure les soins primaires de près de 80\,\% de la population \cite{ares2018medecine}. Une population majoritairement rurale y dépend fortement des produits végétaux locaux pour se soigner \cite{zizka_traditional_2015}. Cette importance est reconnue au niveau national. Le CNRST porte, avec des universités, un projet d'herbier national dédié aux plantes médicinales, couplé à une chimiothèque de marqueurs chimiques \cite{burkinaherbiermed}. Ces plantes font par ailleurs l'objet de nombreux travaux scientifiques \cite{ouedraogo_revue_2024}, qui portent sur leur identification, leurs usages, leurs propriétés pharmacologiques et leur toxicité.
 
-\section{Contexte et justification du sujet}
+Ce qui manque n'est donc pas le savoir, mais un moyen de le réunir. Une enquête ethnobotanique paraît dans une revue, un test de toxicité dans une thèse, un inventaire dans un rapport de projet \cite{zizka_traditional_2015}. Chaque auteur nomme à sa façon les plantes et les maladies. Une même espèce figure ainsi sous son nom latin dans un article et sous un nom mooré dans un autre. Comparer deux études devient un travail de recoupement. Pour savoir quelles plantes sont citées contre le paludisme, et qui l'affirme, il faut aujourd'hui ouvrir les documents un à un.
 
+Cette dispersion fait perdre du temps au chercheur, qui refait parfois une recherche déjà menée ailleurs. Prenons \textit{Lannea microcarpa} contre la diarrhée. Ky et al. y voient une décoction de racine, Zerbo et al. une macération de feuilles \cite{ky_medicinal_2009,zerbo_contribution_2008}. Un étudiant qui tombe sur l'une sans l'autre n'a qu'une partie du savoir publié. Le tradipraticien, lui, voit rarement ses recettes confrontées aux mesures des laboratoires. Plusieurs plantes deviennent en outre toxiques à forte dose \cite{nacoulma1996}, et une dose mal recopiée d'un document à l'autre peut nuire. C'est pourquoi nous gardons, pour chaque information, le lien vers la page qui la rapporte.
 
-Au Burkina Faso, les plantes médicinales occupent une place importante dans les pratiques de santé. Elles font l'objet de nombreux travaux scientifiques. Ces travaux portent sur leur identification, leurs usages, leurs propriétés pharmacologiques et leur toxicité.
+Une ontologie règle une partie de ce problème. En fixant le sens des concepts d'un domaine et les liens qui les unissent, elles rendent les connaissances partageables et interrogeables par une machine \cite{studer1998knowledge}. Nous n'en construisons pas une de zéro. Nous partons d'un modèle publié sur les plantes médicinales, ajusté au Burkina Faso puis rempli avec les faits tirés de la littérature. Un modèle de langue sert ensuite d'intermédiaire avec l'utilisateur. Il traduit une question posée en français courant en requête sur la base, puis rédige la réponse en citant ses sources.
 
-Cependant, les connaissances disponibles sont dispersées dans la littérature scientifique. Elles se trouvent dans des articles, des thèses, des mémoires et des rapports de recherche\cite{ouedraogo_revue_2024}. Elles sont aussi présentes dans des inventaires ethnobotaniques et des plateformes numériques. Ces documents utilisent souvent des terminologies différentes. Une même plante peut être désignée par plusieurs synonymes ou noms vernaculaires.
+\phantomsection
+\section*{Problématique de la recherche}
+\addcontentsline{toc}{section}{Problématique de la recherche}
 
-Cette dispersion rend l'accès aux connaissances plus difficile. Elle limite la comparaison des résultats entre les études. Elle rend difficile la recherche d'informations sur une plante, une pathologie ou une recette donnée. Enfin, elle rend difficile le suivi de la source scientifique qui soutient une information.
+Les connaissances scientifiques sur les plantes médicinales du Burkina Faso sont abondantes \cite{ouedraogo_revue_2024}. Elles proviennent de sources variées, comme les articles, les thèses, les mémoires et les rapports de recherche \cite{zizka_traditional_2015}. Leur exploitation pose toutefois problème. Les ontologies peuvent aider à les structurer \cite{shojaee-mend_development_2019}. Comme aucune ontologie ne répond nécessairement aux besoins du contexte burkinabè, nous comparons les modèles disponibles et retenons celui qui convient le mieux à l'étude.
 
-Les ontologies peuvent structurer ces connaissances. Elles permettent de représenter les concepts d'un domaine et les relations entre ces concepts. Elles facilitent aussi l'interopérabilité et l'interrogation des connaissances\cite{zerbo_plantes_2011}.
-
-Notre travail s'inscrit dans cette perspective. Il ne consiste pas à construire une ontologie entièrement nouvelle. Nous partirons d'une ontologie existante consacrée aux plantes médicinales. Nous chercherons à l'adapter au contexte du Burkina Faso et à l'enrichir avec des connaissances issues de la littérature scientifique. L'intelligence artificielle sera utilisée pour faciliter l'accès aux connaissances. Elle pourra notamment aider à interpréter les requêtes formulées en langage naturel et à retrouver les informations pertinentes dans la base de connaissances. Une application web sera développée pour permettre aux utilisateurs de consulter ces informations de manière simple et intelligente. Les réponses devront rester liées aux sources scientifiques utilisées.
-
-Ainsi, notre recherche vise à rapprocher trois éléments : une ontologie existante, les connaissances scientifiques sur les plantes médicinales du Burkina Faso et des mécanismes d'accès intelligent fondés sur l'intelligence artificielle.
-
-\section{Problématique de la recherche}
-
-Les connaissances scientifiques sur les plantes médicinales du Burkina Faso sont abondantes. Elles restent cependant difficiles à exploiter de manière intégrée. Elles sont réparties dans des documents de nature et de structure différentes. Cette dispersion limite leur consultation et leur comparaison.
-
-Les systèmes fondés sur des ontologies peuvent répondre à ce problème. Toutefois, toutes les ontologies existantes ne répondent pas nécessairement aux besoins du contexte burkinabè. Il est donc nécessaire d'identifier les modèles disponibles et d'étudier leur pertinence avant d'en sélectionner un.
-
-Un défi concerne l'accès aux connaissances. Une base structurée peut être riche mais peu compréhensible. L'intelligence artificielle peut faciliter cet accès. Elle peut permettre de formuler des requêtes en langage naturel, de rechercher les informations pertinentes et de présenter les résultats de manière plus accessible.
-
-Notre étude cherchera donc à relier trois dimensions. La première concerne les connaissances issues de la littérature scientifique. La deuxième concerne leur organisation dans une ontologie adaptée et enrichie. La troisième concerne leur exploitation par l'intelligence artificielle au moyen d'une application web. Nous formulons ainsi la question principale suivante :
+L'accès constitue une seconde difficulté, car une base structurée peut être riche sans être compréhensible. L'intelligence artificielle pourrait contribuer à réduire cet écart \cite{neha_retrieval-augmented_2025}. Nous étudions donc les connaissances issues de la littérature scientifique, leur organisation dans une ontologie adaptée et leur exploitation dans une solution numérique. Notre question principale est la suivante :
 
 \begin{quote}
-\textit{Comment sélectionner, adapter et enrichir une ontologie existante à partir de la littérature sur les plantes médicinales du Burkina Faso, puis l'exploiter avec l'IA et une application web pour faciliter un accès intelligent, traçable et responsable ?}
+\textit{Comment réajuster une ontologie existante à partir de la littérature scientifique sur les plantes médicinales du Burkina Faso, puis permettre son interrogation par l'intelligence artificielle afin d'obtenir, en langage naturel, des réponses pertinentes et traçables jusqu'aux sources ?}
 \end{quote}
 
-Pour préciser cette question principale, nous retenons les questions spécifiques suivantes :
+Trois questions spécifiques, notées QR1 à QR3, guident notre étude :
 
-\begin{itemize}
-	\item Quelles ontologies existantes peuvent représenter les connaissances relatives aux plantes médicinales et à leurs usages ?
-	\item Quels critères permettent de comparer ces ontologies et de sélectionner celle qui est la plus pertinente pour notre étude ?
-	\item Quelles adaptations sont nécessaires pour prendre en compte les connaissances scientifiques relatives aux plantes médicinales du Burkina Faso ?
-	\item Quelles connaissances issues de la littérature scientifique peuvent être intégrées pour enrichir l'ontologie sélectionnée ?
-	\item Comment garantir la traçabilité des connaissances intégrées et leur rattachement aux sources scientifiques ?
-	\item Comment exploiter l'ontologie adaptée et enrichie avec l'intelligence artificielle pour faciliter l'accès aux connaissances ?
-	\item Comment concevoir une application web permettant de consulter les connaissances documentées sur les plantes médicinales du Burkina Faso ?
+\begin{itemize}[label={}, leftmargin=0.5cm]
+\item \textbf{QR1.} Quelle ontologie existante convient le mieux pour représenter les connaissances sur les plantes médicinales du Burkina Faso, et quels réajustements faut-il lui apporter ?
+\item \textbf{QR2.} Dans quelle mesure l'intelligence artificielle peut-elle aider à extraire de la littérature scientifique des connaissances fidèles aux documents et rattachées à leurs sources ?
+\item \textbf{QR3.} Dans quelle mesure une solution numérique interrogeable en langage naturel facilite-t-elle l'accès à ces connaissances pour les chercheurs, les étudiants,les tradipraticiens et la communauté ?
 \end{itemize}
 
-\section{Objectif général et objectifs spécifiques}
+\phantomsection
+\section*{Objectifs de la recherche}
+\addcontentsline{toc}{section}{Objectifs de la recherche}
 
-La problématique ainsi posée permet de définir l'objectif général et les objectifs spécifiques de notre recherche.
+Notre objectif général est de réajuster une ontologie représentative pour structurer les connaissances issues de la littérature scientifique sur les plantes médicinales du Burkina Faso. Il s'agit ensuite d'exploiter ces connaissances au moyen de l'intelligence artificielle et d'une solution numérique, afin d'en faciliter l'accès et la diffusion. Trois objectifs spécifiques, notés OS1 à OS3, répondent chacun à la question de même rang :
 
-\subsection{Objectif général}
-
-Notre objectif général est d'adapter et d'enrichir une ontologie existante afin de représenter les connaissances issues de la littérature scientifique sur les plantes médicinales du Burkina Faso, puis d'exploiter ces connaissances par l'intelligence artificielle au moyen d'une application web pour faciliter leur accès et leur diffusion.
-
-\subsection{Objectifs spécifiques}
-
-\begin{itemize}
-	\item Identifier les ontologies existantes pouvant représenter les connaissances sur les plantes médicinales.
-	\item Définir des critères de comparaison adaptés à notre domaine d'étude.
-	\item Comparer les ontologies identifiées et sélectionner celle qui nous semble la plus pertinente.
-	\item Adapter l'ontologie sélectionnée au contexte des plantes médicinales du Burkina Faso.
-	\item Enrichir l'ontologie à partir de connaissances issues de la littérature scientifique.
-	\item Associer les connaissances aux sources scientifiques afin d'assurer leur traçabilité.
-	\item Construire une base de connaissances à partir de l'ontologie adaptée et enrichie.
-	\item Mettre en place une approche d'intelligence artificielle permettant d'exploiter cette base de connaissances.
-	\item Développer une application web permettant la recherche, la consultation et la compréhension des connaissances documentées.
+\begin{itemize}[label={}, leftmargin=0.5cm]
+\item \textbf{OS1.} Sélectionner, par une étude comparative, l'ontologie la plus adaptée au contexte burkinabè, puis réajuster son modèle conceptuel.
+\item \textbf{OS2.} Peupler l'ontologie à partir des publications scientifiques, en s'aidant de l'intelligence artificielle, et rattacher chaque fait extrait au document qui le rapporte.
+\item \textbf{OS3.} Développer une solution numérique permettant d'interroger ces connaissances en langage naturel, puis évaluer la qualité de ses réponses.
 \end{itemize}
 
-\section{Hypothèses de recherche}
+\phantomsection
+\section*{Hypothèses de recherche}
+\addcontentsline{toc}{section}{Hypothèses de recherche}
 
-Pour répondre aux questions de recherche et atteindre les objectifs fixés, notre étude repose sur les hypothèses suivantes :
+Nous formulons trois hypothèses, une par question. La première porte sur le choix et le réajustement de l'ontologie, la deuxième sur l'extraction des connaissances et la troisième sur leur accès. Le chapitre \ref{chap:resultats_discussion} et la conclusion les confrontent aux résultats.
 
-\begin{enumerate}
-	\item \textbf{Hypothèse 1 :} Une étude comparative des ontologies existantes permettra d'identifier un modèle pertinent pour représenter les connaissances sur les plantes médicinales du Burkina Faso.
-	
-	\item \textbf{Hypothèse 2 :} L'adaptation et l'enrichissement de l'ontologie sélectionnée permettront de mieux représenter les connaissances documentées dans la littérature scientifique des plantes médicinales du Burkina Faso.
-	
-	\item \textbf{Hypothèse 3 :} L'association des connaissances à leurs sources scientifiques permettra d'améliorer leur traçabilité et leur fiabilité.
-	
-	\item \textbf{Hypothèse 4 :} L'exploitation de l'ontologie adaptée et enrichie par l'intelligence artificielle permettra de faciliter la recherche et la compréhension des connaissances.
-	
-	\item \textbf{Hypothèse 5 :} Une application web intégrant l'intelligence artificielle permettra de mieux vulgariser et diffuser les connaissances scientifiques documentées sur les plantes médicinales du Burkina Faso.
-\end{enumerate}
+\begin{itemize}[label={}, leftmargin=0.5cm]
+\item \textbf{Hypothèse 1 :} Une revue méthodique des ontologies existantes permet de sélectionner un modèle qui, après réajustement, représente les connaissances sur les plantes médicinales du Burkina Faso.
 
-\section{Démarche méthodologique adoptée}
+\item \textbf{Hypothèse 2 :} L'intelligence artificielle, associée à une vérification manuelle, permet d'extraire de la littérature scientifique des connaissances fidèles aux documents et traçables jusqu'à leurs sources.
 
-Pour répondre à notre problématique, nous adopterons une démarche progressive. Elle combinera la revue de littérature, l'étude comparative des ontologies, l'ingénierie des connaissances, l'intelligence artificielle et le développement logiciel. La validation sera réalisée à plusieurs étapes.
-
-\subsection*{Phase 1 : Constitution du corpus scientifique}
-
-Nous constituerons un corpus de documents scientifiques portant sur les plantes médicinales du Burkina Faso. Les sources pourront comprendre des articles scientifiques, des thèses, des mémoires et des rapports de recherche. Nous définirons des critères d'inclusion et d'exclusion. Nous vérifierons notamment la pertinence du document, l'identification de la plante et la disponibilité d'une référence scientifique. Les informations retenues seront conservées avec leur provenance. Cette phase permettra de disposer d'un corpus fiable. Elle constituera la base documentaire de notre étude.
-
-\subsection*{Phase 2 : Identification et étude comparative des ontologies}
-
-Nous rechercherons des ontologies existantes dans le domaine des plantes, de la médecine traditionnelle, de la pharmacologie ou de domaines proches. Nous analyserons leur structure, leur couverture et leurs possibilités de réutilisation. Nous définirons une grille de comparaison. Les critères pourront porter sur la couverture du domaine, les classes, les propriétés, la richesse sémantique, l'interopérabilité, la documentation, la disponibilité et la possibilité d'adaptation. Nous comparerons les ontologies selon cette grille. Le choix final ne sera pas fixé à l'avance. Nous retiendrons l'ontologie qui répondra le mieux aux besoins identifiés.
-
-\subsection*{Phase 3 : Adaptation de l'ontologie sélectionnée}
-
-Après la sélection, nous analyserons les concepts présents dans l'ontologie retenue. Nous identifierons les concepts qui peuvent être conservés, ceux qui doivent être modifiés et ceux qui doivent être ajoutés. Nous adapterons l'ontologie aux connaissances relatives aux plantes médicinales du Burkina Faso. Nous prendrons en compte les espèces, les noms scientifiques et vernaculaires, les parties utilisées, les modes de préparation, les usages médicinaux, les activités biologiques et les références scientifiques. Nous chercherons à préserver la compatibilité avec la structure initiale de l'ontologie. Les adaptations seront documentées.
-
-\subsection*{Phase 4 : Enrichissement à partir de la littérature scientifique}
-
-Nous extrairons les connaissances pertinentes du corpus scientifique. L'extraction sera assistée par l'intelligence artificielle via des prompts adressés à des modèles de langage de grande taille (LLM). Ces prompts guideront le modèle pour identifier les plantes, leurs usages, les parties utilisées, les modes de préparation et les propriétés pharmacologiques. Les résultats seront produits dans des formats structurés (JSON, CSV). Nous conserverons les références bibliographiques et, lorsque cela sera possible, la page ou la section à l'origine de chaque information. Nous distinguerons les usages rapportés dans les études ethnobotaniques des résultats issus d'études expérimentales.
-
-\subsection*{Phase 5 : Construction et interrogation de la base de connaissances}
-
-L'ontologie adaptée et enrichie servira de structure à la base de connaissances. Les données extraites seront transformées en instances correspondant aux concepts définis. La base sera implémentée sous forme de base de connaissances orientée graphe. Ce choix permet une modélisation naturelle des relations complexes entre les plantes, les usages, les propriétés et les sources. Chaque connaissance importante sera associée à une source scientifique. La base devra permettre de retrouver l'origine d'une information. L'interrogation se fera via le langage Cypher ou SPARQL, qui permetent des requêtes puissantes sur les graphes. Nous définirons des scénarios de recherche sur une plante, un usage médicinal, une partie utilisée ou une source scientifique.
-
-\subsection*{Phase 6 : Exploitation par l'intelligence artificielle et développement de l'application web}
-
-Cette phase constitue le cœur de l'objectif d'accès intelligent. L'accès sera assuré par un système RAG (\textit{Retrieval-Augmented Generation}). Ce système combine la recherche d'informations dans la base de connaissances graphe et la génération de réponses par un modèle de langage. Le RAG interprète les requêtes en langage naturel. Il interroge la base de connaissances pour retrouver les informations pertinentes. Il génère ensuite des réponses basées sur les faits retrouvés. Cette approche garantit la traçabilité des réponses, car chaque information est associée à sa source scientifique.
-
-Nous développerons une application web qui servira d'interface entre les utilisateurs et le système. L'application proposera une recherche en langage naturel. Elle présentera des fiches sur les plantes, leurs usages documentés, les parties utilisées, les modes de préparation et les références scientifiques. Les réponses resteront liées aux sources disponibles.
-
-Le système sera conçu pour la consultation des connaissances. Il ne constituera pas un outil de diagnostic médical ni un système de prescription.
-
-\subsection*{Phase 7 : Évaluation et validation}
-
-Nous évaluerons la qualité de l'ontologie adaptée et enrichie. Nous examinerons notamment sa couverture, sa cohérence et sa traçabilité. Nous évaluerons également l'accès intelligent proposé par l'application. Les critères pourront porter sur la pertinence des réponses, la fidélité aux sources, la facilité d'utilisation et la compréhension des informations. Les résultats seront comparés aux objectifs définis. Les limites du système seront identifiées afin de proposer des perspectives d'amélioration.
-
-\section{Délimitation du champ d'étude}
-
-Notre étude porte sur les plantes médicinales documentées au Burkina Faso. Elle s'intéresse aux connaissances relatives à leurs usages médicinaux et à leurs propriétés biologiques lorsqu'elles sont rapportées par des sources scientifiques.
-
-Les connaissances étudiées proviendront principalement de la littérature scientifique accessible et vérifiable. Nous ne réaliserons pas d'enquête de terrain directe dans le cadre de cette étude.
-
-Le travail portera sur la sélection d'une ontologie existante, son adaptation et son enrichissement. Le choix de l'ontologie sera effectué après une étude comparative.
-
-Sur le plan technique, le travail comprendra une base de connaissances orientée graphe, un système RAG pour l'accès intelligent et une application web. L'extraction des connaissances sera assistée par des prompts d'IA. L'intelligence artificielle sera intégrée pour faciliter l'accès aux connaissances structurées, mais ne sera pas considérée comme une source scientifique autonome. Les documents scientifiques resteront les sources de référence.
-
-Le système sera conçu comme un outil de consultation, de vulgarisation et de diffusion scientifique. Il ne remplacera pas l'avis d'un professionnel de santé et ne servira pas à établir un diagnostic ou une prescription.
-
-\section{Résultats attendus}
-
-Au terme de notre recherche, nous attendons :
-
-\begin{itemize}
-	\item La constitution d'un corpus scientifique organisé sur les plantes médicinales du Burkina Faso, avec des connaissances vérifiées et associées à leurs sources.
-	\item La réalisation d'une étude comparative des ontologies existantes afin de sélectionner celle qui nous semble la plus pertinente.
-	\item L'adaptation et l'enrichissement de cette ontologie avec les connaissances issues de la littérature scientifique.
-	\item La mise en place d'une base de connaissances graphe traçable, exploitée par le système RAG qui combine la recherche sémantique et la génération de réponses.
-	\item Le développement d'une application web permettant de rechercher, consulter et comprendre les connaissances documentées sur les plantes médicinales du Burkina Faso.
+\item \textbf{Hypothèse 3 :} Une solution numérique qui répond en langage naturel, par des réponses pertinentes et sourcées, devrait faciliter l'accès aux connaissances documentées sur ces plantes.
 \end{itemize}
 
-L'intelligence artificielle facilitera l'interprétation des requêtes et l'accès aux informations pertinentes. Les résultats proposés resteront fondés sur les données de la base et sur les références scientifiques associées.
+\phantomsection
+\section*{Démarche méthodologique adoptée}
+\addcontentsline{toc}{section}{Démarche méthodologique adoptée}
 
-\section{Contribution attendue}
+La démarche se déroule en six phases, que résume la figure \ref{fig:demarche_methodologique}. La première réunit le corpus. Le travail se divise ensuite en deux volets conduits en parallèle. D'un côté, nous choisissons une ontologie puis l'adaptons, dans le volet modèle conceptuel. De l'autre, nous trions les documents et en extrayons les connaissances, dans le volet modèle de données.Le premier volet guide le second, car les fiches d'extraction suivent le schéma du modèle adapté. Ils se rejoignent au peuplement de l'ontologie, avant l'accès en langage naturel et l'évaluation. Le chapitre \ref{chap:materiel_methodologie} détaille chaque phase et son livrable.
 
-La contribution principale de notre recherche sera de réutiliser une ontologie existante et de l'adapter au contexte des plantes médicinales du Burkina Faso. L'objectif sera de l'enrichir à partir de connaissances issues de la littérature scientifique.
+\begin{figure}[H]
+    \begin{center}
+		\includegraphics[width=0.7\textwidth]{methodologie_generale.png}
+		\caption{Démarche méthodologique adoptée}
+		\label{fig:demarche_methodologique}
+	\end{center}
+\end{figure}
 
-Sur le plan scientifique, le travail contribuera à mieux structurer des connaissances dispersées dans plusieurs publications. Il permettra aussi de conserver le lien entre les connaissances et leurs sources.
-
-Sur le plan technique, la recherche aboutira à une ontologie enrichie, une base de connaissances et un mécanisme d'accès intelligent. L'intelligence artificielle sera utilisée pour faciliter l'interrogation des connaissances via une application web.
-
-Sur le plan pratique, le système pourra aider les chercheurs, les étudiants et les autres utilisateurs autorisés à accéder plus facilement aux informations documentées. Il pourra aussi faciliter la recherche bibliographique et l'exploration des relations entre les plantes et les connaissances scientifiques associées.
-
-\section{Structuration du mémoire}
-
-Afin de présenter progressivement notre démarche, le mémoire sera organisé en cinq chapitres.
-
-\begin{itemize}
-	\item \textbf{Chapitre 1 :} Présentation de l'introduction générale. Nous y exposerons le contexte et la justification du sujet. Nous présenterons ensuite la problématique, les questions de recherche, les objectifs et les hypothèses. Nous décrirons également la démarche méthodologique, la délimitation du champ d'étude et les résultats attendus.
-	
-	\item \textbf{Chapitre 2 :} Cadre théorique et revue de littérature. Nous présenterons les notions liées aux plantes médicinales et aux connaissances scientifiques sur le Burkina Faso. Nous aborderons ensuite l'ingénierie des connaissances, les ontologies, les bases de connaissances et l'intelligence artificielle. Nous analyserons enfin les travaux connexes.
-	
-	\item \textbf{Chapitre 3 :} Matériel et méthodologie. Nous décrirons le corpus scientifique, les critères de sélection et les méthodes d'analyse. Nous présenterons les ontologies identifiées, les critères de comparaison et la méthode de sélection. Les étapes d'adaptation, d'enrichissement et de validation seront détaillées.
-	
-	\item \textbf{Chapitre 4 :} Conception et développement du système. Nous présenterons l'ontologie sélectionnée et les adaptations réalisées. Nous décrirons ensuite la base de connaissances. Enfin, nous présenterons l'intégration de l'intelligence artificielle et le développement de l'application web.
-	
-	\item \textbf{Chapitre 5 :} Résultats et discussion. Nous exposerons les résultats de l'étude comparative des ontologies. Nous présenterons l'ontologie adaptée et enrichie ainsi que la base de connaissances. Nous analyserons ensuite l'accès intelligent et les fonctionnalités de l'application web. Les limites du système seront également discutées.
+\begin{itemize}[label={$\bullet$}, leftmargin=1cm]
+\item \textbf{Phase 1.} Nous réunissons les ontologies existantes et les documents scientifiques sur les plantes médicinales du Burkina Faso.
+\item \textbf{Phases 2a et 3a, volet modèle conceptuel.} Nous comparons les ontologies candidates selon huit critères, puis adaptons le modèle retenu au contexte burkinabè.
+\item \textbf{Phases 2b et 3b, volet modèle de données.} Nous sélectionnons les documents selon des critères d'inclusion, puis en extrayons des fiches structurées et sourcées à l'aide de l'intelligence artificielle.
+\item \textbf{Phase 4.} Les fiches deviennent des individus de l'ontologie, que nous importons dans une base orientée graphe.
+\item \textbf{Phase 5.} Nous développons le système d'accès en langage naturel et la solution numérique qui présente les réponses et leurs sources.
+\item \textbf{Phase 6.} Nous évaluons l'ontologie, le système d'accès et les temps de réponse de la solution, en déclarant les ajustements apportés.
 \end{itemize}
 
-Nous terminerons par une conclusion générale. Nous rappellerons les principaux résultats. Nous montrerons dans quelle mesure les objectifs et les hypothèses ont été atteints. Nous présenterons enfin les limites et les perspectives d'amélioration.
+\phantomsection
+\section*{Délimitation du champ d'étude}
+\addcontentsline{toc}{section}{Délimitation du champ d'étude}
+
+Notre étude porte sur les plantes médicinales documentées au Burkina Faso et sur les usages et propriétés biologiques que rapportent les sources scientifiques. Nous nous appuyons sur la littérature accessible et vérifiable, sans mener d'enquête de terrain directe. Les consignes données aux outils d'intelligence artificielle facilitent l'extraction sans constituer des sources scientifiques. Nous nous référons donc aux documents eux-mêmes. Nous reprenons aussi les niveaux de preuve indiqués par les sources, sans les réévaluer. Le système sert à consulter et à diffuser ces connaissances. Il ne remplace pas l'avis d'un professionnel de santé, ne pose pas de diagnostic et n'établit pas de prescription.
+
+\phantomsection
+\section*{Résultats attendus}
+\addcontentsline{toc}{section}{Résultats attendus}
+
+Chaque objectif spécifique conduit à un résultat attendu :
+
+\begin{itemize}[label={$\bullet$}, leftmargin=1cm]
+\item pour OS1, une comparaison des ontologies existantes et un modèle conceptuel adapté au contexte burkinabè ;
+\item pour OS2, l'ontologie \textit{OntoPlantMedBF}, peuplée de connaissances reliées à leurs sources et importée dans une base interrogeable ;
+\item pour OS3, une solution numérique qui répond en langage naturel avec ses sources, et une mesure de la qualité de ses réponses.
+\end{itemize}
+
+La contribution de ce travail tient à la chaîne formée par ces trois résultats. Elle conserve le lien entre chaque information et sa source, du document scientifique à la réponse affichée. Les chercheurs, les étudiants et les autres utilisateurs peuvent ainsi consulter les informations documentées et vérifier leur origine.
+
+\phantomsection
+\section*{Structuration du mémoire}
+\addcontentsline{toc}{section}{Structuration du mémoire}
+
+Après cette introduction générale, le mémoire comprend quatre chapitres et une conclusion générale.
+
+\begin{itemize}[label={$\bullet$}, leftmargin=1cm]
+	\item \textbf{Chapitre I, Cadre théorique et revue de littérature.} Il présente les notions liées aux plantes médicinales, aux ontologies, aux bases de connaissances et à l'intelligence artificielle. Il analyse ensuite les travaux connexes et situe notre recherche par rapport à eux.
+
+	\item \textbf{Chapitre II, Matériel et méthodologie.} Il décrit le corpus, les ontologies candidates, l'environnement technique et les six phases de la démarche. Il donne la comparaison des ontologies et le protocole d'évaluation.
+
+	\item \textbf{Chapitre III, Conception du système.} Il présente l'ontologie adaptée, le modèle de la base de connaissances, la chaîne de traitement du système RAG et l'architecture de la solution numérique.
+
+	\item \textbf{Chapitre IV, Implémentation, résultats et discussion.} Il décrit la mise en œuvre, de l'extraction des connaissances à la solution numérique. Il expose ensuite les résultats de l'évaluation et discute les limites.
+
+	\item \textbf{Conclusion générale.} Elle reprend les trois hypothèses une à une, à la lumière des résultats, et propose cinq suites de travail.
+\end{itemize}

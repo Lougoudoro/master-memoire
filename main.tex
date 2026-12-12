@@ -1,23 +1,47 @@
-\documentclass[a4paper,12pt]{book}
-\usepackage[french]{babel}
+\documentclass[a4paper,12pt,openany]{book}
+\usepackage[english,french]{babel}
 \usepackage[a4paper, left=2cm, right=2cm, top=2cm, bottom=2cm]{geometry}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{array}
+\usepackage{multirow}
 \usepackage{longtable}
+\usepackage{csquotes}
 % Police Times New Roman compatible pdfLaTeX
 \usepackage{newtxtext,newtxmath}
+% \usepackage{ mathpazo}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
 \usepackage[T1]{fontenc}
 \usepackage{tabularx} % Pour des tableaux ajustables proprement
 \usepackage{booktabs} % Pour des lignes de tableau professionnelles (\toprule, \midrule, \bottomrule)
 \usepackage{enumitem} % Gestion avancée des listes
+\usepackage{pifont} % Puces décoratives des remerciements
 \usepackage{titlesec} % Personnalisation des titres de chapitres et sections
 \usepackage{setspace} % Espacement de ligne (1.5)
+\usepackage{float}
+\usepackage{microtype} % Ameliore l'interlettrage et la cesure, limite les lignes trop longues
+
+% Laisse a LaTeX un peu de jeu pour eviter les paragraphes qui debordent
+\setlength{\emergencystretch}{3em}
+
+% Avec l'interligne 1.5, la justification verticale des pages genere des
+% pages a fond gris mal reparti. \raggedbottom evite les \vbox underfull.
+\raggedbottom
+
+\usepackage[nottoc]{tocbibind} %ajoute automatiquement la liste des figures, la liste des tableaux et la bibliographie à la table des matières.
 
 %BIBLIOGRAPHIE
 \usepackage[backend=biber]{biblatex}
 \addbibresource{sanou-master.bib}
 
+% Un DOI suffit : le lien n'est affiche que pour les references sans DOI
+\AtEveryBibitem{\iffieldundef{doi}{}{\clearfield{url}\clearfield{urlyear}\clearfield{urlmonth}\clearfield{urlday}}}
+% Les codes de langue des notices (eng, en, fr) ne doivent pas s'afficher
+\AtEveryBibitem{\clearlist{language}}
+\usepackage{xurl} % Permet de couper les URL longs dans la bibliographie
 \usepackage{hyperref}
 \hypersetup{
     hidelinks % Masque tous les encadrés et retient la couleur normale du texte
@@ -25,16 +49,68 @@
 \graphicspath{{images/}}
 \renewcommand{\thechapter}{\Roman{chapter}}
 
+% Marqueur de travail restant a completer (chiffres, captures, code).
+% A supprimer de la version finale : rechercher "TODO" et "\TODOchapo"
+% dans chapters/*.tex avant le depot.
+\providecommand{\TODOchapo}[1]{\textcolor{red}{\textbf{[TODO : #1]}}}
+
+
+% Numeros a trois chiffres (III.10) : largeur reservee dans les listes
+\makeatletter
+\renewcommand*\l@figure{\@dottedtocline{1}{1.5em}{3.2em}}
+\let\l@table\l@figure
+\makeatother
 
 \begin{document}
 
-\input{parts/gard.tex}
-\tableofcontents
+% La page de garde porte le compteur 1 ; on desactive ses ancres pour
+% eviter le conflit avec la numerotation arabic qui reprendra a 1.
+\hypersetup{pageanchor=false}
 
-\chapter{Liste des sigles et abréviations}
+\input{parts/gard.tex}
+\cleardoublepage
+% Les ancres de page des preliminaires ne doivent pas entrer en conflit
+% avec celles du corps du memoire, qui reprend la numerotation a 1.
+\hypersetup{pageanchor=false}
+\pagenumbering{roman}
+\pagestyle{plain}
+
+% Dédicace
+\chapter*{Dédicace}
+\addcontentsline{toc}{chapter}{Dédicace}
+\input{parts/dedicace.tex}
+
+% Remerciments
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+\input{parts/remerciements.tex}
+
+% Résumé
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+\input{parts/resume.tex}
+
+% Abstract
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\input{parts/abstract.tex}
+
+{\setstretch{0.79}\tableofcontents}
+
+\listoffigures
+\listoftables
+
+\chapter*{Liste des sigles et abréviations}
+\addcontentsline{toc}{chapter}{Liste des sigles et abréviations}
 \input{parts/sigle-abreviation.tex}
 
-\chapter{Introduction générale}
+\cleardoublepage
+
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+\pagestyle{plain} 
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
 \input{chapters/introduction.tex}
 
 % ==========================================
@@ -44,6 +120,39 @@
 \label{chap:cadre_theorique}
 \input{chapters/chapter1.tex}
 
+% ==========================================
+% CHAPITRE 3 - EN COURS DE REDACTION
+% ==========================================
+\chapter{Matériel et méthodologie}
+\label{chap:materiel_methodologie}
+\input{chapters/chapter2.tex}
 
+% ==========================================
+% CHAPITRE 4 - EN COURS DE REDACTION
+% ==========================================
+\chapter{Conception du système}
+\label{chap:conception_developpement}
+\input{chapters/chapter3.tex}
+
+% ==========================================
+% CHAPITRE 5 - EN COURS DE REDACTION
+% ==========================================
+\chapter{Implémentation, résultats et discussion}
+\label{chap:resultats_discussion}
+\input{chapters/chapter4.tex}
+
+\chapter*{Conclusion générale}
+\addcontentsline{toc}{chapter}{Conclusion générale}
+\input{chapters/conclusion.tex}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Bibliographie}
 \printbibliography
+
+\chapter*{Annexes}
+\addcontentsline{toc}{chapter}{Annexes}
+\input{parts/annexe-questions.tex}
+\input{parts/annexe-application.tex}
+\input{parts/annexe-planning.tex}
 \end{document}

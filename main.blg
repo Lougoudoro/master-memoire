@@ -1,15 +1,15 @@
 [0] Config.pm:328> INFO - This is Biber 2.21
 [1] Config.pm:331> INFO - Logfile is 'main.blg'
-[282] biber-MSWIN64:342> INFO - === 
-[360] Biber.pm:421> INFO - Reading 'main.bcf'
-[598] Biber.pm:1002> INFO - Found 2 citekeys in bib section 0
-[622] Biber.pm:4487> INFO - Processing section 0
-[640] Biber.pm:4678> INFO - Looking for bibtex file 'sanou-master.bib' for section 0
-[871] bibtex.pm:1713> INFO - LaTeX decoding ...
-[1147] bibtex.pm:1519> INFO - Found BibTeX data source 'sanou-master.bib'
-[1243] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'variable = shifted' with 'variable = non-ignorable'
-[1243] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[1243] Biber.pm:4307> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'fr-FR'
-[1243] Biber.pm:4313> INFO - No sort tailoring available for locale 'fr-FR'
-[1255] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
-[1259] bbl.pm:779> INFO - Output to main.bbl
+[257] biber-MSWIN64:342> INFO - === 
+[346] Biber.pm:421> INFO - Reading 'main.bcf'
+[1371] Biber.pm:1002> INFO - Found 72 citekeys in bib section 0
+[1437] Biber.pm:4487> INFO - Processing section 0
+[1464] Biber.pm:4678> INFO - Looking for bibtex file 'sanou-master.bib' for section 0
+[1784] bibtex.pm:1713> INFO - LaTeX decoding ...
+[5399] bibtex.pm:1519> INFO - Found BibTeX data source 'sanou-master.bib'
+[8020] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[8020] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'variable = shifted' with 'variable = non-ignorable'
+[8020] Biber.pm:4307> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'fr-FR'
+[8020] Biber.pm:4313> INFO - No sort tailoring available for locale 'fr-FR'
+[8260] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[8386] bbl.pm:779> INFO - Output to main.bbl

@@ -1,15 +1,15 @@
 [0] Config.pm:328> INFO - This is Biber 2.21
-[0] Config.pm:331> INFO - Logfile is 'main.blg'
-[223] biber-MSWIN64:342> INFO - === 
-[300] Biber.pm:421> INFO - Reading 'main.bcf'
-[650] Biber.pm:1002> INFO - Found 72 citekeys in bib section 0
-[679] Biber.pm:4487> INFO - Processing section 0
-[698] Biber.pm:4678> INFO - Looking for bibtex file 'sanou-master.bib' for section 0
-[820] bibtex.pm:1713> INFO - LaTeX decoding ...
-[1432] bibtex.pm:1519> INFO - Found BibTeX data source 'sanou-master.bib'
-[3297] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'variable = shifted' with 'variable = non-ignorable'
-[3297] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[3297] Biber.pm:4307> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'fr-FR'
-[3297] Biber.pm:4313> INFO - No sort tailoring available for locale 'fr-FR'
-[3476] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
-[3604] bbl.pm:779> INFO - Output to main.bbl
+[1] Config.pm:331> INFO - Logfile is 'main.blg'
+[221] biber-MSWIN64:342> INFO - === 
+[321] Biber.pm:421> INFO - Reading 'main.bcf'
+[646] Biber.pm:1002> INFO - Found 72 citekeys in bib section 0
+[671] Biber.pm:4487> INFO - Processing section 0
+[695] Biber.pm:4678> INFO - Looking for bibtex file 'sanou-master.bib' for section 0
+[864] bibtex.pm:1713> INFO - LaTeX decoding ...
+[1525] bibtex.pm:1519> INFO - Found BibTeX data source 'sanou-master.bib'
+[2693] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[2694] UCollate.pm:68> INFO - Overriding locale 'fr-FR' defaults 'variable = shifted' with 'variable = non-ignorable'
+[2694] Biber.pm:4307> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'fr-FR'
+[2695] Biber.pm:4313> INFO - No sort tailoring available for locale 'fr-FR'
+[2909] bbl.pm:676> INFO - Writing 'main.bbl' with encoding 'UTF-8'
+[3042] bbl.pm:779> INFO - Output to main.bbl

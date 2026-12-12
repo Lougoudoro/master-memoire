@@ -13,7 +13,7 @@ Le chapitre précédent a fixé les notions et fait le point sur les travaux exi
 \section{Matériel}
 \label{sec:materiel}
 
-Le matériel comprend le corpus documentaire, les ontologies candidates et l'environnement technique. Les trois premières sous-sections les décrivent dans cet ordre. Deux tableaux récapitulent ensuite ces ressources, puis les mettent en regard des phases de la démarche.
+Le matériel comprend le corpus documentaire, les ontologies candidates et l'environnement technique. Les trois premières sous-sections les décrivent dans cet ordre. Un tableau met ensuite ces ressources en regard des phases de la démarche.
 
 % ------------------------------------------------------------
 % II.1.1. Corpus documentaire
@@ -22,14 +22,7 @@ Le matériel comprend le corpus documentaire, les ontologies candidates et l'env
 \subsection{Corpus documentaire}
 \label{subsec:corpus}
 
-Le corpus réunit 44 documents, répartis entre les deux volets de la démarche. Neuf publications décrivent les sept ontologies candidates, présentées à la section \ref{subsec:ontologies_candidates}. Les 35 autres sont des documents scientifiques sur les plantes médicinales du Burkina Faso, dont traite cette sous-section. La figure \ref{fig:flux_corpus} résume leur constitution, de la recherche des documents en phase 1 à leur sélection en phase 2b.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.8\textwidth]{flux_corpus.png}
-\caption{Constitution du corpus documentaire}
-\label{fig:flux_corpus}
-\end{figure}
+Le corpus réunit 44 documents, répartis entre les deux volets de la démarche. Neuf publications décrivent les sept ontologies candidates, présentées à la section \ref{subsec:ontologies_candidates}. Les 35 autres sont des documents scientifiques sur les plantes médicinales du Burkina Faso, dont traite cette sous-section.
 
 Le volet données repose sur 35 documents scientifiques, qui sont des articles, des thèses, des mémoires et des rapports de recherche. Ils proviennent de revues, d'universités et d'instituts de recherche burkinabè. Leur contenu varie selon la discipline de leurs auteurs, comme le montre la typologie présentée plus bas.
 
@@ -60,23 +53,23 @@ Les sept ontologies du tableau \ref{tab:synthese_ontologies} forment nos candida
 \centering
 \caption{Ontologies candidates pour la comparaison}
 \label{tab:ontologies_candidates}
-\begin{tabular}{|C{0.5cm}|L{3cm}|L{3cm}|L{3cm}|L{2cm}|L{2.5cm}|}
+\begin{tabular}{|C{0.5cm}|L{4.2cm}|L{3.3cm}|L{3cm}|L{3cm}|}
 \hline
-\textbf{N°} & \textbf{Ontologie} & \textbf{Domaine} & \textbf{Zone géographique} & \textbf{Format} & \textbf{Source d'accès} \\
+\textbf{N°} & \textbf{Ontologie} & \textbf{Domaine} & \textbf{Zone géographique} & \textbf{Format} \\
 \hline
-1 & WATRIMed & Médecine traditionnelle & Afrique de l'Ouest & OWL, graphe de connaissances & IOS Press (2 articles) \\
+1 & WATRIMed \cite{watrimed2019, watrimed_design_2019} & Médecine traditionnelle & Afrique de l'Ouest & OWL, graphe de connaissances \\
 \hline
-2 & ontoMEDTRAD & Médecine traditionnelle & Afrique de l'Ouest & OWL + iconique & Thèse A. Kouamé (UGB) \\
+2 & ontoMEDTRAD \cite{kouame_systeme_2018, kouame_visual_2020} & Médecine traditionnelle & Afrique de l'Ouest & OWL + iconique \\
 \hline
-3 & ATHMed & Médecine traditionnelle & Afrique (Ghana) & Cadre conceptuel & Frontiers in AI \\
+3 & ATHMed \cite{devine_knowledge_2022} & Médecine traditionnelle & Afrique (Ghana) & Cadre conceptuel \\
 \hline
-4 & Ontologie profonde (Ayimdji et al.) & Médecine traditionnelle & Afrique centrale & Logique de description ALC & Intelligent Information Management \\
+4 & Ontologie profonde (Ayimdji et al.) \cite{ayimdji_towards_2011} & Médecine traditionnelle & Afrique centrale & Logique de description ALC \\
 \hline
-5 & FLOPO & Botanique & International & OWL & OBO Foundry \\
+5 & FLOPO \cite{hoehndorf2016flopo} & Botanique & International & OWL \\
 \hline
-6 & DrOn & Pharmacologie & États-Unis & OWL & OBO Foundry \\
+6 & DrOn \cite{hanna2013dron} & Pharmacologie & États-Unis & OWL \\
 \hline
-7 & onto\-FRACTURE\-CARE & Médecine traditionnelle, fractures & Côte d'Ivoire & OWL (Protégé) & Int. Journal of Advanced Research \\
+7 & onto\-FRACTURE\-CARE \cite{diomande_ontofracturecare_2024} & Médecine traditionnelle, fractures & Côte d'Ivoire & OWL (Protégé) \\
 \hline
 \end{tabular}
 \end{table}
@@ -88,7 +81,7 @@ Les sept ontologies du tableau \ref{tab:synthese_ontologies} forment nos candida
 \subsection{Outils et environnement technique}
 \label{subsec:environnement}
 
-Les outils techniques interviennent de la phase 3b à la phase 6. Pour chacun, nous indiquons les phases concernées et les raisons de son choix. La figure \ref{fig:dispositif_technique} résume l'environnement d'expérimentation, en précisant où chaque composant est exécuté et comment ils communiquent.
+Les outils techniques interviennent de la phase 3a à la phase 6. Pour chacun, nous indiquons les phases concernées et les raisons de son choix. La figure \ref{fig:dispositif_technique} résume l'environnement d'expérimentation, en précisant où chaque composant est exécuté et comment ils communiquent.
 
 \begin{figure}[H]
 \centering
@@ -99,26 +92,7 @@ Les outils techniques interviennent de la phase 3b à la phase 6. Pour chacun, n
 
 \subsubsection{Modèles de langage}
 
-Nous avons utilisé des modèles distincts selon l'étape. Pour l'extraction des connaissances en phase 3b, nous avons d'abord utilisé \textbf{gpt-6-luna} d'OpenAI, accessible par l'environnement OpenWork. Nous avons ensuite retenu une seconde extraction, réalisée avec \textbf{Claude Opus 5.5} d'Anthropic par Claude Code. Pour la génération des réponses du système RAG en phase 5, nous avons utilisé \textbf{Llama 3 8B} \cite{meta2024llama3}, un modèle ouvert. Gemini (\textit{gemini-3.5-flash-lite}) nous a servi de point de comparaison lors de l'évaluation. Le tableau \ref{tab:llama_acces} présente les modes d'accès à ces modèles.
-
-\begin{table}[H]
-\centering
-\caption{Modèles de langage et modes d'accès}
-\label{tab:llama_acces}
-\begin{tabular}{|L{5.4cm}|L{3.8cm}|L{4.7cm}|}
-\hline
-\textbf{Usage} & \textbf{Modèle} & \textbf{Mode d'accès} \\
-\hline
-Première extraction (phase 3b) & gpt-6-luna & OpenWork \\
-\hline
-Extraction retenue (phase 3b) & Claude Opus 5.5 & Claude Code \\
-\hline
-Génération RAG (phase 5) & Llama 3 8B & Ollama sur Google Colab, API exposée par ngrok \\
-\hline
-Comparaison (phase 6) & gemini-3.5-flash-lite & API de Google \\
-\hline
-\end{tabular}
-\end{table}
+Nous avons utilisé des modèles distincts selon l'étape. Pour l'extraction des connaissances en phase 3b, nous avons d'abord utilisé \textbf{gpt-6-luna} d'OpenAI, accessible par l'environnement OpenWork. Nous avons ensuite retenu une seconde extraction, réalisée avec \textbf{Claude Opus 5.5} d'Anthropic par Claude Code. Pour la génération des réponses du système RAG en phase 5, nous avons utilisé \textbf{Llama 3 8B} \cite{meta2024llama3}, un modèle ouvert. Gemini (\textit{gemini-3.5-flash-lite}), appelé par l'API de Google, nous a servi de point de comparaison lors de l'évaluation.
 
 Nous avons retenu Llama 3 pour la génération parce qu'il s'agit d'un modèle ouvert que nous pouvons exécuter sur une instance que nous contrôlons. La version 8B tient dans la mémoire d'un GPU accessible gratuitement sur Colab. Ollama sert le modèle et ngrok expose son API à l'application web, qui reste sur le poste local.
 
@@ -153,30 +127,15 @@ Interface & Neo4j Browser, Bloom \\
 
 \subsubsection{Orchestration RAG : LangChain}
 
-Nous avons utilisé \textbf{LangChain} pour définir les consignes et appeler les modèles de langage de façon uniforme. Nous l'avons employé en phase 5, pour l'accès aux connaissances et le développement web. La recherche dans Neo4j passe par le pilote officiel et par les requêtes Cypher que le modèle génère et que nous validons. Le tableau \ref{tab:langchain} présente les composants LangChain utilisés.
-
-\begin{table}[H]
-\centering
-\caption{Composants LangChain utilisés}
-\label{tab:langchain}
-\begin{tabular}{|L{5cm}|L{8cm}|}
-\hline
-\textbf{Composant} & \textbf{Rôle} \\
-\hline
-PromptTemplate & Préparation des consignes de génération \\
-\hline
-ChatOpenAI & Appel de Llama 3 par l'API d'Ollama, compatible avec celle d'OpenAI \\
-\hline
-ChatGoogleGenerativeAI & Appel de Gemini pour la comparaison \\
-\hline
-\end{tabular}
-\end{table}
-
-Nous avons retenu LangChain parce qu'il permet de changer de modèle sans modifier le reste du système. Nous avons écrit notre propre chaîne de génération de Cypher, afin de contrôler chaque requête avant son exécution. Le chapitre \ref{chap:conception_developpement} justifie ce choix \cite{lewis2020rag}.
+Nous avons utilisé \textbf{LangChain} pour définir les consignes et appeler les modèles de langage de façon uniforme. Nous l'avons employé en phase 5 pour le système RAG, puis en phase 6 pour interroger Llama 3 et Gemini lors de l'évaluation. La recherche dans Neo4j passe par le pilote officiel et par les requêtes Cypher que le modèle génère et que nous validons. Nous avons retenu LangChain parce qu'il permet de changer de modèle sans modifier le reste du système. Nous avons écrit notre propre chaîne de génération de Cypher, afin de contrôler chaque requête avant son exécution. Le chapitre \ref{chap:conception_developpement} justifie ce choix \cite{lewis2020rag}.
 
 \subsubsection{Interface web : Streamlit}
 
 Nous avons développé l'application web en phase 5 avec \textbf{Streamlit}, un framework Python de création d'applications web interactives. L'application propose un chatbot en langage naturel, des recherches par plante ou par pathologie, des fiches descriptives et l'affichage des sources et des niveaux de preuve. Nous avons également prévu une fonction de visualisation du graphe de connaissances. Nous avons retenu Streamlit pour sa simplicité d'utilisation, sa gestion des sessions, son intégration avec LangChain et la rapidité de développement qu'il permet. Il facilite aussi le déploiement de l'application.
+
+\subsubsection{Modélisation : UML}
+
+Nous avons modélisé l'ontologie et l'application en \textbf{UML}, une notation graphique normalisée \cite{omg_uml_2017}. Les diagrammes de classes datent de la phase 3a. Ceux de cas d'utilisation, de séquence et de déploiement datent de la phase 5. Nous avons retenu UML parce que c'est la notation la plus répandue pour décrire la structure et le comportement d'un logiciel.
 
 \subsubsection{Bibliothèques Python}
 
@@ -270,36 +229,7 @@ Les temps de réponse du chapitre \ref{chap:resultats_discussion} ont été mesu
 \subsection{Synthèse du matériel}
 \label{subsec:recap_materiel}
 
-Le tableau \ref{tab:recap_materiel} rassemble l'ensemble du matériel mobilisé. Il reprend, par catégorie, les éléments décrits dans les trois sous-sections précédentes. Pour chacun, il rappelle la spécification qui le caractérise dans notre étude.
-
-\begin{table}[H]
-\centering
-\caption{Récapitulatif du matériel}
-\label{tab:recap_materiel}
-\begin{tabular}{|L{4cm}|L{4.3cm}|L{7cm}|}
-\hline
-\textbf{Catégorie} & \textbf{Élément} & \textbf{Spécification} \\
-\hline
-Corpus & 44 documents & 35 documents scientifiques ; 9 publications sur les ontologies \\
-\hline
-Ontologies & Sept candidates & Présentées au tableau \ref{tab:ontologies_candidates} \\
-\hline
-Modèles de langage & gpt-6-luna ; Claude Opus 5.5 ; Llama 3 8B & OpenWork et Claude Code (extraction) ; Ollama sur Colab et ngrok (RAG) \\
-\hline
-Plateforme & Google Colab & GPU T4 \\
-\hline
-Base de connaissances & Neo4j Desktop & Orientée graphe, Cypher \\
-\hline
-Orchestration RAG & LangChain & Consignes et appel des modèles \\
-\hline
-Interface web & Streamlit & Chatbot, recherche, fiches \\
-\hline
-Bibliothèques & Python & neo4j, langchain, streamlit, rdflib, etc. \\
-\hline
-\end{tabular}
-\end{table}
-
-Le tableau \ref{tab:correspondance_materiel} met ensuite en regard le matériel et les phases méthodologiques. Il indique à quel moment et dans quel but chaque ressource entre en jeu. Les phases 1 et 2 reposent sur le corpus et les ontologies. Les outils techniques interviennent ensuite, de la phase 3b à la phase 6.
+Le tableau \ref{tab:correspondance_materiel} met en regard le matériel décrit dans les trois sous-sections précédentes et les phases méthodologiques. Il indique à quel moment et dans quel but chaque ressource entre en jeu. Les phases 1 et 2 reposent sur le corpus et les ontologies. Les outils techniques interviennent ensuite, de la phase 3a à la phase 6.
 
 \begin{table}[H]
 \centering
@@ -319,11 +249,17 @@ Claude Opus 5.5 & Phase 3b & Extraction retenue \\
 \hline
 Llama 3 8B & Phases 5, 6 & Génération RAG, évaluation \\
 \hline
+gemini-3.5-flash-lite & Phase 6 & Comparaison lors de l'évaluation \\
+\hline
 Google Colab & Phases 5, 6 & Exécution de Llama 3 8B \\
+\hline
+Protégé & Phases 3a, 4, 6 & Édition et vérification de l'ontologie \\
+\hline
+UML & Phases 3a, 5 & Modélisation de l'ontologie et de l'application \\
 \hline
 Neo4j Desktop & Phase 4 & Base de connaissances \\
 \hline
-LangChain & Phase 5 & Orchestration RAG \\
+LangChain & Phases 5, 6 & Orchestration RAG, évaluation \\
 \hline
 Streamlit & Phase 5 & Interface web \\
 \hline
@@ -357,9 +293,7 @@ Les deux volets se rejoignent en phase 4, où les fiches extraites peuplent le m
 \subsection{Phase 1 : Constitution du corpus}
 \label{subsec:phase1}
 
-\textbf{Objectif} : Réunir les ontologies candidates et les documents scientifiques sur les plantes médicinales du Burkina Faso.
-
-Le corpus réunit deux types de ressources, recherchés séparément. Les ontologies candidates alimentent le volet modèle conceptuel. Les documents scientifiques alimentent le volet modèle de données.
+\textbf{Objectif} : Réunir les ontologies candidates et les documents scientifiques sur les plantes médicinales du Burkina Faso. Le corpus réunit deux types de ressources, recherchés séparément. Les ontologies candidates alimentent le volet modèle conceptuel. Les documents scientifiques alimentent le volet modèle de données.
 
 \subsubsection{Recherche des ontologies}
 
@@ -416,7 +350,7 @@ La grille compte huit critères, choisis d'après nos besoins. Cinq jugent l'ont
 \hline
 5 & Interopérabilité & Compatibilité avec OWL, RDF, SPARQL & Moyenne (2) \\
 \hline
-6 & Adaptabilité & Facilité d'adaptation au contexte burkinabè & Élevée (3) \\
+6 & Adaptabilité & Zone couverte proche du Burkina Faso et modèle extensible sans refonte & Élevée (3) \\
 \hline
 7 & Traçabilité & Capacité à associer les connaissances aux sources & Élevée (3) \\
 \hline
@@ -465,6 +399,8 @@ onto\-FRACTURE\-CARE & 1 & 3 & 2 & 3 & 4 & 2 & 1 & 2 & 2,1 \\
 
 Nous avons analysé les notes afin de comparer la couverture du domaine et la prise en compte des savoirs locaux par les ontologies africaines. Nous avons également examiné la disponibilité et l'interopérabilité des ontologies botaniques, ainsi que les différences entre WATRIMed et ontoMEDTRAD concernant la richesse du modèle et l'accessibilité de la documentation. Nous avons accordé une attention particulière à la disponibilité et à la documentation, les critères C3 et C4. Nous avons évalué les ressources effectivement accessibles. WATRIMed est décrite par deux articles de congrès, dont l'un compte deux pages, et seules ses classes supérieures et ses relations principales y sont décrites. Aucune des deux ontologies n'est téléchargeable, mais la thèse consacrée à ontoMEDTRAD fournit la liste des classes et des propriétés, les métriques ainsi que l'origine des concepts. La note de 5 au critère C3 traduit cette structure complète publiée, et non un fichier disponible. Avec la même note que WATRIMed sur ce critère, soit 2, ontoMEDTRAD obtiendrait 4,1 et garderait la première place.
 
+Le critère C6 ne mesure pas ce que l'ontologie contient déjà, rôle du critère C8, mais sa capacité à recevoir le contexte burkinabè. ontoMEDTRAD obtient 5, car sa zone et ses notions de plante, de recette et de préparation se transposent au Burkina Faso. WATRIMed obtient 4, son modèle n'étant décrit que par ses classes supérieures. ATHMed et l'ontologie d'Ayimdji et al. restent des cadres sans modèle détaillé à étendre, d'où leur note de 3. Les notes les plus basses vont à ontoFRACTURECARE, limitée aux fractures, et à FLOPO et DrOn, qui demanderaient une refonte.
+
 \subsubsection{Sélection de l'ontologie}
 
 WATRIMed \cite{watrimed2019, watrimed_design_2019} pourrait se distinguer par la richesse de son modèle documenté, qui compte 472 concepts et 75 propriétés, ainsi que par son alignement sur l'ontologie fondationnelle BioTopLite2. Toutefois, les deux publications n'en décrivent que les classes supérieures et les relations principales, ce qui ne suffit pas à reconstituer le modèle pour le réutiliser. Nous avons retenu ontoMEDTRAD \cite{kouame_systeme_2018}, qui a obtenu le meilleur score. Cette ontologie couvre l'Afrique de l'Ouest et représente les recettes multi-plantes, leurs ingrédients, les parties utilisées et les modes de préparation. Elle documente l'origine de ses concepts à partir de quinze ressources terminologiques et ontologiques. Sa thèse est accessible. Nous avons aussi pris en compte ses limites. Sa validation globale reste annoncée comme perspective, et son jeu de données comprend 22 plantes et 31 remèdes antipaludéens \cite{kouame_visual_2020}. L'ontologie retenue fournit le cadre conceptuel pour extraire et organiser les connaissances. Nous l'avons adaptée au contexte burkinabè en phase 3a.
@@ -484,7 +420,7 @@ Cette phase clôt le volet modèle conceptuel. Nous avons examiné les concepts 
 
 \subsubsection{Analyse des concepts existants}
 
-Nous avons étudié la structure de l'ontologie ontoMEDTRAD telle qu'elle est décrite dans la thèse \cite{kouame_systeme_2018}. L'ontologie compte 144 concepts, 76 propriétés associatives, 16 propriétés de données, 789 individus et 2 734 axiomes. Elle est formalisée en logique de description ALCHOIQ, éditée sous Protégé~5 et vérifiée par les raisonneurs HermiT et Pellet.
+Nous avons étudié la structure de l'ontologie ontoMEDTRAD telle qu'elle est décrite dans la thèse \cite{kouame_systeme_2018}. L'ontologie compte 144 concepts, 76 propriétés associatives, 16 propriétés de données, 789 individus et 2 734 axiomes. Elle est éditée sous Protégé~5 et vérifiée par les raisonneurs HermiT et Pellet.
 
 Le fichier OWL de l'ontologie n'étant pas téléchargeable publiquement, nous avons reconstitué sa structure à partir de la thèse. Nous nous sommes appuyés sur les captures d'écran de Protégé des figures 5.15 à 5.20 de cette thèse. Nous avons aussi utilisé ses tableaux récapitulatifs des concepts, des propriétés et des métriques, aux tableaux 5.5, 5.21 et 5.22. Cette reconstitution a servi de base à l'adaptation présentée au chapitre \ref{chap:conception_developpement}.
 
@@ -504,7 +440,7 @@ Une propriété de données porte une valeur simple, comme un nom en mooré, un 
 
 \subsubsection{Modification de relations}
 
-Nous avons d'abord relié entre eux la plante, l'usage, la maladie, la partie utilisée et la préparation. La traçabilité a ensuite été étendue à tout le graphe. La propriété objet \textit{estDocumenteePar} rattache une ressource à la source scientifique qui en parle. Elle a six sous-propriétés, une par type de fait documenté, de la plante à l'effet toxicologique. L'usage reçoit en plus, par \textit{aPourNiveauDePreuve}, le niveau que lui donne sa source. Ce lien enregistre ce que dit un document. Il ne transforme pas l'usage en recommandation thérapeutique. Le modèle d'origine reposait sur la relation « est un » et sur la relation partie-tout, et ne pouvait pas exprimer ces liens.
+Nous avons d'abord relié entre eux la plante, l'usage, la maladie, la partie utilisée et la préparation. La traçabilité a ensuite été étendue à tout le graphe. La propriété objet \textit{estDocumenteePar} rattache une ressource à la source scientifique qui en parle. Elle a six sous-propriétés, une par type de fait documenté, de la plante à l'effet toxicologique. L'usage reçoit en plus, par \textit{aPourNiveauDePreuve}, le niveau que lui donne sa source. Ce lien enregistre ce que dit un document. Il ne transforme pas l'usage en recommandation thérapeutique.
 
 \subsubsection{Lien avec le volet modèle de données}
 
@@ -616,7 +552,7 @@ Nous avons conçu l'application autour d'une page d'accueil avec chatbot, d'une 
 
 \subsubsection{Tests et validation}
 
-Nous avons mené des tests fonctionnels pour vérifier le fonctionnement de l'application. Des tests utilisateurs étaient prévus pour examiner sa facilité d'utilisation et la pertinence des réponses. Ces tests utilisateurs n'ont pas été menés.
+Nous avons mené des tests fonctionnels pour vérifier le fonctionnement de l'application. Sa facilité d'utilisation et la clarté de ses réponses ont ensuite été examinées lors d'un test exploratoire, décrit en phase 6.
 
 \textbf{Livrable} : Un système RAG fonctionnel et une application web fonctionnelle.
 

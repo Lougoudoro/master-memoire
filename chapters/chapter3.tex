@@ -27,7 +27,7 @@ En phase 2a, nous avons sélectionné l'ontologie \textit{ontoMEDTRAD} \cite{kou
 \subsection{Vue d'ensemble du modèle}
 \label{subsec:vue_ensemble_ontologie}
 
-Le chapitre \ref{chap:materiel_methodologie} a décrit l'ontologie d'origine et la manière dont nous en avons reconstitué la structure. Nous en avons retenu une partie du schéma, que nous avons étendue selon les besoins de l'étude. La figure \ref{fig:ontomedtrad_initiale} présente la structure de l'ontologie initiale, reconstituée à partir de la thèse.
+Le chapitre \ref{chap:materiel_methodologie} a décrit l'ontologie d'origine et la manière dont nous avons reconstitué la structure. Nous avons retenu une partie du schéma, que nous avons étendue selon les besoins de l'étude. La figure \ref{fig:ontomedtrad_initiale} présente la structure de l'ontologie initiale, reconstituée à partir de la thèse.
 
 \begin{figure}[H]
 \centering
@@ -47,7 +47,7 @@ Le chapitre \ref{chap:materiel_methodologie} a décrit l'ontologie d'origine et 
 
 Nous avons retenu d'ontoMEDTRAD les concepts relatifs aux plantes médicinales, à leurs parties, aux modes de préparation, aux maladies, à la localisation et aux références scientifiques. Nous les avons complétés par les classes et relations nécessaires au périmètre de notre étude. Elles portent notamment sur les usages thérapeutiques, les noms vernaculaires, les niveaux de preuve, la traçabilité documentaire, la phytochimie et la toxicologie. Nous avons écarté les modules hors périmètre, dont la couche d'iconisation ontoICONE et les concepts relatifs aux praticiens, aux patients, à l'examen clinique et à l'anamnèse. L'iconisation étant un choix de représentation visuelle, son retrait ne remet pas en cause la réutilisation du modèle conceptuel. Le tableau \ref{tab:concepts_retenus_ecartes} détaille ces choix.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering
 \caption{Concepts retenus et écartés lors de l'adaptation}
 \label{tab:concepts_retenus_ecartes}
@@ -81,7 +81,7 @@ Nous n'avons pas repris tels quels les concepts de recette, d'ingrédient et de 
 
 Le tableau \ref{tab:stats_ontologie} compare l'ontologie d'origine à OntoPlantMedBF. OntoPlantMedBF compte 92 classes, dont 29 reprises d'ontoMEDTRAD et 63 ajoutées. Quarante de ces ajouts datent de la phase 3a. Les autres ont été introduits en phase 4, avec les modes d'administration et de préparation, les parties de plante et les propriétés de posologie.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering
 \caption{Statistiques de l'ontologie d'origine et d'OntoPlantMedBF}
 \label{tab:stats_ontologie}
@@ -89,11 +89,11 @@ Le tableau \ref{tab:stats_ontologie} compare l'ontologie d'origine à OntoPlantM
 \hline
 \textbf{Indicateur} & \textbf{Ontologie d'origine} & \textbf{OntoPlantMedBF} \\
 \hline
-Concepts (classes) & 144 & 92 (63 ajoutées) \\
+Concepts (classes) & 144 & 92 \\
 \hline
-Propriétés objet & 76 & 29 (24 ajoutées) \\
+Propriétés objet & 76 & 29 \\
 \hline
-Propriétés de données & 16 & 31 (26 ajoutées) \\
+Propriétés de données & 16 & 31 \\
 \hline
 Individus & 789 & 6~877 \\
 \hline
@@ -126,7 +126,7 @@ Les 789 individus d'origine, liés aux sources d'ontoMEDTRAD, n'ont pas été re
 \label{fig:protoge_ontologie}
 \end{figure}
 
-Les captures de Protégé suivent l'ordre alphabétique de l'arbre et répartissent la hiérarchie sur trois images. Aucune ne montre donc le modèle en entier. La figure \ref{fig:hierarchies_classes} le regroupe en un seul schéma, afin de faire apparaître les thèmes les plus détaillés. Chaque flèche à pointe creuse se lit « est une sous-classe de ». Un individu d'une classe appartient aussi à toutes les classes placées au-dessus d'elle. Un décocté, par exemple, est une forme galénique, donc une préparation. Les couleurs distinguent six thèmes, que le diagramme de classes de la section \ref{subsec:diagramme_classes} reprend.
+Les captures de Protégé suivent l'ordre alphabétique de l'arbre et répartissent la hiérarchie sur trois images. Aucune ne montre donc le modèle en entier. La figure \ref{fig:hierarchies_classes} le regroupe en un seul schéma, afin de faire apparaître les thèmes les plus détaillés. Chaque flèche à pointe creuse se lit « est une sous-classe de ». Un individu d'une classe appartient aussi à toutes les classes placées au-dessus d'elle. Un décocté, par exemple, est une forme galénique, donc une préparation.
 
 \begin{figure}[H]
 \centering
@@ -157,7 +157,7 @@ La vue déploie 32 classes, choisies autour des notions de plante, de préparati
 
 Nous avons construit OntoPlantMedBF en ajoutant au schéma initial des classes utiles à la représentation des connaissances ethnobotaniques et pharmacologiques étudiées. Ces ajouts complètent la sélection des concepts conservés. Le tableau \ref{tab:classes_ajoutees} en résume les principaux axes, sans lister toutes les classes.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering
 \caption{Classes ajoutées à l'ontologie}
 \label{tab:classes_ajoutees}
@@ -189,7 +189,7 @@ Nous avons inséré les classes ajoutées dans les hiérarchies existantes lorsq
 
 Nous avons ajouté des propriétés de données pour décrire les noms vernaculaires, les usages, les niveaux de preuve, les activités pharmacologiques, les effets toxicologiques et les sources. La capture Protégé de la figure \ref{fig:proprietes_ajoutees} montre l'arborescence des propriétés de données. Elle comprend aussi des propriétés conservées de l'ontologie initiale ; le tableau \ref{tab:proprietes_ajoutees} présente des exemples d'ajouts.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering
 \caption{Propriétés ajoutées à l'ontologie}
 \label{tab:proprietes_ajoutees}
@@ -228,7 +228,7 @@ Les propriétés de données ajoutées sont des chaînes de caractères de type 
 
 Nous avons ajouté des propriétés objet pour relier les plantes à leurs usages, et les usages aux maladies cibles, aux parties utilisées, aux préparations et aux niveaux de preuve. D'autres relient les plantes aux composés, aux activités et aux effets toxicologiques rapportés. Nous avons aussi structuré la provenance documentaire autour de la relation générale \textit{estDocumenteePar} et de ses sous-propriétés. La capture Protégé de la figure \ref{fig:relations_ajoutees} montre cette hiérarchie et comprend également des propriétés conservées. Le tableau \ref{tab:relations_ajoutees} présente les principales relations ajoutées.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering
 \caption{Relations ajoutées à l'ontologie}
 \label{tab:relations_ajoutees}
@@ -298,7 +298,7 @@ Nous avons utilisé Neo4j Desktop pour stocker et interroger les connaissances e
 
 Chaque individu de l'ontologie devient un nœud portant sa classe et ses superclasses, et chaque propriété objet devient une relation du même nom, conformément à l'ontologie peuplée. Les propriétés de données deviennent des propriétés du nœud. Nous recopions aussi quelques valeurs, comme le nom scientifique ou l'identifiant de source, sous des noms plus simples pour l'affichage. Le tableau \ref{tab:Mapping_noeuds} présente les principaux types de nœuds.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering
 \caption{Correspondance entre les classes de l'ontologie et les nœuds du graphe}
 \label{tab:Mapping_noeuds}
@@ -348,7 +348,7 @@ Nous avons mis en place un système de génération augmentée par récupératio
 
 Le traitement d'une question compte neuf étapes, numérotées comme les flèches de la figure \ref{fig:architecture_rag}. Le tableau \ref{tab:etapes_rag} donne pour chacune son entrée, son traitement et la condition qui l'arrête ou la règle. Une requête qui ne renvoie que des nombres ou des booléens est acceptée sans source. Sa réponse porte alors une mention indiquant qu'il s'agit d'un décompte de la base, et non d'un fait scientifique.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering
 \caption{Les neuf étapes de la chaîne de traitement du système RAG}
 \label{tab:etapes_rag}

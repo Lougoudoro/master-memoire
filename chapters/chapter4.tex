@@ -212,7 +212,7 @@ Ces requêtes, exécutées sur la base peuplée, renvoient respectivement 136, 1
 \subsection{Câblage du système RAG}
 \label{subsec:cablage_rag}
 
-Nous avons utilisé les composants LangChain présentés au tableau \ref{tab:langchain} du chapitre \ref{chap:materiel_methodologie}. \texttt{PromptTemplate} porte les consignes et \texttt{ChatOpenAI} appelle Llama 3 par l'API d'Ollama, exposée par ngrok, comme indiqué au tableau \ref{tab:llama_acces}. Le pilote \texttt{neo4j} assure l'accès à la base. L'extrait suivant montre l'instanciation du modèle.
+Nous avons utilisé les bibliothèques LangChain présentées au tableau \ref{tab:bibliotheques} du chapitre \ref{chap:materiel_methodologie}. \texttt{PromptTemplate} porte les consignes et \texttt{ChatOpenAI} appelle Llama 3 par l'API d'Ollama, exposée par ngrok, comme indiqué au tableau \ref{tab:dispositif_experimental}. Le pilote \texttt{neo4j} assure l'accès à la base. L'extrait suivant montre l'instanciation du modèle.
 
 % Source : GraphRAG/application/ia/modeles_langage.py (extrait)
 \begin{quote}
@@ -607,7 +607,7 @@ Le système sert à consulter ce que les publications rapportent, et chaque rép
 \subsection{Pistes de travail}
 \label{subsec:discussion_perspectives}
 
-Le test utilisateur appelle la première suite. Des chercheurs et des tradipraticiens, absents de ce premier essai, poseraient d'autres questions que des étudiants. Deux retouches de l'interface en découlent déjà. La source de chaque fait gagnerait à s'afficher à côté de lui, et non plus sous la réponse. Quand la base connaît le nom mooré ou dioula d'une plante, il pourrait aussi suivre son nom latin. Les thèses et les rapports non numérisés élargiraient ensuite le corpus, et diraient si le système tient à plus grande échelle. Une seconde relecture des faits fournirait le taux d'erreur qui nous manque. Hors de Colab, un déploiement durable permettrait d'observer l'usage réel, si les utilisateurs acceptent la collecte de leurs données. Un dernier contrôle manque encore au système. Il comparerait chaque valeur citée dans une réponse aux faits retrouvés dans le graphe, et supprimerait ce que le modèle a ajouté de lui-même.
+Le test utilisateur appelle la première suite. Des chercheurs et des tradipraticiens, absents de ce premier essai, poseraient d'autres questions que des étudiants. Une retouche de l'interface en découle déjà. Dans les réponses de l'assistant, le nom mooré ou dioula d'une plante pourrait suivre son nom latin, quand la base le connaît. Les thèses et les rapports non numérisés élargiraient ensuite le corpus, et diraient si le système tient à plus grande échelle. Une seconde relecture des faits fournirait le taux d'erreur qui nous manque. Hors de Colab, un déploiement durable permettrait d'observer l'usage réel, si les utilisateurs acceptent la collecte de leurs données. Un dernier contrôle manque encore au système. Il comparerait chaque valeur citée dans une réponse aux faits retrouvés dans le graphe, et supprimerait ce que le modèle a ajouté de lui-même.
 
 % ============================================================
 % CONCLUSION DU CHAPITRE

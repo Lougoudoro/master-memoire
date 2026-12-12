@@ -7,27 +7,24 @@
 \contentsline {table}{\numberline {I.3}{\ignorespaces Synthèse des plateformes sur les plantes médicinales africaines}}{18}{table.1.3}%
 \contentsline {table}{\numberline {I.4}{\ignorespaces Synthèse des travaux sur les modèles de langue et l'accès aux connaissances}}{19}{table.1.4}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {II.1}{\ignorespaces Ontologies candidates pour la comparaison}}{23}{table.2.1}%
-\contentsline {table}{\numberline {II.2}{\ignorespaces Modèles de langage et modes d'accès}}{24}{table.2.2}%
-\contentsline {table}{\numberline {II.3}{\ignorespaces Caractéristiques de Neo4j Desktop}}{24}{table.2.3}%
-\contentsline {table}{\numberline {II.4}{\ignorespaces Composants LangChain utilisés}}{25}{table.2.4}%
-\contentsline {table}{\numberline {II.5}{\ignorespaces Bibliothèques Python utilisées}}{25}{table.2.5}%
-\contentsline {table}{\numberline {II.6}{\ignorespaces Environnement matériel et logiciel des expérimentations}}{26}{table.2.6}%
-\contentsline {table}{\numberline {II.7}{\ignorespaces Récapitulatif du matériel}}{27}{table.2.7}%
-\contentsline {table}{\numberline {II.8}{\ignorespaces Correspondance entre le matériel et les phases}}{27}{table.2.8}%
-\contentsline {table}{\numberline {II.9}{\ignorespaces Grille de critères de comparaison}}{29}{table.2.9}%
-\contentsline {table}{\numberline {II.10}{\ignorespaces Notation des ontologies candidates}}{30}{table.2.10}%
-\contentsline {table}{\numberline {II.11}{\ignorespaces Critères d'évaluation de l'ontologie}}{35}{table.2.11}%
-\contentsline {table}{\numberline {II.12}{\ignorespaces Critères d'évaluation du système RAG}}{36}{table.2.12}%
-\contentsline {table}{\numberline {II.13}{\ignorespaces Critères d'évaluation de l'application web}}{36}{table.2.13}%
-\contentsline {table}{\numberline {II.14}{\ignorespaces Correspondance entre les phases, les objectifs et les livrables}}{37}{table.2.14}%
+\contentsline {table}{\numberline {II.1}{\ignorespaces Ontologies candidates pour la comparaison}}{22}{table.2.1}%
+\contentsline {table}{\numberline {II.2}{\ignorespaces Caractéristiques de Neo4j Desktop}}{24}{table.2.2}%
+\contentsline {table}{\numberline {II.3}{\ignorespaces Bibliothèques Python utilisées}}{25}{table.2.3}%
+\contentsline {table}{\numberline {II.4}{\ignorespaces Environnement matériel et logiciel des expérimentations}}{25}{table.2.4}%
+\contentsline {table}{\numberline {II.5}{\ignorespaces Correspondance entre le matériel et les phases}}{26}{table.2.5}%
+\contentsline {table}{\numberline {II.6}{\ignorespaces Grille de critères de comparaison}}{28}{table.2.6}%
+\contentsline {table}{\numberline {II.7}{\ignorespaces Notation des ontologies candidates}}{29}{table.2.7}%
+\contentsline {table}{\numberline {II.8}{\ignorespaces Critères d'évaluation de l'ontologie}}{34}{table.2.8}%
+\contentsline {table}{\numberline {II.9}{\ignorespaces Critères d'évaluation du système RAG}}{35}{table.2.9}%
+\contentsline {table}{\numberline {II.10}{\ignorespaces Critères d'évaluation de l'application web}}{35}{table.2.10}%
+\contentsline {table}{\numberline {II.11}{\ignorespaces Correspondance entre les phases, les objectifs et les livrables}}{36}{table.2.11}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {III.1}{\ignorespaces Concepts retenus et écartés lors de l'adaptation}}{39}{table.3.1}%
-\contentsline {table}{\numberline {III.2}{\ignorespaces Statistiques de l'ontologie d'origine et d'OntoPlantMedBF}}{40}{table.3.2}%
-\contentsline {table}{\numberline {III.3}{\ignorespaces Classes ajoutées à l'ontologie}}{44}{table.3.3}%
-\contentsline {table}{\numberline {III.4}{\ignorespaces Propriétés ajoutées à l'ontologie}}{44}{table.3.4}%
-\contentsline {table}{\numberline {III.5}{\ignorespaces Relations ajoutées à l'ontologie}}{46}{table.3.5}%
-\contentsline {table}{\numberline {III.6}{\ignorespaces Correspondance entre les classes de l'ontologie et les nœuds du graphe}}{49}{table.3.6}%
+\contentsline {table}{\numberline {III.1}{\ignorespaces Concepts retenus et écartés lors de l'adaptation}}{38}{table.3.1}%
+\contentsline {table}{\numberline {III.2}{\ignorespaces Statistiques de l'ontologie d'origine et d'OntoPlantMedBF}}{39}{table.3.2}%
+\contentsline {table}{\numberline {III.3}{\ignorespaces Classes ajoutées à l'ontologie}}{43}{table.3.3}%
+\contentsline {table}{\numberline {III.4}{\ignorespaces Propriétés ajoutées à l'ontologie}}{43}{table.3.4}%
+\contentsline {table}{\numberline {III.5}{\ignorespaces Relations ajoutées à l'ontologie}}{45}{table.3.5}%
+\contentsline {table}{\numberline {III.6}{\ignorespaces Correspondance entre les classes de l'ontologie et les nœuds du graphe}}{48}{table.3.6}%
 \contentsline {table}{\numberline {III.7}{\ignorespaces Les neuf étapes de la chaîne de traitement du système RAG}}{50}{table.3.7}%
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {IV.1}{\ignorespaces Documents extraits et leur apport à la base}}{60}{table.4.1}%
